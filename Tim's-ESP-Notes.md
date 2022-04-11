@@ -935,6 +935,9 @@ make reload does work but it's cumbersome and takes awhile to run.
 ### Prod updates
 - keeping any changes in prod in sync with dev? enable business practice to have any changes made in prod by lab managers notify dev so that they can make changes locally. Or update roles to restrict functionality.
 
+### Ingest
+- need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
+
 ### REST client
 - workgroups can be applied to samples, but only one at a time
 - test expressions, when ssh'ed in to ESP with: 

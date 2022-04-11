@@ -937,7 +937,7 @@ make reload does work but it's cumbersome and takes awhile to run.
 
 ### Ingest
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
-- need to define column attributes when setting up the template (by clicking on whitespace in header)
+- need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
 
 ### REST client
 - workgroups can be applied to samples, but only one at a time

@@ -851,6 +851,15 @@ esp client is NOT installed in the default python.
 
 make reload does work but it's cumbersome and takes awhile to run.
 
+---
+
+## Illumina expression API for indexes
+
+Kits contain:
+- i5/i7 adapters - name and index
+- i5/i7 names - adapter names
+- sequences - adapter indexes (without names)
+- primers - kits with only one index per read
 
 ---
 

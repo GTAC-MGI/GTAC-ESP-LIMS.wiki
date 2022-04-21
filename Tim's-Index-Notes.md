@@ -1,8 +1,17 @@
 ![IMG_0026](https://user-images.githubusercontent.com/91081406/164469940-c3f8fbb4-90aa-437c-a569-51f22c2f0e26.jpeg)
 
-i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2bp are added (AC) to handle sequencing downstream. there are also random sequence indexes that are needed. need to be able to sequence libraries with different combination of indexes. there should be some error checking on indexes before they are sequenced, and compatibility analysis. perhaps automatically adding 2bp where needed. need a dashboard / db view of all the indexes, ownership, and their statuses. indexes are assigned per lab, to somewhat prevent index collision.
+## Meeting notes
+
+i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2bp are added (AC) to handle sequencing downstream. 
+
+There are also random sequence indexes that are needed. Need to be able to sequence libraries with different combination of indexes. There should be some error checking on indexes before they are sequenced, and compatibility analysis, perhaps automatically adding 2bp where needed. 
+indexes are assigned per lab, to somewhat prevent index collision.
+
+Need a dashboard / db view of all the indexes, ownership, and their statuses. 
 
 ---
+
+## Notes from Jen Doias
 
 - need index assigning in library construction
 - we convert 8bp to 10bp currently (virtual indexes)
@@ -15,10 +24,9 @@ i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2b
 - indexes could be added as part of the ingest process for direct to seq
 - index names could be assigned to plate wells for that could be barcoded for easier access (for DNA)
 - need to check for index collision at library construction and library pooling
-- how should the UI work for selecting indexes? seleting from a list / typeahead is not desirable. maybe have indexes auto-assigned to wells in well-plates that can be barcoded, or break up the list by lab name or kit name
+- how should the UI work for selecting indexes? selecting from a list / typeahead is not desirable. maybe have indexes auto-assigned to wells in well-plates that can be barcoded, or break up the list by lab name or kit name
 - collisions are most likely to happen in library pooling from multiple labs
 
----
 
 - most libraries are dual-indexed
 - added to a cDNA fragment

@@ -4,9 +4,9 @@ Protocols and Workflows in the ESP UI should be named in the following format:
 
 For example:
 
-> SEQ Lab: Create Illumina Library
-> RNA Lab: Process QC Data
-> CLE Lab: Accession New Samples
+- SEQ Lab: Create Illumina Library
+- RNA Lab: Process QC Data
+- CLE Lab: Accession New Samples
 
 When creating new yaml files for workflows and protocols, or exporting from the Production server, filenames should use the following format:
 
@@ -14,9 +14,9 @@ When creating new yaml files for workflows and protocols, or exporting from the 
 
 For example:
 
-> seq_create_illumina_library_workflow.yml
-> rna_process_qc_data_protocol.yml
-> cle_accession_new_samples_protocol.yml
+- seq_create_illumina_library_workflow.yml
+- rna_process_qc_data_protocol.yml
+- cle_accession_new_samples_protocol.yml
 
 `wf.export(f"wfs/{wf.name.lower().replace(':', '').replace(' ', '_')}_workflow.yml", deep=False)`
 `pt.export(f"pts/{pt.name.lower().replace(':', '').replace(' ', '_')}_protocol.yml", deep=False)`

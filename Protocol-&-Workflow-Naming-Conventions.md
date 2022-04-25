@@ -18,5 +18,5 @@ For example:
 - rna_process_qc_data_protocol.yml
 - cle_accession_new_samples_protocol.yml
 
-`wf.export(f"wfs/{wf.name.lower().replace(':', '').replace(' ', '_')}_workflow.yml", deep=False)`
-`pt.export(f"pts/{pt.name.lower().replace(':', '').replace(' ', '_')}_protocol.yml", deep=False)`
+`wf.export(f"wfs/{wf.name.lower().replace(' lab:', '').replace(' ', '_')}_workflow.yml", deep=False)`
+`pt.export(f"pts/{pt.name.lower().replace(' lab:', '').replace(' ', '_')}_protocol.yml", deep=False)`

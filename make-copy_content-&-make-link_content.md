@@ -11,10 +11,10 @@ You can set up an Ansible task to create a symlink between the two by running `m
 Add this Ansible task to the bottom of the `Makefile`:
 
 ```
-copy_content: ## Only use for dev-content development, to update content files (scripts, etc).  env:dev uses symlinks`
-	`ANSIBLE_CONFIG=setup.cfg \`
-	`ANSIBLE_SSH_ARGS='-o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o IdentityFile=./.vagrant/machines/default/docker/private_key -o ControlMaster=auto -o ControlPersist=60s' \`
-	`ansible-playbook --connection=ssh --timeout=30 --limit="localhost" --inventory-file=roles/hosts --tags=copy_content -v roles/dev.yml
+copy_content: ## Only use for dev-content development, to update content files (scripts, etc).  env:dev uses symlinks
+	ANSIBLE_CONFIG=setup.cfg \
+	ANSIBLE_SSH_ARGS='-o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentitiesOnly=yes -o IdentityFile=./.vagrant/machines/default/docker/private_key -o ControlMaster=auto -o ControlPersist=60s' \
+	ansible-playbook --connection=ssh --timeout=30 --limit="localhost" --inventory-file=roles/hosts --tags=copy_content -v roles/dev.yml
 ```
 
 Set up `dev.yml` in the following way:

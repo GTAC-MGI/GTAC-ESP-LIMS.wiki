@@ -1,3 +1,5 @@
+<img width="759" alt="Screen Shot 2022-04-26 at 3 48 38 PM" src="https://user-images.githubusercontent.com/91081406/165389922-4c917219-7ba0-4495-9393-d2367a689428.png">
+
 ## copy_content
 
 ESP sometimes has issues importing yaml files (`make import`) or copying pipeline scripts to their appropriate home on the server (`make reload`). This solution provided by L7 should address these issues.

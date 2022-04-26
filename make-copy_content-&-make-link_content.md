@@ -6,7 +6,7 @@ In the VM:
 - `~/base` - maps development content that sits outside the VM (the source)
 - `~/Lab7_ESP` - where files reside on the server (the destination)
 
-You can set up an Ansible task to create a symlink between the two by running `make copy_content`.
+You can set up an Ansible task to copy between the two by running `make copy_content`.
 
 Add this Ansible task to the bottom of the `Makefile`:
 

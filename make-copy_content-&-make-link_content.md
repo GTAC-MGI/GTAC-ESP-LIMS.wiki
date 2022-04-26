@@ -4,7 +4,7 @@
 
 ESP sometimes has issues importing yaml files (`make import`) or copying pipeline scripts to their appropriate home on the server (`make reload`). This solution provided by L7 should address these issues.
 
-**Note:** Ansible tasks can be found in: `/home/vagrant/base/app/esp-content/roles/esp/tasks` (`~/base/app/esp-content/roles/esp/tasks`)
+**Note:** Ansible playbooks can be found in: `/home/vagrant/base/app/esp-content/roles/esp/tasks` (`~/base/app/esp-content/roles/esp/tasks`)
 
 In the VM:
 - `~/base` - maps development content that sits outside the VM (the source)

@@ -38,3 +38,6 @@ Need a dashboard / db view of all the indexes, ownership, and their statuses.
 - LIMS should keep track of what is single-indexed, and what is dual-indexed. single-indexes are usually handled elsewhere, and then brought back to MGI for analysis. this should all be tracked.
 - minimum hamming distance - each index has at least a difference of 3
 - duplicate indexes need to be checked before flowcells are filled.
+
+![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
+

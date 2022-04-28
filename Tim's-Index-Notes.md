@@ -39,5 +39,18 @@ Need a dashboard / db view of all the indexes, ownership, and their statuses.
 - minimum hamming distance - each index has at least a difference of 3
 - duplicate indexes need to be checked before flowcells are filled.
 
+---
+
 ![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
+
+## Additional Notes
+
+#### Reverse compliments
+
+Forward reads:
+5' -> 3'
+CGAT
+Reverse reads:
+3' -> 5'
+GCTA
 

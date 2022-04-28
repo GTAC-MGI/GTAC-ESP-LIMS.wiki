@@ -48,9 +48,10 @@ Need a dashboard / db view of all the indexes, ownership, and their statuses.
 #### Reverse compliments
 
 Forward reads:
-5' -> 3'
-CGAT
+`5' -> 3'`
+`CGAT`
+
 Reverse reads:
-3' -> 5'
-GCTA
+`3' -> 5'`
+`GCTA`
 

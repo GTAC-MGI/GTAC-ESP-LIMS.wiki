@@ -41,11 +41,6 @@ Need a dashboard / db view of all the indexes, ownership, and their statuses.
 
 ---
 
-![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
-
-<img width="1018" alt="Screen Shot 2022-04-28 at 11 30 15 AM" src="https://user-images.githubusercontent.com/91081406/165800577-4e060f1b-5041-4dd3-a788-439565f186be.png">
-
-
 ## Additional Notes
 
 #### Reverse compliments
@@ -57,4 +52,13 @@ Forward reads:
 Reverse reads:
 `3' -> 5'`
 `GCTA`
+
+---
+
+![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
+
+<img width="1018" alt="Screen Shot 2022-04-28 at 11 30 15 AM" src="https://user-images.githubusercontent.com/91081406/165800577-4e060f1b-5041-4dd3-a788-439565f186be.png">
+
+
+
 

@@ -1,4 +1,17 @@
-## ESP Client installation tweak
+## ESP Client Installation
+
+# setting up esp client
+cd app
+
+tar zxvf esp-bundle.tar.gz
+tar zxvf espclient.tar.gz
+
+cd espclient-2.4.1
+
+#edit requirements.txt to update pandas <1.3.0
+pip install -r requirements.txt
+
+cd .. && pip install espclient.tar.gz
 
 may need to update requirements.txt, which downgrades MarkupSafe to the most recent usable version in washu_gtac/app/espclient-2.4.1/requirements.txt:
 markupsafe==2.0.1

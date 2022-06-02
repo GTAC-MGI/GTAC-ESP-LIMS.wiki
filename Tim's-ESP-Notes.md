@@ -1,24 +1,3 @@
-## ESP Client Installation
-
-# setting up esp client
-cd app
-
-tar zxvf esp-bundle.tar.gz
-tar zxvf espclient.tar.gz
-
-cd espclient-2.4.1
-
-#edit requirements.txt to update pandas <1.3.0
-pip install -r requirements.txt
-
-cd .. && pip install espclient.tar.gz
-
-may need to update requirements.txt, which downgrades MarkupSafe to the most recent usable version in washu_gtac/app/espclient-2.4.1/requirements.txt:
-markupsafe==2.0.1
-
----
-
-
 ## ESP Definitions & Overview
 
 GTAC ID is generated in the first protocol of the Accessioning workflow.
@@ -545,19 +524,6 @@ make reload
 make import
 ```
 
-these need to be synced (for some reason):
-```
-Lab7_ESP/Data/content/pipelines/scripts
-/home/vagrant/base/content/pipelines    
-run 'make reload' (outside of vagrant) when you add a new script to sync.
-```
-
-or copy the files manually if 'make reload' is not working:
-
-```
-cp ~/base/content/pipelines/scripts/NEWFILE.py ~/Lab7_ESP/Data/content/pipelines/scripts/NEWFILE.py
-```
-
 ---
 
 after updating invokables.js, you need to run:
@@ -708,7 +674,7 @@ Note: setting 'return_dict=False' may return additional data not found in regula
     The projects API handles project objects and related functionality. Python functions for manipulating Projects.
 
 - Report
-    The report API handles reports and derivia!ve object types, including Applets and Doclets.
+    The report API handles reports and deriviative object types, including Applets and Doclets.
 
 - Resource
     API for performing "generic" resource manipulations.
@@ -722,7 +688,7 @@ Note: setting 'return_dict=False' may return additional data not found in regula
 
 - Sample
     Python API for manipulating Samples and SampleTypes.
-    Provides entity-related func!onality, including:
+    Provides entity-related functionality, including:
     - WorkflowableResource (UI: Entity) WorkflowableResourceType (UI: EntityType)
     - WorkflowableResourceClass (UI: EntityClass)
     Historically, WorkflowableResource was called Sample and the APIs have retained the nomenclature for backwards compatibility.
@@ -822,47 +788,6 @@ Each pipeline gets its own temp folder for files
 You can unhide columns in the LIMS for debugging
 
 You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
-
----
-
-## vagrant scp
-vagrant plugin install vagrant-scp
-
-vagrant scp <file> <dir>
-
-ex:
-vagrant scp test.txt /home/vagrant/
-
-more detailed pipeline files including how scripts are run '*.sh' and .err files with more informative run errors are here:
-~/Lab7_ESP/Data/pipeline
-
-ex:
-~/Lab7_ESP/Data/pipeline$ ls
-ss_test-20220324182219537  ss_test-20220324185251264  ss_test-20220324190150429 
-
-ls ss_test-20220324182219537
-lab7-pi-uuid.txt  ss_test-1.sh  ss_test-1.sh.err  ss_test-1.sh.out
-
-Python referred to by {{ param("apps", "python")}} is:
-/home/vagrant/client/bin/python
-
-This is NOT the same as the default python on the virtual machine:
-$which python
-/usr/local/bin/python
-
-vagrant ssh connection can run scripts via command line :
- /home/vagrant/client/bin/python hello_world.py
-
-install python modules not already in Python3.7 (if there are permission errors, run as sudo)
-/home/vagrant/client/bin/python -m pip install smartsheet-python-sdk
-
-When you run from your L7 instance, scripts will complete if you specify the  python version (probably better to use {{param("apps", "python")):
-/usr/local/bin/python $LAB7DATA/content/pipelines/scripts/hello_world.py
-/home/vagrant/client/bin/python $LAB7DATA/content/pipelines/scripts/hello_world.py
-
-esp client is NOT installed in the default python. 
-
-make reload does work but it's cumbersome and takes awhile to run.
 
 ---
 

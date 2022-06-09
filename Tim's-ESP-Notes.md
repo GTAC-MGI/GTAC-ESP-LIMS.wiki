@@ -842,6 +842,34 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 ---
 
+- custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
+
+---
+
+## Custom DB Queries (query only, no posts/updates, etc)
+
+Most commonly-used tables for implementations:
+- resource
+    - Common joins: resource_val (via resource_val.bound_resource_id ↔︎ resource.resource_id FK relationship)
+
+- workflowable_resource
+
+- resource_var
+    - Common joins: resource (via resource_var.resource_var_id ↔︎ resource.resource_id FK relationship)
+
+- resource_val
+    - Common joins: resource_var (via resource_val.resource_var_id ↔︎ resource_var.resource_var_id FK relationship)
+
+- step_instance_sample
+    - Common joins: resource_val (via step_instance_sample.association_id ↔︎  resource_val.step_instance_sample_id FK relationship)
+
+- resource_dependency
+    - Primary use-case for recursive queries
+
+- resource_action
+    - Audit log
+
+---
 
 ## Misc
 

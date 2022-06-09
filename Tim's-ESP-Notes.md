@@ -1,10 +1,6 @@
 ## Legacy LIMS
 
-The Legacy MGI LIMS was built by a large team over many years and is a big pile of....stuff.  It's scheduled to die with storage0/compute0.  It's really more of an ERP with a LIMS strapped on.  Toni doesn't use that directly.
-
 https://imp-lims.ris.wustl.edu/
-
-The Legacy GTAC LIMS was built by contractors and held together by duct tape applied by me....it's an obsolete Django/JQuery stack.  This is the one that Toni directly uses.
 
 http://gtac-lims-prod.us-east-1.elasticbeanstalk.com
 
@@ -14,21 +10,14 @@ Accessioning, library prep, and sequencing are all steps usually done by differe
 
 Accessioning done by Jen Doias, Liz, Mike.
 
-MGI account:
-stim / Fireworks3195_
-https://gscweb.gsc.wustl.edu
-https://imp-lims.ris.wustl.edu
-
 ---
 
 ## 3.0 Dev Environment Info
 
-docker-compose up
-
-docker-compose exec server bash
-
+- `docker-compose up`
+- `docker-compose exec server bash`
 - `conda activate` / `conda deactivate` for bringing up ESP client env, if not brought up by default
-- `l7 console` to bring up ipython with the lab7 module enabled
+- `l7 console` to bring up ipython/ptpython with the lab7 module enabled
 
 ---
 

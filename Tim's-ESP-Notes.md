@@ -1,3 +1,38 @@
+## Legacy LIMS
+
+The Legacy MGI LIMS was built by a large team over many years and is a big pile of....stuff.  It's scheduled to die with storage0/compute0.  It's really more of an ERP with a LIMS strapped on.  Toni doesn't use that directly.
+
+https://imp-lims.ris.wustl.edu/
+
+The Legacy GTAC LIMS was built by contractors and held together by duct tape applied by me....it's an obsolete Django/JQuery stack.  This is the one that Toni directly uses.
+
+http://gtac-lims-prod.us-east-1.elasticbeanstalk.com
+
+Toni looks up by customer, MGI looks up by Work Order
+
+Accessioning, library prep, and sequencing are all steps usually done by different groups of people.
+
+Accessioning done by Jen Doias, Liz, Mike.
+
+MGI account:
+stim / Fireworks3195_
+https://gscweb.gsc.wustl.edu
+https://imp-lims.ris.wustl.edu
+
+---
+
+## 3.0 Dev Environment Info
+
+docker-compose up
+
+docker-compose exec server bash
+
+- `conda activate` / `conda deactivate` for bringing up ESP client env, if not brought up by default
+- `l7 console` to bring up ipython with the lab7 module enabled
+
+---
+
+
 ## ESP Definitions & Overview
 
 GTAC ID is generated in the first protocol of the Accessioning workflow.
@@ -466,6 +501,15 @@ Experiment objects use tabular/Pandas-like data.
 
 ---
 
+## Debugging client / ESP client / LIMS python 
+
+- use ipython / bpython outside of the container with the ESP client installed globally
+- use the integrated debugger in VS Code
+
+
+---
+
+
 ## Programmatic Workflow Chains
 
 - obj = Object(obj_name) #obj retrevial
@@ -550,7 +594,7 @@ esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --sh
 
 ## Exporting Content as YAML files
 
-- need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo.
+- need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
 - use 'esp export --shallow'
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
 - When you are able to reuse a protocol, esp --port <port> export --shallow comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
@@ -573,7 +617,9 @@ You can also include additional directories into the search path for the `watch`
 
 This makes the process of iterating on multi-part configuration for an instance more manageable (especially since you can comment out items in the seed file to cut down on imports during development/testing).
 
+
 ---
+
 
 ## Python Interpreters
 
@@ -584,6 +630,7 @@ ESP client:
 /home/vagrant/client/bin/python
 {{param('apps', 'python')}} resolves to this interpreter
 this has access to esp module
+
 
 ---
 
@@ -617,7 +664,15 @@ CSV table can be used to embed a CSV or tab-delimited file in your report, rende
 
 ## Lab7 Module
 
-Note: setting 'return_dict=False' may return additional data not found in regular dict!
+- common lab7 module for sample interaction: `import lab7.sample.api as sapi`, `lab7.sample.api.lookup_generation`, `from lab7.utils import send_notification`
+
+- for making api calls with the lab7 module, use the built-in 'admin' and 'session' varialbes: `sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
+
+- debugging for the lab7 module is complicated and requires stopping & restarting web workers
+
+- *important* keep your python imports at the function level to avoid circular import problems, that could cause ESP services to boot-loop! will be fixed in version 3.1
+
+- Note: setting 'return_dict=False' may return additional data not found in regular dict!
 
 - Analysis
     The analysis module handles generating pipeline reports.
@@ -704,6 +759,31 @@ Note: setting 'return_dict=False' may return additional data not found in regula
 
 ---
 
+## Debugging Server-side Extensions (lab7 module)
+
+- We can use the standard Python debugger to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
+
+- Place a breakpoint in the file you are interested in
+
+```
+import pdb
+pdb.set_trace()
+```
+
+- Ensure your changes are synced properly: make serverext
+
+- Stop the web worker services: l7 stop l7-esp.http:*
+
+- Start a single web worker service: l7 start l7-esp.http:l7-esp.http.0
+
+- Put the webworker into the foreground: /usr/bin/python /usr/local/bin/supervisorctl fg l7-esp.http:l7-esp.http.0
+
+- Trigger your extension (e.g. transition samples, execute expression, etc.)
+
+- When you're finished debugging, you can re-sync your changes with the backend, then run l7 stop l7-esp.http:* and l7 start l7-esp.http:*
+
+---
+
 
 ## GTAC ID
 
@@ -728,6 +808,15 @@ For additional workflows:
 When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
 S = Illumina Library Pool
 
+
+---
+
+## SampleSheet vs Worksheet vs LimsAnalysis
+
+- It’s recommended that you interact with LIMS Worksheets via Experiment.protocols or *SampleSheet.protocols* which return a list of Worksheet objects.
+- esp.models.SampleSheet (/api/sample_sheets)
+- esp.models.Worksheet (/api/protocol_instance)
+- from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
 
 ---
 
@@ -946,6 +1035,70 @@ The bucket is mounted on the esp app server at /mnt/bartender.  We probably need
 ESP expects to be able to drop print jobs for BarTender off to a specified location.  I mounted an S3 bucket on the App Server as a storage volume.  We need to point ESP at that and then do whatever you do to get it to want to print a barcode....if it drops the print job off in the right place, the BarTender License Server over in Cortex should see it in the bucket and pick it up and print it on the Zebra barcode printer in Toni's lab.
 
 Just rigged up /etc/fstab so the bucket will get remounted if the app server gets rebooted.  So whenever L7/ESP is ready to print barcodes, we can give it a try.
+
+
+---
+
+
+
+## Masterclass Training
+
+- runsheet - any kind of file that provides instructions for an instrument
+- connector - python script(s) for generating runsheets and parsing results from an instrument - manages data inputs and outputs for instruments (pipeline script)
+- build and test scripts from analysis app first, outside of lims protocol
+- fyi group values in a protocol LIMS UI only show unique values, not duplicates
+- run help(esp.obj) in python console to access docstrings
+- probably best to dig in to docs via help in the CLI for the ESP obj
+- use stderr instead of print statements for debugging, sometimes print does not clear out between pipeline script runs?
+- a worksheet can be composed of multiple experiments
+- use SampleSheet instead of WorkSheet with esp client
+- install ipython in client env (container) for debugging purposes. or use esp client installed globally
+- would be helpful to export new ESP 3.0 yaml that was generated in 2.4.2 for new features that may have been since added.
+- install latest espclient: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
+- param groups are being deprecated in favor of config settings
+- there is a report element that can display a csv as a table
+
+---
+
+- `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
+- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
+- new configurations must be exported as yaml and put in to version control!
+- you can create Samples, experiments, and protocols with YAML files.
+
+---
+
+- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
+- workflow definition - the data behind the workflow, protocols, metadata, etc
+- workflow_instance - the actual running workflow with real data
+
+---
+
+
+- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
+- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols
+- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
+
+---
+
+- sample set 1: parent, 2: children
+
+---
+
+- Experiment chain - test data in YAML to populate a workflow chain
+
+'Next' column in protocol for `is_node_selected()` transition to automatically see next step can be named:
+- next step
+- next workflow
+- next action
+
+---
+
+- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
+- Pass / fail rules apply before transition strategies in a workflow chain.
+
+---
+
+
 
 
 

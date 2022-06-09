@@ -842,13 +842,11 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 ---
 
-- custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
-
----
-
 ## Custom DB Queries (query only, no posts/updates, etc)
 
-Most commonly-used tables for implementations:
+- custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
+
+### Most commonly-used tables for implementations:
 - resource
     - Common joins: resource_val (via resource_val.bound_resource_id ↔︎ resource.resource_id FK relationship)
 

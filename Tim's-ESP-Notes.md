@@ -299,6 +299,7 @@ Then you add a seed in roles/seed/content.yaml
 - ReportApp
 - vue 2.6.10 (implicitly included)
 - ag-grid-enterprise.min.js
+- d3.v2.js
 - Sortable.min.js
 - popper.min.js
 - moment.min.js

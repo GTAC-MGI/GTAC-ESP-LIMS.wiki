@@ -1,7 +1,9 @@
 ## Legacy LIMS
 
+Legacy MGI LIMS
 https://imp-lims.ris.wustl.edu/
 
+Legacy GTAC LIMS
 http://gtac-lims-prod.us-east-1.elasticbeanstalk.com
 
 Toni looks up by customer, MGI looks up by Work Order
@@ -150,6 +152,13 @@ You can access generational data on parent or grandparent samples with something
 
 ## Workflow Chain Transition Strategies
 
+transition:
+{{ is_node_selected() }}
+
+next step protocol;
+{{ next_node_choices() }}
+
+
 By default, ESP 2.4 offers 3 standard transition strategies:
 
 - identity: Workflow chain sample transition strategy that directly transitions the passing samples to the next workflow 
@@ -201,16 +210,6 @@ This was done because sampling of plants is typically done ad hoc (we could samp
 
 
 ---
-
-
-## Workflow Instance vs SampleSheet
-
-Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
-
-You can run sheets with multiple data from multiple experiments (and possibly projects)!
-
----
-
 
 ## Workgroups
 
@@ -806,6 +805,8 @@ S = Illumina Library Pool
 - esp.models.SampleSheet (/api/sample_sheets)
 - esp.models.Worksheet (/api/protocol_instance)
 - from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
+- Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
+- You can run sheets with multiple data from multiple experiments (and possibly projects)!
 
 ---
 
@@ -840,13 +841,16 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 - 'Save and Continue' in LIMS will take both you and your sample to the next protocol. 'Save' just forwards the sample.
 
+
 ---
 
-## Custom DB Queries (query only, no posts/updates, etc)
+
+## Custom DB Queries
 
 - custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
 
-### Most commonly-used tables for implementations:
+### Most commonly-used tables for implementations
+
 - resource
     - Common joins: resource_val (via resource_val.bound_resource_id ↔︎ resource.resource_id FK relationship)
 
@@ -867,7 +871,9 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 - resource_action
     - Audit log
 
+
 ---
+
 
 ## Misc
 
@@ -926,13 +932,9 @@ Kits contain:
 
 - for resubmits, ESP goes back to the relevant sample for that workflow, it doesn't create a new one and passes it through a new experiment - so you're not overwriting exiting data, you're creating a second experiment for the same workflow, with the same sample(s)
 
-- esp -P 11702 status
-
 - default pw is in dev.yml
 
 - work off of stage-gtac branch
-
-- Vagrant provision wipes out the whole DB!
 
 - each worksheet is 'tranactional' (historical)
 
@@ -1051,10 +1053,7 @@ ESP expects to be able to drop print jobs for BarTender off to a specified locat
 
 Just rigged up /etc/fstab so the bucket will get remounted if the app server gets rebooted.  So whenever L7/ESP is ready to print barcodes, we can give it a try.
 
-
 ---
-
-
 
 ## Masterclass Training
 
@@ -1093,11 +1092,7 @@ Just rigged up /etc/fstab so the bucket will get remounted if the app server get
 - use expressions for default values for values contained within a protocol, use data links for getting values from across protocols
 - sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
 
----
-
 - sample set 1: parent, 2: children
-
----
 
 - Experiment chain - test data in YAML to populate a workflow chain
 
@@ -1112,6 +1107,7 @@ Just rigged up /etc/fstab so the bucket will get remounted if the app server get
 - Pass / fail rules apply before transition strategies in a workflow chain.
 
 ---
+
 
 
 

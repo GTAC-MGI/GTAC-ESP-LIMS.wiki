@@ -90,9 +90,7 @@ Workflow definitions determine which Protocols are in a Workflow, how data flows
 
 Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
 
-
 ---
-
 
 ## Data Modeling
 
@@ -104,7 +102,6 @@ you could model one entity type to one sequence type, or one entity type to mult
 we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
 
 a sample protocol can only create one entity type!
-
 
 ---
 
@@ -123,9 +120,7 @@ Projects - collection of experiments and a very loose coupling of samples. Sampl
 
 Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
 
-
 ---
-
 
 ## Sample Protocols
 
@@ -148,7 +143,6 @@ You can access entity / sample values with something like: {{ sample_value('Volu
 You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
 
 ---
-
 
 ## Workflow Chain Transition Strategies
 
@@ -295,6 +289,8 @@ Then you add a seed in roles/seed/content.yaml
 
 
 ## Javascript Libraries
+
+`src=/static/js/lib.js`
 
 - ReportApp
 - vue 2.6.10 (implicitly included)

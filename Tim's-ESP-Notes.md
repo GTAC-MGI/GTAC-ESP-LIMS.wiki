@@ -23,7 +23,6 @@ Accessioning done by Jen Doias, Liz, Mike.
 
 ---
 
-
 ## ESP Definitions & Overview
 
 GTAC ID is generated in the first protocol of the Accessioning workflow.
@@ -807,14 +806,11 @@ S = Illumina Library Pool
 
 ---
 
-
 ## TapeStation Protocol Testing
 
 Toni: The locations on protocol 1 have to match, this tape was run starting in well A8 through H10 laid out in columns. As long as your fake samples are in one of those wells it should work. Screentape type should be RNA, analysis type should be eukaryotic.
 
-
 ---
-
 
 ## Builders
 
@@ -838,9 +834,29 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 - 'Save and Continue' in LIMS will take both you and your sample to the next protocol. 'Save' just forwards the sample.
 
-
 ---
 
+## General Debugging Tips
+
+### Pipelines (ESP Client)
+- Create an Experiment YAML (automated test) to execute an experiment up to the pipeline protocol
+- ‘Uncomplete’ and ‘Resubmit Pipeline’ after making changes to a pipeline script
+- Write to stdout i.e. print() (ok) or stderr i.e. sys.stderr.write (better)
+- Execute pipeline script in the client python environment (after supplying the context yourself)
+- No LimsAnalysis.current() → Worksheet(<UUID>)
+- Look at the stderr and stdout associated with a failing task
+- Test ESP Client in a standard Python terminal
+
+### Server-side Extensions
+- l7 console to test back-end APIs
+- data/logs for server logs (look at web worker-related services http.*)
+- VS Code debugger (turn off web workers, start up VS Code with 1)
+- Turn off the celery queue (via Config App → feature_flags-> async_calls)
+- Check Extensions Applet
+- invokables.py - Test via postman/API utility
+- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, Blank free-text field in LIMS will evaluate expressions on save
+
+---
 
 ## Custom DB Queries
 

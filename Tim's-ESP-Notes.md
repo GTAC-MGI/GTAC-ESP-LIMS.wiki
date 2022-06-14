@@ -7,103 +7,6 @@
 
 ---
 
-## ESP Definitions & Overview
-
-GTAC ID is generated in the first protocol of the Accessioning workflow.
-
-project > experiment > workflow chains > workflow > protocol (pipeline (computational) protocol > task || standard (human processed) protocol || sample (transformational) protocol) > workflowable entities (library pools || libraries || samples)
-
-protocol relationships - used to transform entities:
-    1-1 - one child per entity
-    fan-in - combines entities to create child entity
-    fan-out - splits an entity to separate child entity
-
-pipeline - computational workflows - ordererd collection / sequence of tasks (serial | parallel), can be used in applets & pipeline protocols. 
-    made up of computational steps (aka tasks). used for connectors, data analysis, LIMS task execution. 
-
-task - computational step in a pipeline, a pipeline building block, smallest unit of work (shell script, Python one-liners). built in admin section.
-
-data link - feeds data from one protocol to another automatically. set up in workflows.
-
-item - physical, consumable material used in a lab such as buffers, syringes, etc
-
-entity - any kind of usable, processable asset. sample | asset
-
-sample - type of entity, a subset of entity
-
-asset - type of entity, a subset of entity
-
-lineage - following a sample that is processed and transformed over multiple steps
-
-worksheet - collection of entities processed together in a lab. can be from multiple experiments but must have same workflow.
-
-provenance engine - builds provenance graphs that track entities, workflows, protocols, pipelines & files. used to show data on entities page re: 
-relationships for that entity.
-
-all provenance and audit trails are kept automatically, as with versioning
-
-provenance and audit trails are managed and kept in the background
-
-entity lineage - esp allows you to create parent / child relationships between entities
-
-data link - feeds data from one protocol to another automatically - used to pass data between protocols in a workflow
-
-param groups - namespaced key value stores; provide a single place to store values, as a predefined collection of key-value pairs, that can be used elsewhere in L7|ESP. (exists outside of workflow chains and protocols, don't worry about it now, possibly bad ui implemenation)
-
-analysis app - create pipelines here. designed primarily for bioinformaticians and software developers and includes a number of tools and views catered for working with compute resources and command lines.
-
-use param groups for const vars!
-
-workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
-
-can run sheets with multiple data from multiple experiments (and possibly projects)!
-
----
-
-## API Objects
-
-A Workflow Instance is the parent of a Protocol Instance.  Both WorkflowInstance and ProtocolInstance have what are called "StepInstanceSamples", otherwise known as rows.  
-
-A SampleSheet is an alternative grouping of 'StepInstanceSamples'. Furthermore, a WorkflowInstance is known in the code at times as an Experiment. A SampleSheet as a Batch.  We also refer to WorkflowChainInstances as Experiments sometimes, but the Chain Instance is really a tree of Workflow Instances.
-
-WorkflowInstances are equivalent to experiment submissions: a combination of a locked-in version of a Workflow definition with Samples to process with that Workflow definition.
-
-Workflow definitions determine which Protocols are in a Workflow, how data flows between the Protocols, and which Sample Types are allowed to enter a Workflow.
-
-Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
-
----
-
-## Data Modeling
-
-samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
-
-entity class -> entity type -> entity (instance) with a sequence type
-example - sample -> nucliec acid -> rna (rna00123)
-you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
-we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
-
-a sample protocol can only create one entity type!
-
----
-
-## Misc Notes
-
-The Data/conf directory contains the configuration files for the L7 Informatics System Services. The Data/conf/lab7.conf file contains configuration information for the L7 Informatics web server and system services. The Data/conf/postgresql.conf file contains configuration information used by the PostgreSQL database server.
-
-An individual with the Admin Role may edit these files to customize the L7 Informatics ESP installation. After editing, ESP should be restarted by running ./bin/l7 stop then ./bin/l7 start from the current version directory (refer to the cd command in the Quick Start Guide).
-
-The Data/database directory is reserved for the PostgreSQL database tables and files. Please do not modify these files.
-The Data/log directory contains various log files generated by ESP services.
-
-New projects: customers will fill out a Service Request Form (outside of LIMS/ESP) in the the Dynamics Customer Portal and these Requests will not always turn into a WorkOrder/Experiment/Project for a variety of reasons. These are distinctly different things (Request vs Work). The latter is initiated when we actually receive physical samples.
-
-Projects - collection of experiments and a very loose coupling of samples. Samples can be shared across projects,
-
-Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
-
----
-
 ## Sample Protocols
 
 There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
@@ -232,43 +135,7 @@ Use hidden fields populated with default values using the LIMS expression API to
 
 See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 
----
-
-## Applets
-
-L7: You can also add your own static files inside extensions/client.
-Just know that any static files won't be accessible for editing for anyone using Builders -> Applets (since you are linking/loading CSS/JS rather than doing it in the main file)
-I usually keep all my custom applet code html/cs/js in the same file unless it is a public library I want to load.
-
-Normally we will create an applets (and/or reports folder) under content.
-In there we can add the Applet and/or Report yml.
-
-applets.yml
-```
-- Scanning:
-    desc: |+
-        Scanning interface
-    contents: ${CWD}/scanning_applet.html
-    report_type: applet
-    tags:
-        - esp:applet
-- Sampling:
-    desc: |+
-        Applet used to periodically sample plants for analysis
-        by creating an experiment & sample sheet for processing
-        a cherry-picked group of samples into plates.
-    contents: ${CWD}/sampling_app.html
-    report_type: applet
-    tags:
-        - esp:applet
-```
-contents:
-key defines where to find the html file that houses your HTML/CSS/JS
-Then you add a seed in roles/seed/content.yaml
-
----
-
-## Javascript Libraries
+#### Javascript Libraries
 
 `src=/static/js/lib.js`
 
@@ -316,7 +183,7 @@ font-family: Open Sans,sans-serif; font-size: 14px;
 
 ---
 
-## Client-side JS API methods / properties
+#### Client-side JS API methods / properties
 
 - activeModal()
 - addChainButton(e, t)
@@ -384,173 +251,37 @@ invokables.js has access to Underscore.js
 
 ---
 
-## Python Development
+## Applets
 
-Python development can generally be broken in to two use cases:
-1. ESP client (ESP module) for running pipeline scripts - manipulating data directly with esp module or via rest apis. 
-2. invokables (Lab7 module) - creating custom api endpoints for js or 3rd parties to interact with. custom api endpoints only use POST, and can only return JSON.
+L7: You can also add your own static files inside extensions/client.
+Just know that any static files won't be accessible for editing for anyone using Builders -> Applets (since you are linking/loading CSS/JS rather than doing it in the main file)
+I usually keep all my custom applet code html/cs/js in the same file unless it is a public library I want to load.
 
-- add secrets to configuration app to use with third party apis.
-- use l7 console in the vm to try out lab7 apis, api endpoint tester!
-- Python scripts in ESP use the 3.5 interpreter.
-- new objects can be created / configured with json or imported yaml files
-- updating objects with the esp module makes use of obj.push(), obj.drop(), obj.create()
-- worksheet objects are based on pandas df
+Normally we will create an applets (and/or reports folder) under content.
+In there we can add the Applet and/or Report yml.
 
----
-
-## ESP client
-
-- install ESP client globally for easier debugging outside of the container. run the training session container and do: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
-
-- use `esp.options(...)` to run / debug pipeline scripts locally
-
-https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html#server-side-extensions
-
-- by default sits on same server as esp, talks directly to it 
-- uses pandas to read csv files, parse data
-- can ingest data from 3rd parties
-- custom objects can be created via create() or custom yml files
-- can put, post, delete, etc via class esp.base.Session
-- the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
-
-LimsAnalysis is a special class that can grab the current worksheet from which the pipeline was called.
-
+applets.yml
 ```
-from esp.models.analysis import LimsAnalysis
-worksheet = LimsAnalysis.current().sample_sheet
+- Scanning:
+    desc: |+
+        Scanning interface
+    contents: ${CWD}/scanning_applet.html
+    report_type: applet
+    tags:
+        - esp:applet
+- Sampling:
+    desc: |+
+        Applet used to periodically sample plants for analysis
+        by creating an experiment & sample sheet for processing
+        a cherry-picked group of samples into plates.
+    contents: ${CWD}/sampling_app.html
+    report_type: applet
+    tags:
+        - esp:applet
 ```
-
-see as good examples:
-- janus_pool_runsheet.py
-- generate_bioanalyzer_report.py
-
-#### esp.models.Objects
-
-- WorkflowChain - wf chain definitions
-- Workflow - wf definition
-- Experiment Chain - instance of wf chain
-    - ec.samples
-    - ec.project
-    - ec.experiments
-    - ec.chain
-    - ec.workflows
-    - ec.active # status
-    - ec.submit()
-    - ec.fill({config})
-- Experiment - meta/sample data for experiment, references a wf.
-    - hooks: before, actions (data, load, user/password, verify, run, wait), after
-    - exp.samples
-    - exp.project
-    - exp.workflow
-    - exp.sheet
-    - exp.protocols[n]
-    - exp.protocol(name)[col]
-    - exp.active # status
-    - exp.submit()
-    - exp.fill({config})
-    - exp.archive()
-- SampleSheet - instance of workflow
-    - ss.samples
-    - ss.protocol
-    - ss.protocols
-    - ss.experiments
-    - ss.project
-    - ss.add_experiment
-    - ss.archive
-    - ss.create
-    - ss.export
-    - ss.history
-- Worksheet - protocol instance
-
-Experiment objects use tabular/Pandas-like data.
-
----
-
-## Debugging client / ESP client / LIMS python 
-
-- use ipython / bpython outside of the container with the ESP client installed globally
-- use the integrated debugger in VS Code
-
----
-
-## Programmatic Workflow Chains
-
-- obj = Object(obj_name) #obj retrevial
-- obj.uuid #property access
-- obj.desc = "new desc here" #update obj prop
-- obj.push() #push simple changes to server
-- obj.drop() #for more complex changes, drop obj, create new 
-- obj.create({ params }) #create new obj
-
-
-```
-    import esp
-    from esp.models import WorkflowChain, ExperimentChain, SampleSheet
-    
-    ws = SampleSheet('cfdc20bb-dfe1-43ea-9468-39fed577b25e')
-    chain_def = WorkflowChain('PoC WF02')
-
-    payload = {
-        "name": "programmatic experiment3",
-        "chain": chain_def.uuid,
-        "project": "54445a57-b567-4480-9e8a-d208a04fe485",
-        "samples": ws.samples,
-        "workflow_instance": {"name": "programmatic worksheet2"}
-    }
-
-    ex = ExperimentChain.create(payload)
-    ex.submit()
-```    
-    
----
-
-## Development
-
-espclient pdf doc is really for the esp model, not the espclient model.
-
-the espclient class is slowly being deprecated in favor of the esp class. some connectors/integration still rely on the old espclient models (or a mix of esp and espclient models). there are no plans to remove espclient entirely, but esp is newer and the APIs are not the same.
-
-be sure to not run `esp.options(...)` in production!
-
-workflow_instance == experiment
-
-Most development with ESP module will use Experiment and Sample sheet models
-
-sample_sheet == all ‘sub sheets’ in a protocol
-
-When the pipeline runs from the UI, it creates a new folder in /data/ESP/Lab7_ESP/Data/pipeline/<name+datetime for pipeline>
-The pipeline is authenticated for the launching user via an API key file that is automatically added/removed when the pipeline is launched.
-You can manually generate an API key through the UI through the top-right icon -> User Settings menu.
-
-#### Syncing and updating
-
-after updating the repo, you must run:
-```
-make reload
-make import
-```
-
----
-
-after updating invokables.js, you need to run:
-```
-make clientext
-```
-and do a hard refresh in your browser.
-
----
-
-after updating invokables.py, you need to run:
-```
-make serverext
-```
-
-Exporting YAML from prod sever:
-
-```
-esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --shallow workflow_chain "GTAC@MGI Sequencing Workflow" > seq-wf.yml
-```
+contents:
+key defines where to find the html file that houses your HTML/CSS/JS
+Then you add a seed in roles/seed/content.yaml
 
 ---
 
@@ -560,6 +291,10 @@ esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --sh
 - use 'esp export --shallow'
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
 - When you are able to reuse a protocol, esp --port <port> export --shallow comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
+- `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
+- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
+- new configurations must be exported as yaml and put in to version control!
+- you can create Samples, experiments, and protocols with YAML files.
 
 #### esp watch
 
@@ -618,7 +353,170 @@ CSV table can be used to embed a CSV or tab-delimited file in your report, rende
 
 ---
 
-## Lab7 Module
+
+## Python Development
+
+Python development can generally be broken in to two use cases:
+1. ESP client (ESP module) for running pipeline scripts - manipulating data directly with esp module or via rest apis. 
+2. Lab7 module - creating custom api endpoints for js or 3rd parties to interact with. custom api endpoints only use POST, and can only return JSON.
+
+- add secrets to configuration app to use with third party apis.
+- use l7 console in the vm to try out lab7 apis, api endpoint tester!
+- Python scripts in ESP use the 3.5 interpreter.
+- new objects can be created / configured with json or imported yaml files
+- updating objects with the esp module makes use of obj.push(), obj.drop(), obj.create()
+- worksheet objects are based on pandas df
+
+---
+
+## ESP client (pipeline scripts)
+
+- install ESP client globally for easier debugging outside of the container. run the training session container and do: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
+- use `esp.options(...)` to run / debug pipeline scripts locally
+
+https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html#server-side-extensions
+
+- by default sits on same server as esp, talks directly to it 
+- uses pandas to read csv files, parse data
+- can ingest data from 3rd parties
+- custom objects can be created via create() or custom yml files
+- can put, post, delete, etc via class esp.base.Session
+- the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
+
+LimsAnalysis is a special class that can grab the current worksheet from which the pipeline was called.
+
+```
+from esp.models.analysis import LimsAnalysis
+worksheet = LimsAnalysis.current().sample_sheet
+```
+
+#### Debugging with ESP client
+
+- Create an Experiment YAML (automated test) to execute an experiment up to the pipeline protocol
+- ‘Uncomplete’ and ‘Resubmit Pipeline’ after making changes to a pipeline script
+- Write to stdout i.e. print() (ok) or stderr i.e. sys.stderr.write (better)
+- Execute pipeline script in the client python environment (after supplying the context yourself)
+- No LimsAnalysis.current() → Worksheet(<UUID>)
+- Look at the stderr and stdout associated with a failing task
+- Test ESP Client in a standard Python terminal
+
+#### esp.models.Objects
+
+- WorkflowChain - wf chain definitions
+- Workflow - wf definition
+- Experiment Chain - instance of wf chain
+    - ec.samples
+    - ec.project
+    - ec.experiments
+    - ec.chain
+    - ec.workflows
+    - ec.active # status
+    - ec.submit()
+    - ec.fill({config})
+- Experiment - meta/sample data for experiment, references a wf.
+    - hooks: before, actions (data, load, user/password, verify, run, wait), after
+    - exp.samples
+    - exp.project
+    - exp.workflow
+    - exp.sheet
+    - exp.protocols[n]
+    - exp.protocol(name)[col]
+    - exp.active # status
+    - exp.submit()
+    - exp.fill({config})
+    - exp.archive()
+- SampleSheet - instance of workflow
+    - ss.samples
+    - ss.protocol
+    - ss.protocols
+    - ss.experiments
+    - ss.project
+    - ss.add_experiment
+    - ss.archive
+    - ss.create
+    - ss.export
+    - ss.history
+- Worksheet - protocol instance
+
+Experiment objects use tabular/Pandas-like data.
+
+the espclient class is slowly being deprecated in favor of the esp class. some connectors/integration still rely on the old espclient models (or a mix of esp and espclient models). there are no plans to remove espclient entirely, but esp is newer and the APIs are not the same.
+
+be sure to not run `esp.options(...)` in production!
+
+workflow_instance == experiment
+
+Most development with ESP module will use Experiment and Sample sheet models
+
+sample_sheet == all ‘sub sheets’ in a protocol
+
+When the pipeline runs from the UI, it creates a new folder in /data/ESP/Lab7_ESP/Data/pipeline/<name+datetime for pipeline>
+The pipeline is authenticated for the launching user via an API key file that is automatically added/removed when the pipeline is launched.
+You can manually generate an API key through the UI through the top-right icon -> User Settings menu.
+
+---
+
+#### API Objects
+
+A Workflow Instance is the parent of a Protocol Instance.  Both WorkflowInstance and ProtocolInstance have what are called "StepInstanceSamples", otherwise known as rows.  
+
+A SampleSheet is an alternative grouping of 'StepInstanceSamples'. Furthermore, a WorkflowInstance is known in the code at times as an Experiment. A SampleSheet as a Batch.  We also refer to WorkflowChainInstances as Experiments sometimes, but the Chain Instance is really a tree of Workflow Instances.
+
+WorkflowInstances are equivalent to experiment submissions: a combination of a locked-in version of a Workflow definition with Samples to process with that Workflow definition.
+
+Workflow definitions determine which Protocols are in a Workflow, how data flows between the Protocols, and which Sample Types are allowed to enter a Workflow.
+
+Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
+
+---
+
+#### Data Modeling
+
+samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
+
+entity class -> entity type -> entity (instance) with a sequence type
+example - sample -> nucliec acid -> rna (rna00123)
+you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
+we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
+
+a sample protocol can only create one entity type!
+
+---
+
+#### Syncing and updating
+
+after updating the repo, you must run:
+```
+make reload
+make import
+```
+
+---
+
+after updating invokables.js, you need to run:
+```
+make clientext
+```
+and do a hard refresh in your browser.
+
+---
+
+after updating invokables.py, you need to run:
+```
+make serverext
+```
+
+Exporting YAML from prod sever:
+
+```
+esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --shallow workflow_chain "GTAC@MGI Sequencing Workflow" > seq-wf.yml
+```
+
+---
+
+## Lab7 Module (server-side extensions)
+
+- use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container
 
 - common lab7 module for sample interaction: `import lab7.sample.api as sapi`, `lab7.sample.api.lookup_generation`, `from lab7.utils import send_notification`
 
@@ -629,6 +527,8 @@ CSV table can be used to embed a CSV or tab-delimited file in your report, rende
 - *important* keep your python imports at the function level to avoid circular import problems, that could cause ESP services to boot-loop! will be fixed in version 3.1
 
 - Note: setting 'return_dict=False' may return additional data not found in regular dict!
+
+#### Lab7 objects
 
 - Analysis
     The analysis module handles generating pipeline reports.
@@ -713,32 +613,68 @@ CSV table can be used to embed a CSV or tab-delimited file in your report, rende
     - Role
     - Lab (UI: Workgroup)
 
+
+#### Debugging with the lab7 module
+
+- use `l7 console` to test back-end APIs
+- data/logs for server logs (look at web worker-related services http.*)
+- VS Code debugger (turn off web workers, start up VS Code with 1)
+- Turn off the celery queue (via Config App → feature_flags-> async_calls)
+- Check Extensions Applet
+- invokables.py - Test via postman/API utility
+- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, Blank free-text field in LIMS will evaluate expressions on save
+
 ---
 
-## Debugging Server-side Extensions (lab7 module)
-
-- We can use the standard Python debugger to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
+- use the standard Python debugger to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
 
 - Place a breakpoint in the file you are interested in
 
 ```
-import pdb
-pdb.set_trace()
+import ipdb
+ipdb.set_trace()
 ```
 
 - Ensure your changes are synced properly: make serverext
-
 - Stop the web worker services: l7 stop l7-esp.http:*
-
 - Start a single web worker service: l7 start l7-esp.http:l7-esp.http.0
-
 - Put the webworker into the foreground: /usr/bin/python /usr/local/bin/supervisorctl fg l7-esp.http:l7-esp.http.0
-
 - Trigger your extension (e.g. transition samples, execute expression, etc.)
-
 - When you're finished debugging, you can re-sync your changes with the backend, then run l7 stop l7-esp.http:* and l7 start l7-esp.http:*
 
 ---
+
+## Programmatic Workflow Chains
+
+- obj = Object(obj_name) #obj retrevial
+- obj.uuid #property access
+- obj.desc = "new desc here" #update obj prop
+- obj.push() #push simple changes to server
+- obj.drop() #for more complex changes, drop obj, create new 
+- obj.create({ params }) #create new obj
+
+
+```
+    import esp
+    from esp.models import WorkflowChain, ExperimentChain, SampleSheet
+    
+    ws = SampleSheet('cfdc20bb-dfe1-43ea-9468-39fed577b25e')
+    chain_def = WorkflowChain('PoC WF02')
+
+    payload = {
+        "name": "programmatic experiment3",
+        "chain": chain_def.uuid,
+        "project": "54445a57-b567-4480-9e8a-d208a04fe485",
+        "samples": ws.samples,
+        "workflow_instance": {"name": "programmatic worksheet2"}
+    }
+
+    ex = ExperimentChain.create(payload)
+    ex.submit()
+```    
+    
+---
+
 
 ## GTAC ID
 
@@ -806,6 +742,44 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 ---
 
+## Workflows
+
+- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
+- workflow definition - the data behind the workflow, protocols, metadata, etc
+- workflow_instance - the actual running workflow with real data
+- Experiment chain - test data in YAML to populate a workflow chain
+- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
+- Pass / fail rules apply before transition strategies in a workflow chain.
+- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
+- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols
+- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
+- sample set 1: parent, 2: children
+
+---
+
+'Next' column in protocol for `is_node_selected()` transition to automatically see next step can be named:
+- next step
+- next workflow
+- next action
+
+---
+
+## BarTender
+
+https://www.seagullscientific.com/support/downloads/app/
+
+Mark:
+
+I built an integration with the integration builder in BarTender and deployed it on the BarTender license server.  Theoretically it will read a file from the bucket if there is one there...I doubt it will work first time, but it's wired up enough to test.
+
+The bucket is mounted on the esp app server at /mnt/bartender.  We probably need to drop that path into the configuration somewhere and then do something that would print a barcode.
+
+ESP expects to be able to drop print jobs for BarTender off to a specified location.  I mounted an S3 bucket on the App Server as a storage volume.  We need to point ESP at that and then do whatever you do to get it to want to print a barcode....if it drops the print job off in the right place, the BarTender License Server over in Cortex should see it in the bucket and pick it up and print it on the Zebra barcode printer in Toni's lab.
+
+Just rigged up /etc/fstab so the bucket will get remounted if the app server gets rebooted.  So whenever L7/ESP is ready to print barcodes, we can give it a try.
+
+---
+
 ## Custom DB Queries
 
 - custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
@@ -840,50 +814,6 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 - then move on to custom APIs for easy debugging and development
 - use experiment yaml to load dummy data quickly
 
-### Pipelines (ESP Client)
-- Create an Experiment YAML (automated test) to execute an experiment up to the pipeline protocol
-- ‘Uncomplete’ and ‘Resubmit Pipeline’ after making changes to a pipeline script
-- Write to stdout i.e. print() (ok) or stderr i.e. sys.stderr.write (better)
-- Execute pipeline script in the client python environment (after supplying the context yourself)
-- No LimsAnalysis.current() → Worksheet(<UUID>)
-- Look at the stderr and stdout associated with a failing task
-- Test ESP Client in a standard Python terminal
-
-### Server-side Extensions
-- l7 console to test back-end APIs
-- data/logs for server logs (look at web worker-related services http.*)
-- VS Code debugger (turn off web workers, start up VS Code with 1)
-- Turn off the celery queue (via Config App → feature_flags-> async_calls)
-- Check Extensions Applet
-- invokables.py - Test via postman/API utility
-- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, Blank free-text field in LIMS will evaluate expressions on save
-
----
-
-## Misc
-
-Export only with —shallow option, except for pipelines - to attach corresponding tasks to
-
-Be mindful of spacing and indentation when copying and pasting YAML content!
-The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
-If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
-
-Data links used for adding default values from another protocol at the workflow level
-
-Make test - populate with dummy data
-
-Need to group things together in containers to get one protocol button per group on a sheet
-
-Group Samples: None, All, Column
-
-Reference tasks out from pipeline protocols!
-
-Each pipeline gets its own temp folder for files
-
-You can unhide columns in the LIMS for debugging
-
-You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
-
 ---
 
 ## Illumina expression API for indexes
@@ -897,35 +827,7 @@ Kits contain:
 ---
 
 
-## Training Notes 1
-
-- tags prefixed with esp: provide some functinality, do no alter them.
-- tags can be used to refer samples to experiments.
-- parent-child relationships can be set up in the samples app, outside of workflows if needed.
-- there is only one entity class currently: sample - there will be more in the future.
-- sample positions in instruments / containers (bioanalyzer chip) maps back to individual samples.
-- experiments are tracked at the workflow-level. each node in a workflow chain is considered an experiment.
-- each workflow is an experiment, so every time you go back a step in a chain, you are creating a new expermient.
-- for resubmits, ESP goes back to the relevant sample for that workflow, it doesn't create a new one and passes it through a new experiment - so you're not overwriting exiting data, you're creating a second experiment for the same workflow, with the same sample(s)
-- default pw is in dev.yml
-- work off of stage-gtac branch
-- each worksheet is 'tranactional' (historical)
-- Pipelines originally were for bioinformatics, but now can be applied for other things, thus why they exist in the Analysis app.
-- entites => samples (on the backend) for historical reasons.
-- workflowable = entity or sample
-- almost everything that can be done in the ui can be done in the esp cli.
-- entity id and entity name are synonomous in the backend.
-- pipeline protocol - output_protocol - what the downstream protocol should be - where the results should go
-- there is a *bug* when you update a protocol, the sample set value is reset.
-- everything in LIMS can be consider transactional.
-- sample is an entity class in the backend. in the backend everything is a sample, for historical reasons.
-- Testing with the SDK - uses pytest, can auto-setup experiments and worksheets, passing data through them. do integration tests.
-
-
----
-
-
-## Training Notes 2
+## Training Notes
 
 ### Entities
 - Process Data under Samples / Entities, view the history of an entity and relationships
@@ -1001,26 +903,66 @@ Kits contain:
 - send login info in auth header
 - or send api key generated from user settings
 
+### Misc
 
-## BarTender
+Export only with —shallow option, except for pipelines - to attach corresponding tasks to
 
-https://www.seagullscientific.com/support/downloads/app/
+Be mindful of spacing and indentation when copying and pasting YAML content!
+The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
+If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 
-Mark:
+Data links used for adding default values from another protocol at the workflow level
 
-I built an integration with the integration builder in BarTender and deployed it on the BarTender license server.  Theoretically it will read a file from the bucket if there is one there...I doubt it will work first time, but it's wired up enough to test.
+Make test - populate with dummy data
 
-The bucket is mounted on the esp app server at /mnt/bartender.  We probably need to drop that path into the configuration somewhere and then do something that would print a barcode.
+Need to group things together in containers to get one protocol button per group on a sheet
 
-ESP expects to be able to drop print jobs for BarTender off to a specified location.  I mounted an S3 bucket on the App Server as a storage volume.  We need to point ESP at that and then do whatever you do to get it to want to print a barcode....if it drops the print job off in the right place, the BarTender License Server over in Cortex should see it in the bucket and pick it up and print it on the Zebra barcode printer in Toni's lab.
+Group Samples: None, All, Column
 
-Just rigged up /etc/fstab so the bucket will get remounted if the app server gets rebooted.  So whenever L7/ESP is ready to print barcodes, we can give it a try.
+Reference tasks out from pipeline protocols!
+
+Each pipeline gets its own temp folder for files
+
+You can unhide columns in the LIMS for debugging
+
+You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
+
+The Data/conf directory contains the configuration files for the L7 Informatics System Services. The Data/conf/lab7.conf file contains configuration information for the L7 Informatics web server and system services. The Data/conf/postgresql.conf file contains configuration information used by the PostgreSQL database server.
+
+An individual with the Admin Role may edit these files to customize the L7 Informatics ESP installation. After editing, ESP should be restarted by running ./bin/l7 stop then ./bin/l7 start from the current version directory (refer to the cd command in the Quick Start Guide).
+
+The Data/database directory is reserved for the PostgreSQL database tables and files. Please do not modify these files.
+The Data/log directory contains various log files generated by ESP services.
+
+Projects - collection of experiments and a very loose coupling of samples. Samples can be shared across projects,
+
+Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
 
 ---
 
-## Masterclass Training
+- tags prefixed with esp: provide some functinality, do no alter them.
+- tags can be used to refer samples to experiments.
+- parent-child relationships can be set up in the samples app, outside of workflows if needed.
+- there is only one entity class currently: sample - there will be more in the future.
+- sample positions in instruments / containers (bioanalyzer chip) maps back to individual samples.
+- experiments are tracked at the workflow-level. each node in a workflow chain is considered an experiment.
+- each workflow is an experiment, so every time you go back a step in a chain, you are creating a new expermient.
+- for resubmits, ESP goes back to the relevant sample for that workflow, it doesn't create a new one and passes it through a new experiment - so you're not overwriting exiting data, you're creating a second experiment for the same workflow, with the same sample(s)
+- default pw is in dev.yml
+- work off of stage-gtac branch
+- each worksheet is 'tranactional' (historical)
+- Pipelines originally were for bioinformatics, but now can be applied for other things, thus why they exist in the Analysis app.
+- entites => samples (on the backend) for historical reasons.
+- workflowable = entity or sample
+- almost everything that can be done in the ui can be done in the esp cli.
+- entity id and entity name are synonomous in the backend.
+- pipeline protocol - output_protocol - what the downstream protocol should be - where the results should go
+- there is a *bug* when you update a protocol, the sample set value is reset.
+- everything in LIMS can be consider transactional.
+- sample is an entity class in the backend. in the backend everything is a sample, for historical reasons.
+- Testing with the SDK - uses pytest, can auto-setup experiments and worksheets, passing data through them. do integration tests.
 
-### General Notes
+---
 
 - runsheet - any kind of file that provides instructions for an instrument
 - connector - python script(s) for generating runsheets and parsing results from an instrument - manages data inputs and outputs for instruments (pipeline script)
@@ -1036,41 +978,22 @@ Just rigged up /etc/fstab so the bucket will get remounted if the app server get
 - param groups are being deprecated in favor of config settings
 - there is a report element that can display a csv as a table
 
----
-
-### Exporting Content
-
-- `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
-- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
-- new configurations must be exported as yaml and put in to version control!
-- you can create Samples, experiments, and protocols with YAML files.
 
 ---
 
-### Workflows
+## Local Training DB Creds
 
-- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
-- workflow definition - the data behind the workflow, protocols, metadata, etc
-- workflow_instance - the actual running workflow with real data
-- Experiment chain - test data in YAML to populate a workflow chain
-- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
-- Pass / fail rules apply before transition strategies in a workflow chain.
-
----
-
-- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
-- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols
-- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
-- sample set 1: parent, 2: children
-
----
-
-'Next' column in protocol for `is_node_selected()` transition to automatically see next step can be named:
-- next step
-- next workflow
-- next action
-
----
+```
+{
+  "label": "localhost:lab7",
+  "host": "localhost",
+  "user": "l7esp",
+  "port": 1487,
+  "ssl": false,
+  "database": "lab7",
+  "password": ""
+}
+```
 
 
 

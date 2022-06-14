@@ -1,19 +1,3 @@
-## Legacy LIMS
-
-Legacy MGI LIMS 
-https://imp-lims.ris.wustl.edu/
-
-Legacy GTAC LIMS
-http://gtac-lims-prod.us-east-1.elasticbeanstalk.com
-
-Toni looks up by customer, MGI looks up by Work Order
-
-Accessioning, library prep, and sequencing are all steps usually done by different groups of people.
-
-Accessioning done by Jen Doias, Liz, Mike.
-
----
-
 ## 3.0 Dev Environment Info
 
 - `docker-compose up`
@@ -416,6 +400,8 @@ Python development can generally be broken in to two use cases:
 ---
 
 ## ESP client
+
+- install ESP client globally for easier debugging outside of the container. run the training session container and do: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
 
 https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html#server-side-extensions
 
@@ -1045,7 +1031,6 @@ Just rigged up /etc/fstab so the bucket will get remounted if the app server get
 - use SampleSheet instead of WorkSheet with esp client
 - install ipython in client env (container) for debugging purposes. or use esp client installed globally
 - would be helpful to export new ESP 3.0 yaml that was generated in 2.4.2 for new features that may have been since added.
-- install latest espclient: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
 - param groups are being deprecated in favor of config settings
 - there is a report element that can display a csv as a table
 
@@ -1084,21 +1069,6 @@ Just rigged up /etc/fstab so the bucket will get remounted if the app server get
 - next action
 
 ---
-
-
-## Local Training DB Creds
-
-```
-{
-  "label": "localhost:lab7",
-  "host": "localhost",
-  "user": "l7esp",
-  "port": 1487,
-  "ssl": false,
-  "database": "lab7",
-  "password": ""
-}
-```
 
 
 

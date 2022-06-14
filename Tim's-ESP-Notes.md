@@ -403,6 +403,8 @@ Python development can generally be broken in to two use cases:
 
 - install ESP client globally for easier debugging outside of the container. run the training session container and do: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
 
+- use `esp.options(...)` to run / debug pipeline scripts locally
+
 https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html#server-side-extensions
 
 - by default sits on same server as esp, talks directly to it 

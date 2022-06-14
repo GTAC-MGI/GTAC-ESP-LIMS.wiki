@@ -1,8 +1,8 @@
 [ESP production site](https://gtac-mgi-lims.wustl.edu/#/home)
 
-[Online documentation](https://gtac-mgi-lims.wustl.edu/doc/index.html)
+[ESP end-user documentation](https://gtac-mgi-lims.wustl.edu/doc/index.html)
 
-[ESP in-depth docs](https://wustl.app.box.com/folder/152316909061?s=o58pgm2rvnzz77u1mirfwjg1jof0fwio)
+[ESP developer docs](https://wustl.app.box.com/folder/152316909061?s=o58pgm2rvnzz77u1mirfwjg1jof0fwio)
 
 [ESP SDK docs](https://cdn.l7esp.com/docs/sdk/latest/)
 

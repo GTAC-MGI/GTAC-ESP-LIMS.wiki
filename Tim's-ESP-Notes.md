@@ -2,7 +2,7 @@
 
 - `docker-compose up`
 - `docker-compose exec server bash`
-- `conda activate` / `conda deactivate` for bringing up ESP client env, if not brought up by default
+- `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython/ptpython with the lab7 module enabled
 
 ---
@@ -622,7 +622,7 @@ esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --sh
 - Turn off the celery queue (via Config App → feature_flags-> async_calls)
 - Check Extensions Applet
 - invokables.py - Test via postman/API utility
-- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, Blank free-text field in LIMS will evaluate expressions on save
+- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, Blank free-text field in LIMS will evaluate expressions on save, and are evaluated from left to right.
 
 ---
 
@@ -751,7 +751,7 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 - You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
 - Pass / fail rules apply before transition strategies in a workflow chain.
 - sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
-- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols
+- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
 - sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
 - sample set 1: parent, 2: children
 

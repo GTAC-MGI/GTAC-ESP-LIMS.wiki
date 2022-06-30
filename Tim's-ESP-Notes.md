@@ -3,7 +3,7 @@
 - `docker-compose up`
 - `docker-compose exec server bash`
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
-- `l7 console` to bring up ipython/ptpython with the lab7 module enabled
+- `l7 console` to bring up ipython with the lab7 module enabled
 
 ---
 
@@ -399,6 +399,8 @@ worksheet = LimsAnalysis.current().sample_sheet
 - No LimsAnalysis.current() → Worksheet(<UUID>)
 - Look at the stderr and stdout associated with a failing task
 - Test ESP Client in a standard Python terminal
+- ~/data/project$ tail -f ../log/l7-esp.http.*
+- ESP services crash often, use 'l7 status' and 'l7 restart'
 
 #### esp.models.Objects
 

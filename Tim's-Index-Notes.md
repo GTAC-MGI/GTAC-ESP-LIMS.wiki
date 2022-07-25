@@ -1,6 +1,18 @@
-![IMG_0026](https://user-images.githubusercontent.com/91081406/164469940-c3f8fbb4-90aa-437c-a569-51f22c2f0e26.jpeg)
+## Adapters vs Indexes
+
+From Matt:
+
+A typical adapter used for Illumina sequencing is a designed sequence that contains several things including indexes.  The adapter is ligated to the specific DNA/RNA that you are interested in sequencing and contains the sequencing primers (R1, R2), index sequencing primers and index sequences (i7, i5).
+ 
+Here is an adapter that contains indexes.
+
+![image001](https://user-images.githubusercontent.com/91081406/180834182-b5da0ae9-3b49-42c7-8b70-3ab0fcfe920e.png)
+
+---
 
 ## Meeting notes
+
+![IMG_0026](https://user-images.githubusercontent.com/91081406/164469940-c3f8fbb4-90aa-437c-a569-51f22c2f0e26.jpeg)
 
 i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2bp are added (AC) to handle sequencing downstream. 
 

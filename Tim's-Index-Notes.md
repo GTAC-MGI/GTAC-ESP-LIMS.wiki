@@ -8,6 +8,10 @@ Here is an adapter that contains indexes.
 
 ![image001](https://user-images.githubusercontent.com/91081406/180834182-b5da0ae9-3b49-42c7-8b70-3ab0fcfe920e.png)
 
+Library kits may contain adapters unique to that kit.  Meaning you would have a library kit that is compatible with Illumina sequencing (P5 and P7) along with unique indexes in that adapter that are unique to the kit (i5 and i7).  We use these at MGI along with libraries that come in through direct to seq.  We also have a large list of adapters that were synthesized specifically for MGI (CLE, DNA prep and RNA prep each have a set of 384 that are unique to their labs).  Those adapters are all common in that they are compatible with Illumina sequencing (P5 and P7) yet they all contain unique dual indexes within the adapters (i5 and i7) to identify the insert.
+
+To take that a step further, some library kits allow you to use your own adapters (as I described with the sets we had synthesized unique to the labs), while others require you to use the adapters provided in the library kit.  Obviously, we try to use our unique indexes as much as possible, but we are still forced to use library kit adapters at times.
+
 ---
 
 ## Meeting notes

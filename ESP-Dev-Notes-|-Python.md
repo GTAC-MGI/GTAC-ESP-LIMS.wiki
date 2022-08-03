@@ -5,7 +5,7 @@
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled
 
---
+---
 
 ## Git Branching
 

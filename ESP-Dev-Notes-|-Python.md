@@ -506,46 +506,6 @@ Toni: The locations on protocol 1 have to match, this tape was run starting in w
 
 ---
 
-## BarTender
-
-https://www.seagullscientific.com/support/downloads/app/
-
-The bucket is mounted on the esp app server at /mnt/bartender.  We probably need to drop that path into the configuration somewhere and then do something that would print a barcode.
-
-ESP expects to be able to drop print jobs for BarTender off to a specified location.  I mounted an S3 bucket on the App Server as a storage volume.  We need to point ESP at that and then do whatever you do to get it to want to print a barcode....if it drops the print job off in the right place, the BarTender License Server over in Cortex should see it in the bucket and pick it up and print it on the Zebra barcode printer in Toni's lab.
-
-Just rigged up /etc/fstab so the bucket will get remounted if the app server gets rebooted.  So whenever L7/ESP is ready to print barcodes, we can give it a try.
-
----
-
-## Custom DB Queries
-
-- custom query yaml files located in: `l7esp/data/queries` (one level up from `data` in the container.
-
-### Most commonly-used tables for implementations
-
-- resource
-    - Common joins: resource_val (via resource_val.bound_resource_id ↔︎ resource.resource_id FK relationship)
-
-- workflowable_resource
-
-- resource_var
-    - Common joins: resource (via resource_var.resource_var_id ↔︎ resource.resource_id FK relationship)
-
-- resource_val
-    - Common joins: resource_var (via resource_val.resource_var_id ↔︎ resource_var.resource_var_id FK relationship)
-
-- step_instance_sample
-    - Common joins: resource_val (via step_instance_sample.association_id ↔︎  resource_val.step_instance_sample_id FK relationship)
-
-- resource_dependency
-    - Primary use-case for recursive queries
-
-- resource_action
-    - Audit log
-
----
-
 ## General Debugging Tips
 
 - start working in the L7 console / bpython
@@ -587,9 +547,6 @@ Kits contain:
 - data link values will override values at the protocol level.
 - you cannot start a workflow with a sample protocol.
 
-### Prod updates
-- keeping any changes in prod in sync with dev? enable business practice to have any changes made in prod by lab managers notify dev so that they can make changes locally. Or update roles to restrict functionality.
-
 ### Ingest
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
 - need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
@@ -620,9 +577,6 @@ Kits contain:
 - use 'expression' decorator
 - include APIcall if you need to make api calls
 - import python modules as needed to avoid circular imports
-
-### Report Bug Fix
-- export the yaml, then import it back in to fix the file download bug
 
 ### Custom endpoints
 - send login info in auth header

@@ -5,6 +5,15 @@
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled
 
+--
+
+## Git Branching
+
+Always branch from stage. Stage will get merged in to master for deploying builds to production.
+Branch naming: 
+- gtac/feat-###
+- gtac/bug-###
+
 ---
 
 ## Exporting YAML from prod sever
@@ -12,6 +21,33 @@
 ```
 esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --shallow workflow_chain "GTAC@MGI Sequencing Workflow" > seq-wf.yml
 ```
+
+---
+
+## GTAC ID
+
+GTAC IDs are generated in record service request protocols.
+
+Unique sample identifier for ESP/Bartender labeling – RNAseq workflow = GTAC ID & Pool ID
+
+In order to generate a 2D barcode for the labels, the identifier must be 13 characters long. We have designed the Bartender template to hide the first 6 characters and only print the last 7 characters for the human readable ID. The ID should have 6 integers and a single letter suffix to identify the entity type. The actual IDs would be 000000000123R, 000000000124R, etc. But for the label and all locations this appears in ESP, it should appear as 000123 or 000123R etc. In every location that ESP displays the sample name, there should also be this identifier displayed as well. ESP should assign these integers sequentially as new samples/specimens are accessioned. For Bartender, the suffix should be assigned based on which entity we are making labels per list below.
+
+This identifier should stick with the sample through all steps of the process, just changing suffix but not the integers. It cannot be the same as the ESP assigned entity number, since that may change through the different steps of the process.
+
+Suffixes to be used:
+* T = Tissue
+* E = Cells
+* Y = Lysate
+* R = total RNA/RNA
+* C = cDNA
+* M = mRNA
+* L = Illumina Library
+
+For additional workflows:
+* D = gDNA/DNA
+
+When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
+S = Illumina Library Pool
 
 ---
 
@@ -110,25 +146,16 @@ Add picklist column with the default expression:
 {{ next_node_choices() }}
 ```
 
-'Send to Next Workflow' button is now added automatically.
-
----
-
-## Git Branching
-
-Always branch from stage. Stage will get merged in to master for deploying builds to production.
-Branch naming: 
-- gtac/feat-###
-- gtac/bug-###
+'Send to Next Workflow' button is now added automatically in 3.0.
 
 ---
 
 ## Exporting Content as YAML files
 
 - need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
-- use 'esp export --shallow'
+- use `esp export --shallow`
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
-- When you are able to reuse a protocol, esp --port <port> export --shallow comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
+- When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
 - `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
 - custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
 - new configurations must be exported as yaml and put in to version control!
@@ -138,56 +165,21 @@ Branch naming:
 
 During development, it's useful to have real-time updates of changes you make to content config files. This is possible with the `watch` entrypoint. To use the `watch` entrypoint, include `watch` before your `seed` or `import` command:
 
+```
   ~$ # with seed
   ~$ python -m esp watch seed /path/to/content.yml
 
   ~$ # with import
   ~$ python -m esp watch import workflow /path/to/workflow.yml
+```
 
 This will monitor the directory containing that seed file for changes and will run the command any time a change occurs. Notably, this helps shorten the develop/test cycle for content in the SDK, where `make import` isn't necessary to re-seed an instance with content. With this the `watch` entrypoint will watch for changes made by developers and update their esp instance in real-time.
 
 You can also include additional directories into the search path for the `watch` entrypoint. For example, to watch a content directory in the SDK and run `seed` each time a change is made in that directory, you can use:
 
-  ~$ python -m esp watch --include=./content seed ./roles/content.yml
+  `~$ python -m esp watch --include=./content seed ./roles/content.yml`
 
 This makes the process of iterating on multi-part configuration for an instance more manageable (especially since you can comment out items in the seed file to cut down on imports during development/testing).
-
----
-
-## Python Interpreters
-
-ESP server:
-/home/vagrant/Lab7_ESP/current/sys/bin/python
-
-ESP client:
-/home/vagrant/client/bin/python
-{{param('apps', 'python')}} resolves to this interpreter
-this has access to esp module
-
----
-
-## Report UI Element Types
-
-fixed-html
-Fixed HTML can be used to embed the HTML contents into the report, such as those produced by the fastqc tool.
-  
-raw-file
-help: Raw file can be used to display the contents of a file "as-is" in the report.
-  
-file-details
-File Details can be used to display details about a file, including its name, updated time, and a download link.
-  
-html-file
-HTML file can be used to embed the contents of an HTML file into the report, such as those produced by the fastqc tool.
-  
-iframe-file
-IIFrame file can be used to embed a file as an iframe, using the mimetype appropriate for that file.
-  
-image
-Image can be used to embed an image in your report.
-  
-csv-table
-CSV table can be used to embed a CSV or tab-delimited file in your report, rendered as an HTML table.
 
 ---
 
@@ -198,8 +190,6 @@ Python development can generally be broken in to two use cases:
 2. Lab7 module - creating custom api endpoints for js or 3rd parties to interact with. custom api endpoints only use POST, and can only return JSON.
 
 - add secrets to configuration app to use with third party apis.
-- use l7 console in the vm to try out lab7 apis, api endpoint tester!
-- Python scripts in ESP use the 3.5 interpreter.
 - new objects can be created / configured with json or imported yaml files
 - updating objects with the esp module makes use of obj.push(), obj.drop(), obj.create()
 - worksheet objects are based on pandas df
@@ -207,11 +197,6 @@ Python development can generally be broken in to two use cases:
 ---
 
 ## ESP client (pipeline scripts)
-
-- install ESP client globally for easier debugging outside of the container. run the training session container and do: `pip install http://localhost:8002/pypi/espclient-3.0.0-py2.py3-none-any.whl`
-- use `esp.options(...)` to run / debug pipeline scripts locally
-
-https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html#server-side-extensions
 
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
@@ -314,6 +299,36 @@ sample_sheet == all ‘sub sheets’ in a protocol
 
 ---
 
+#### Data & Process Modeling
+
+samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
+
+entity class -> entity type -> entity (instance) with a sequence type
+example - sample -> nucliec acid -> rna (rna00123)
+you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
+we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
+
+a sample protocol can only create one entity type!
+
+*Workflows*
+- in general, split a workflow if there is a handoff of samples between two different users.
+- if a process takes more than one day, it's a good idea to split the workflow.
+- if you need to repeat a step, it should be it's own workflow.
+- data link values will override values at the protocol level.
+- you cannot start a workflow with a sample protocol.
+- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
+- workflow definition - the data behind the workflow, protocols, metadata, etc
+- workflow_instance - the actual running workflow with real data
+- Experiment chain - test data in YAML to populate a workflow chain
+- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
+- Pass / fail rules apply before transition strategies in a workflow chain.
+- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
+- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
+- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
+- sample set 1: parent, 2: children
+
+---
+
 #### API Objects
 
 A Workflow Instance is the parent of a Protocol Instance.  Both WorkflowInstance and ProtocolInstance have what are called "StepInstanceSamples", otherwise known as rows.  
@@ -325,19 +340,6 @@ WorkflowInstances are equivalent to experiment submissions: a combination of a l
 Workflow definitions determine which Protocols are in a Workflow, how data flows between the Protocols, and which Sample Types are allowed to enter a Workflow.
 
 Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
-
----
-
-#### Data Modeling
-
-samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
-
-entity class -> entity type -> entity (instance) with a sequence type
-example - sample -> nucliec acid -> rna (rna00123)
-you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
-we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
-
-a sample protocol can only create one entity type!
 
 ---
 
@@ -419,6 +421,11 @@ make serverext
 
 #### Debugging with the lab7 module
 
+```
+import ipdb
+ipdb.set_trace()
+```
+
 - use `l7 console` to test back-end APIs
 - data/logs for server logs (look at web worker-related services http.*)
 - VS Code debugger (turn off web workers, start up VS Code with 1)
@@ -429,15 +436,9 @@ make serverext
 
 ---
 
-- use the standard Python debugger to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
+- use the standard Python debugger in VS Code to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
 
 - Place a breakpoint in the file you are interested in
-
-```
-import ipdb
-ipdb.set_trace()
-```
-
 - Ensure your changes are synced properly: `make serverext`
 - Stop the web worker services: `l7 stop l7-esp.http:*`
 - Start a single web worker service: `l7 start l7-esp.http:l7-esp.http.0`
@@ -445,33 +446,6 @@ ipdb.set_trace()
 - Trigger your extension (e.g. transition samples, execute expression, etc.)
 - When you're finished debugging, you can re-sync your changes with the backend, then run `l7 stop l7-esp.http:*` and `l7 start l7-esp.http:*`
     
----
-
-## GTAC ID
-
-GTAC IDs are generated in record service request protocols.
-
-Unique sample identifier for ESP/Bartender labeling – RNAseq workflow = GTAC ID & Pool ID
-
-In order to generate a 2D barcode for the labels, the identifier must be 13 characters long. We have designed the Bartender template to hide the first 6 characters and only print the last 7 characters for the human readable ID. The ID should have 6 integers and a single letter suffix to identify the entity type. The actual IDs would be 000000000123R, 000000000124R, etc. But for the label and all locations this appears in ESP, it should appear as 000123 or 000123R etc. In every location that ESP displays the sample name, there should also be this identifier displayed as well. ESP should assign these integers sequentially as new samples/specimens are accessioned. For Bartender, the suffix should be assigned based on which entity we are making labels per list below.
-
-This identifier should stick with the sample through all steps of the process, just changing suffix but not the integers. It cannot be the same as the ESP assigned entity number, since that may change through the different steps of the process.
-
-Suffixes to be used:
-* T = Tissue
-* E = Cells
-* Y = Lysate
-* R = total RNA/RNA
-* C = cDNA
-* M = mRNA
-* L = Illumina Library
-
-For additional workflows:
-* D = gDNA/DNA
-
-When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
-S = Illumina Library Pool
-
 ---
 
 ## SampleSheet vs Worksheet vs LimsAnalysis
@@ -488,21 +462,6 @@ S = Illumina Library Pool
 ## TapeStation Protocol Testing
 
 Toni: The locations on protocol 1 have to match, this tape was run starting in well A8 through H10 laid out in columns. As long as your fake samples are in one of those wells it should work. Screentape type should be RNA, analysis type should be eukaryotic.
-
----
-
-## Workflows
-
-- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
-- workflow definition - the data behind the workflow, protocols, metadata, etc
-- workflow_instance - the actual running workflow with real data
-- Experiment chain - test data in YAML to populate a workflow chain
-- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
-- Pass / fail rules apply before transition strategies in a workflow chain.
-- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
-- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
-- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
-- sample set 1: parent, 2: children
 
 ---
 
@@ -539,13 +498,6 @@ Kits contain:
     - resubmit: send a sample back, with the relevant entity type by looking back up to the previous generation of entity.
 - {{ is_node_selected() }} added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
 - workflow chains are *not* versioned.
-
-### Workflows
-- in general, split a workflow if there is a handoff of samples between two different users.
-- if a process takes more than one day, it's a good idea to split the workflow.
-- if you need to repeat a step, it should be it's own workflow.
-- data link values will override values at the protocol level.
-- you cannot start a workflow with a sample protocol.
 
 ### Ingest
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity

@@ -2,10 +2,10 @@
 
 The user interface supports the following extensions: invokables.js, renderers.js, and fas-overrides.js, in descending order of usage likelihood.
 
-ESP/Lab7_ESP/current/lib/www/static/js/invokable.js - use to add functions for onRender() and onChange() event handlers. prefer this to inline.
+invokable.js - use to add functions for onRender() and onChange() event handlers. prefer this to inline.
 Loaded in LIMS, Reports, and Applet apps. Therefore, any functions, objects, or variables placed in this file are available to protocol event handlers (onrender, onchange) as well as to reports and applets. Other than loading symbols from this file, ESP does not do anything special with this file.
 
-ESP/Lab7_ESP/current/lib/www/static/js/renderers.js - adds custom column renders
+renderers.js - adds custom column renders
 Loaded by the LIMS app. Unlike invokables.js, ESP will examine renderers.js for specific symbols and process them if found.
 
 fas-overrides.js is a file loaded in global scope on every page. As with api_callback on the server-side, this file should only be used in circumstances where other techniques fail to adequately address user-needs and the functionality required is so specific to a single use-case that others would not benefit from the functionality as a more general feature.

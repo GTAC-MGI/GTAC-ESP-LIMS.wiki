@@ -19,15 +19,7 @@ Branch naming:
 
 ---
 
-## Exporting YAML from prod sever
-
-```
-esp -H gtac-mgi-lims.wustl.edu -P 443 -u admin@localhost -p PASSWORD export --shallow workflow_chain "GTAC@MGI Sequencing Workflow" > seq-wf.yml
-```
-
----
-
-## GTAC ID
+## GTAC IDs
 
 GTAC IDs are generated in record service request protocols.
 

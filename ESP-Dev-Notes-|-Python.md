@@ -35,6 +35,11 @@ You can access entity / sample values with something like: {{ sample_value('Volu
 
 You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
 
+## Workgroups
+
+Referred to as 'labs' in the API
+https://l7informatics.zendesk.com/hc/en-us/requests/1372
+
 ---
 
 ## Workflow Chain Transition Strategies
@@ -42,8 +47,7 @@ You can access generational data on parent or grandparent samples with something
 transition:
 {{ is_node_selected() }}
 
-
-By default, ESP 2.4 offers 3 standard transition strategies:
+3 standard transition strategies:
 
 - identity: Workflow chain sample transition strategy that directly transitions the passing samples to the next workflow 
 
@@ -94,13 +98,6 @@ This was done because sampling of plants is typically done ad hoc (we could samp
 
 ---
 
-## Containers
-
-- containers link to samples, but samples do not link back to containers
-- need to manually add a Resource Link to a Container on entity items and manually update that value in order to link samples back to containers
-
----
-
 ## Move to Next Workflow
 
 'Next' column in protocol for `is_node_selected()` transition to automatically see next step can be named:
@@ -117,19 +114,6 @@ Add picklist column with the default expression:
 
 ---
 
-## Workgroups
-
-Referred to as 'labs' in the API
-https://l7informatics.zendesk.com/hc/en-us/requests/1372
-
----
-
-## Flexview
-
-how to set flexview the default - you can use api.worksheetVue.activeView=‘flex’ in the onrender to set it when you enter the protocol
-
----
-
 ## Git Branching
 
 Always branch from stage. Stage will get merged in to master for deploying builds to production.
@@ -138,7 +122,6 @@ Branch naming:
 - gtac/bug-###
 
 ---
-
 
 ## Exporting Content as YAML files
 
@@ -389,29 +372,6 @@ make serverext
 
 - Note: setting 'return_dict=False' may return additional data not found in regular dict!
 
-#### Lab7 objects
-
-- Analysis
-    The analysis module handles generating pipeline reports.
-
-- Concierge
-    The concierge module handles configuration objects and handle some ESP service-related functionality. Note that configuration objects are not resources.
-
-- Container
-    The container API handles L7|ESP containers/locations.
-
-- Expression
-    The expression API handles L7|ESP expression functionality, notably evaluating expressions.
-
-- Inventory
-    The Inventory API handles inventory-related functionality, including:
-    - Customers
-    - Vendors
-    - Services
-    - Service Types 
-    - Inventory Item Types
-    - Inventory Items
-
 - L7FS
     The l7fs module handles ESP’s File registry. Python API for the Lab7 file system.
     create_file() returns file as dict.
@@ -430,17 +390,6 @@ make serverext
 
 - Notification  
     The notification module handles sending L7|ESP notfications. Note that notifications are not resources.
-
-- Param
-    The param API handles param groups.
-
-- Pipeline
-    Python functions for manipulating Task, Pipeline, and their instances.
-    The pipeline API handles pipeline-related functionality including:
-    - Pipeline 
-    - PipelineInstance
-    - Task
-    - TaskInstance
 
 - Projects
     The projects API handles project objects and related functionality. Python functions for manipulating Projects.
@@ -468,13 +417,6 @@ make serverext
 - Search
     Provides access to ESP's global search facility.
 
-- User
-    Provides access to ESP’s IAM functionality, including: 
-    - User
-    - Role
-    - Lab (UI: Workgroup)
-
-
 #### Debugging with the lab7 module
 
 - use `l7 console` to test back-end APIs
@@ -496,47 +438,14 @@ import ipdb
 ipdb.set_trace()
 ```
 
-- Ensure your changes are synced properly: make serverext
-- Stop the web worker services: l7 stop l7-esp.http:*
-- Start a single web worker service: l7 start l7-esp.http:l7-esp.http.0
-- Put the webworker into the foreground: /usr/bin/python /usr/local/bin/supervisorctl fg l7-esp.http:l7-esp.http.0
+- Ensure your changes are synced properly: `make serverext`
+- Stop the web worker services: `l7 stop l7-esp.http:*`
+- Start a single web worker service: `l7 start l7-esp.http:l7-esp.http.0`
+- Put the webworker into the foreground: `/usr/bin/python /usr/local/bin/supervisorctl fg l7-esp.http:l7-esp.http.0`
 - Trigger your extension (e.g. transition samples, execute expression, etc.)
-- When you're finished debugging, you can re-sync your changes with the backend, then run l7 stop l7-esp.http:* and l7 start l7-esp.http:*
-
----
-
-
-## Programmatic Workflow Chains
-
-- obj = Object(obj_name) #obj retrevial
-- obj.uuid #property access
-- obj.desc = "new desc here" #update obj prop
-- obj.push() #push simple changes to server
-- obj.drop() #for more complex changes, drop obj, create new 
-- obj.create({ params }) #create new obj
-
-
-```
-    import esp
-    from esp.models import WorkflowChain, ExperimentChain, SampleSheet
-    
-    ws = SampleSheet('cfdc20bb-dfe1-43ea-9468-39fed577b25e')
-    chain_def = WorkflowChain('PoC WF02')
-
-    payload = {
-        "name": "programmatic experiment3",
-        "chain": chain_def.uuid,
-        "project": "54445a57-b567-4480-9e8a-d208a04fe485",
-        "samples": ws.samples,
-        "workflow_instance": {"name": "programmatic worksheet2"}
-    }
-
-    ex = ExperimentChain.create(payload)
-    ex.submit()
-```    
+- When you're finished debugging, you can re-sync your changes with the backend, then run `l7 stop l7-esp.http:*` and `l7 start l7-esp.http:*`
     
 ---
-
 
 ## GTAC ID
 
@@ -579,30 +488,6 @@ S = Illumina Library Pool
 ## TapeStation Protocol Testing
 
 Toni: The locations on protocol 1 have to match, this tape was run starting in well A8 through H10 laid out in columns. As long as your fake samples are in one of those wells it should work. Screentape type should be RNA, analysis type should be eukaryotic.
-
----
-
-## Builders
-
-- All content ends up under the /data/ESP/Lab7_ESP/Data/content/ folder as yaml files.
-
-- Data that uses these yaml files are stored in the DB.
-
-- Updates to config json needs changes to be pushed to the DB.
-
-- Save As... to save some entities as new / clone.
-
-- Consumable item types can not be partially consumed (no decimal values allowed).
-
-- Instruction fields for protocols support markdown. Or you could link to files that include SOP instructions.
-
-- Protocols: entity protocols vs protocol columns (entries for each row, or for the entire protocol).
-
-- SSO will not work with Approval protocol fields - the user needs an ESP password to offer approval, independent of SSO creds.
-
-- Data between workflows in a workflow chain require a transition strategy between them. There can be custom strategies.
-
-- 'Save and Continue' in LIMS will take both you and your sample to the next protocol. 'Save' just forwards the sample.
 
 ---
 
@@ -753,7 +638,7 @@ If you add a dash for the name so that it matches other items into a .yml file, 
 
 Data links used for adding default values from another protocol at the workflow level
 
-Make test - populate with dummy data
+`make test` - populate with dummy data
 
 Need to group things together in containers to get one protocol button per group on a sheet
 

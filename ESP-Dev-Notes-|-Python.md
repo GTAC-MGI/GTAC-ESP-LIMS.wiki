@@ -332,24 +332,12 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ---
 
-## Syncing and updating
+## Lab7 Module (server-side extensions)
 
-after updating the repo, you must run:
-```
-make reload
-make import
-```
-
----
-
-after updating invokables.py, you need to run:
+after updating invokables.py, expressions.py, etc, you need to run:
 ```
 make serverext
 ```
-
----
-
-## Lab7 Module (server-side extensions)
 
 - use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container
 

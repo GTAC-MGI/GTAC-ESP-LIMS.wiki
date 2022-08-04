@@ -223,7 +223,9 @@ Python development can generally be broken in to two use cases:
 
 After updating a pipeline script, you must copy it to the appropriate location like so:
 
-`~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py`
+```
+~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py
+```
 
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
@@ -341,6 +343,11 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 after updating invokables.py, expressions.py, etc, you need to run:
 ```
 make serverext
+```
+
+To update both server and client-side code, you can run:
+```
+make ext
 ```
 
 - use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container

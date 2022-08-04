@@ -224,7 +224,7 @@ Python development can generally be broken in to two use cases:
 After updating a pipeline script, you must copy it to the appropriate location like so:
 
 ```
-~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py
+cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py
 ```
 
 - by default sits on same server as esp, talks directly to it 

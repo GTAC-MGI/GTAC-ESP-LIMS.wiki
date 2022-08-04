@@ -48,45 +48,40 @@ S = Illumina Library Pool
 
 ## Sample Protocols
 
-There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
+- There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
+- You can only create one entity type per sample protocol!
+- Sample protocols cannot be repeated, if something needs to be changed, the workflow needs to be re-started.
+- The actual fan-in/fan-out and child sample creation happens in the sample protocol itself - that is why it can't be the 1st protocol in a workflow.  It needs some setup data from a standard protocol to transform parent samples -> child samples.
+- For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
+- For a fan-in protocol, you will need to specify how to group parents to fan-in to a child sample.
+- Counter-intuitively, you can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
+- You can access entity / sample values with something like: {{ sample_value('Volume') }}
+- You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
 
-Can only create one entity type!
+## Entities
+- Process Data under Samples / Entities, view the history of an entity and relationships
+- container types are versioned - so it's often better to keep the 'contains' field as the least restricted as possible
 
-Sample protocols cannot be repeated, if something needs to be changed, the workflow needs to be re-started.
-
-The actual fan-in/fan-out and child sample creation happens in the sample protocol itself - that is why it can't be the 1st protocol in a workflow.  It needs some setup data from a standard protocol to transform parent samples -> child samples.
-
-For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
-
-For a fan-in protocol, you will need to specify how to group parents to fan-in to a child sample.
-
-Counter-intuitively, you can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
-
-You can access entity / sample values with something like: {{ sample_value('Volume') }}
-
-You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
-
-## Workgroups
-
-Referred to as 'labs' in the API
-https://l7informatics.zendesk.com/hc/en-us/requests/1372
-
----
+## Workflow Chains
+- what is a 'virtual transition'? just moving 'backwards' in the wf chain.
+- transitions: 
+    - createsample: allows you to create a sample as part of the transition. supports a 1-to-n sample creation. does not support n-to-n transitions. normally don't use this, use a sample protocol instead.
+    - identity: same sample that ends a workflow will start the next workflow
+    - resubmit: send a sample back, with the relevant entity type by looking back up to the previous generation of entity.
+- {{ is_node_selected() }} added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
+- workflow chains are *not* versioned.
 
 ## Workflow Chain Transition Strategies
 
 transition:
 {{ is_node_selected() }}
 
-3 standard transition strategies:
-
+### 3 standard transition strategies:
 - identity: Workflow chain sample transition strategy that directly transitions the passing samples to the next workflow 
-
 - resubmit: Workflow chain sample transition strategy that resubmits the original Samples that are ancestors of the current passing Samples. May be several WorkflowInstances upstream in the WorkflowChainInstance. 
-
 - createsample: Workflow chain sample transition strategy that creates new Samples that are 1-to-1 children of the passing Samples. 
 
-MGI also has custom 'create_kit_child_samples' strategy
+GTAC also has custom 'create_kit_child_samples' strategy
 
 The other transition strategies are custom transitions for your project and are Server extensions (./extensions/server/transition_strategies.py) and are decorated with the @transition_strategy decorator.
 There are doc strings for these custom strategies, but there are no additional UI elements for them currently.
@@ -129,7 +124,7 @@ This was done because sampling of plants is typically done ad hoc (we could samp
 
 ---
 
-## Move to Next Workflow
+## Moving Samples to Next Workflow
 
 'Next' column in protocol for `is_node_selected()` transition to automatically see next step can be named:
 - next step
@@ -142,6 +137,39 @@ Add picklist column with the default expression:
 ```
 
 'Send to Next Workflow' button is now added automatically in 3.0.
+
+---
+
+## Data & Process Modeling
+samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
+
+entity class -> entity type -> entity (instance) with a sequence type
+example - sample -> nucliec acid -> rna (rna00123)
+you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
+we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
+
+a sample protocol can only create one entity type!
+
+## Workflows
+- in general, split a workflow if there is a handoff of samples between two different users.
+- if a process takes more than one day, it's a good idea to split the workflow.
+- if you need to repeat a step, it should be it's own workflow.
+- data link values will override values at the protocol level.
+- you cannot start a workflow with a sample protocol.
+- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
+- workflow definition - the data behind the workflow, protocols, metadata, etc
+- workflow_instance - the actual running workflow with real data
+- Experiment chain - test data in YAML to populate a workflow chain
+- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
+- Pass / fail rules apply before transition strategies in a workflow chain.
+- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
+- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
+- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
+- sample set 1: parent, 2: children
+
+## Workgroups
+Referred to as 'labs' in the API
+https://l7informatics.zendesk.com/hc/en-us/requests/1372
 
 ---
 
@@ -210,12 +238,8 @@ worksheet = LimsAnalysis.current().sample_sheet
 #### Debugging with ESP client
 
 - Create an Experiment YAML (automated test) to execute an experiment up to the pipeline protocol
-- ‘Uncomplete’ and ‘Resubmit Pipeline’ after making changes to a pipeline script
 - Write to stdout i.e. print() (ok) or stderr i.e. sys.stderr.write (better)
-- Execute pipeline script in the client python environment (after supplying the context yourself)
-- No LimsAnalysis.current() → Worksheet(<UUID>)
-- Look at the stderr and stdout associated with a failing task
-- Test ESP Client in a standard Python terminal
+- Execute pipeline script in the client python environment (after supplying the context yourself, see below)
 - ~/data/project$ tail -f ../log/l7-esp.http.*
 - ESP services crash often, use 'l7 status' and 'l7 restart'
 
@@ -282,7 +306,7 @@ export LAB7_TASK_UUID='3df4c639-e415-44f0-827b-0f95322cf1b9'
 
 Experiment objects use tabular/Pandas-like data.
 
-the espclient class is slowly being deprecated in favor of the esp class. some connectors/integration still rely on the old espclient models (or a mix of esp and espclient models). there are no plans to remove espclient entirely, but esp is newer and the APIs are not the same.
+the `espclient` class is slowly being deprecated in favor of the `esp` class. some connectors/integration still rely on the old `espclient` models (or a mix of `esp` and `espclient` models). there are no plans to remove `espclient` entirely, but `esp` is newer and the APIs are not the same.
 
 be sure to not run `esp.options(...)` in production!
 
@@ -294,37 +318,7 @@ sample_sheet == all ‘sub sheets’ in a protocol
 
 ---
 
-#### Data & Process Modeling
-
-samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
-
-entity class -> entity type -> entity (instance) with a sequence type
-example - sample -> nucliec acid -> rna (rna00123)
-you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
-we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
-
-a sample protocol can only create one entity type!
-
-*Workflows*
-- in general, split a workflow if there is a handoff of samples between two different users.
-- if a process takes more than one day, it's a good idea to split the workflow.
-- if you need to repeat a step, it should be it's own workflow.
-- data link values will override values at the protocol level.
-- you cannot start a workflow with a sample protocol.
-- workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
-- workflow definition - the data behind the workflow, protocols, metadata, etc
-- workflow_instance - the actual running workflow with real data
-- Experiment chain - test data in YAML to populate a workflow chain
-- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
-- Pass / fail rules apply before transition strategies in a workflow chain.
-- sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
-- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
-- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
-- sample set 1: parent, 2: children
-
----
-
-#### API Objects
+## API Objects
 
 A Workflow Instance is the parent of a Protocol Instance.  Both WorkflowInstance and ProtocolInstance have what are called "StepInstanceSamples", otherwise known as rows.  
 
@@ -338,7 +332,7 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ---
 
-#### Syncing and updating
+## Syncing and updating
 
 after updating the repo, you must run:
 ```
@@ -365,9 +359,9 @@ make serverext
 
 - debugging for the lab7 module is complicated and requires stopping & restarting web workers
 
-- *important* keep your python imports at the function level to avoid circular import problems, that could cause ESP services to boot-loop! will be fixed in version 3.1
-
 - Note: setting 'return_dict=False' may return additional data not found in regular dict!
+
+### Lab7 Objects
 
 - L7FS
     The l7fs module handles ESP’s File registry. Python API for the Lab7 file system.
@@ -480,19 +474,6 @@ Kits contain:
 
 ## Training Notes
 
-### Entities
-- Process Data under Samples / Entities, view the history of an entity and relationships
-- container types are versioned - so it's often better to keep the 'contains' field as the least restricted as possible
-
-### Workflow Chains
-- what is a 'virtual transition'? just moving 'backwards' in the wf chain.
-- transitions: 
-    - createsample: allows you to create a sample as part of the transition. supports a 1-to-n sample creation. does not support n-to-n transitions. normally don't use this, use a sample protocol instead.
-    - identity: same sample that ends a workflow will start the next workflow
-    - resubmit: send a sample back, with the relevant entity type by looking back up to the previous generation of entity.
-- {{ is_node_selected() }} added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
-- workflow chains are *not* versioned.
-
 ### Ingest
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
 - need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
@@ -529,30 +510,19 @@ Kits contain:
 - or send api key generated from user settings
 
 ### Misc
-
-Export only with —shallow option, except for pipelines - to attach corresponding tasks to
-
-Be mindful of spacing and indentation when copying and pasting YAML content!
+- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
+- Be mindful of spacing and indentation when copying and pasting YAML content!
 The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
-
-Data links used for adding default values from another protocol at the workflow level
-
-`make test` - populate with dummy data
-
-Need to group things together in containers to get one protocol button per group on a sheet
-
-Group Samples: None, All, Column
-
-You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
-
-The Data/conf directory contains the configuration files for the L7 Informatics System Services. The Data/conf/lab7.conf file contains configuration information for the L7 Informatics web server and system services. The Data/conf/postgresql.conf file contains configuration information used by the PostgreSQL database server.
-
-An individual with the Admin Role may edit these files to customize the L7 Informatics ESP installation. After editing, ESP should be restarted by running `l7 stop` then `l7 start` from the current version directory.
-
-Projects - collection of experiments and a very loose coupling of samples. Samples can be shared across projects,
-
-Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
+- Data links used for adding default values from another protocol at the workflow level
+-`make test` - populate with dummy data
+- Need to group things together in containers to get one protocol button per group on a sheet
+- Group Samples: None, All, Column
+- You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
+- The Data/conf directory contains the configuration files for the L7 Informatics System Services. The Data/conf/lab7.conf file contains configuration information for the L7 Informatics web server and system services. The Data/conf/postgresql.conf file contains configuration information used by the PostgreSQL database server.
+- An individual with the Admin Role may edit these files to customize the L7 Informatics ESP installation. After editing, ESP should be restarted by running `l7 stop` then `l7 start` from the current version directory.
+- Projects - collection of experiments and a very loose coupling of samples. Samples can be shared across projects,
+- Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
 
 ---
 

@@ -255,7 +255,7 @@ ipdb.set_trace(context=10)
 ```
 
 When the pipeline runs from the UI, it creates a new folder in 
-`~/data/pipeline<name+datetime>`
+`~/data/pipeline/pipeline-name-<name+datetime>`
 
 The pipeline is authenticated for the launching user via an API key file that is automatically added/removed when the pipeline is launched.
 You can manually generate an API key through the UI through the top-right icon -> User Settings menu.

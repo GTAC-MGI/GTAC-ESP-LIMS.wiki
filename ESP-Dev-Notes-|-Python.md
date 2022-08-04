@@ -509,6 +509,14 @@ Kits contain:
 - send login info in auth header
 - or send api key generated from user settings
 
+### DevOps Notes
+The data folder is part of a volume that persists between container stop/starts.  The content folder here represents the "installed/runtime" files. The data/project folder is a bind mount from your host system project that represents the source files.
+ 
+By default, only `make install` will copy the source files over to the runtime files. An alternative solution is to `cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py`
+A more extensible solution is to use a custom Ansible task (link content or sometimes called "copy" content) to symlink from `~/data/project/content` inside the container to `~/data/content`.  `make copy_content`
+ 
+Production releases will always get make install'ed to reseed yamls, copy client extensions into the static files directory, copy the python extensions into the l7ext folder.  Because these folders will be part of a volume, you can blow away the container after the make install and still have the static/extension files that aren't stored in the database.
+
 ### Misc
 - Export only with —shallow option, except for pipelines - to attach corresponding tasks to
 - Be mindful of spacing and indentation when copying and pasting YAML content!

@@ -221,6 +221,10 @@ Python development can generally be broken in to two use cases:
 
 # ESP client (pipeline scripts)
 
+After updating a pipeline script, you must copy it to the appropriate location like so:
+
+`~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py`
+
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
 - can ingest data from 3rd parties

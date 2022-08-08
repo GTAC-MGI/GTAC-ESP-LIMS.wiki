@@ -5,6 +5,8 @@
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
 - install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
+- https://www.docker.com/blog/how-to-develop-inside-a-container-using-visual-studio-code-remote-containers/
+- https://code.visualstudio.com/docs/remote/containers
 
 ---
 

@@ -4,8 +4,23 @@
 - `docker-compose exec server bash`
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
-- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
+
+---
+
+## Running VS Code in Docker Container
+
+1. Start Docker container outside of VS Code as normal
+2. Log in to the container and run `make install`
+3. Activate the ESP Python environment `source ~/data/extensions/client/bin/activate`
+4. Open VS Code
+5. From the blue icon in the bottom left or from the command palette, run 'open in container'
+6. If VS Code can't find the workspace, choose `opt/l7esp/data/project`
+7. (Re-)install the Python VS Code extension inside the container
+8. Run the debugger!
+
 - https://code.visualstudio.com/docs/remote/containers
+- https://code.visualstudio.com/docs/editor/debugging#_launch-configurations
+- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
 
 ---
 
@@ -573,9 +588,3 @@ If you add a dash for the name so that it matches other items into a .yml file, 
 - would be helpful to export new ESP 3.0 yaml that was generated in 2.4.2 for new features that may have been since added.
 - param groups are being deprecated in favor of config settings
 - there is a report element that can display a csv as a table
-
-
-
-
-
-

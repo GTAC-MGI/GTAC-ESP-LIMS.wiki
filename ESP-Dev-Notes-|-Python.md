@@ -238,6 +238,8 @@ Python development can generally be broken in to two use cases:
 
 # ESP client (pipeline scripts)
 
+Pipeline scripts are only updated in ESP when you run `make install` which is a hassle. It's easier just to copy the script to where it needs to go.
+
 After updating a pipeline script, you must copy it to the appropriate location like so:
 
 ```

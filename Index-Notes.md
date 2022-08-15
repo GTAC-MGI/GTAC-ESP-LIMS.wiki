@@ -86,3 +86,5 @@ Reverse reads:
 
 ![indexes](https://user-images.githubusercontent.com/91081406/180810277-0d389c23-0161-4e61-bdf5-03d3e997a03c.jpg)
 
+![paired-end](https://user-images.githubusercontent.com/91081406/184653395-0d6d26aa-3869-476f-b01f-827fee019380.jpg)
+

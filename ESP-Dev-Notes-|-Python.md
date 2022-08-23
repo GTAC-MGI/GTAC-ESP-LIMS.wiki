@@ -297,6 +297,10 @@ export PATH="/opt/l7esp/server/bin:$PATH"
 
 You do *not* however, need to export `LAB7_API_KEY_FILE`.
 
+### Worksheet vs SampleSheet
+- SampleSheet - instance of workflow, contains protocols
+- Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
+
 ### esp.models.Objects
 
 - WorkflowChain - wf chain definitions

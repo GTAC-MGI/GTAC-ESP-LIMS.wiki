@@ -3,7 +3,7 @@
 The key to sequencing random fragments of DNA is by the addition of short nucleotide sequences which allow any DNA fragment to:
 
 - Bind to a flow cell for next generation sequencing
-- Allow for PCR enrichment of adapter‐ligated DNA fragments only
+- Allow for PCR enrichment (amplifying or capturing target sequences) of adapter‐ligated DNA fragments only
 - Allow for indexing or “barcoding” of samples so multiple DNA libraries can be mixed together into 1 sequencing lane (known as multiplexing)
 
 ## Adapters vs Indexes

@@ -32,119 +32,29 @@ Use hidden fields populated with default values using the LIMS expression API to
 
 See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 
-#### Javascript Libraries
+---
 
-`src=/static/js/lib.js`
+## Misc
 
-- ReportApp
-- vue 2.6.10 (implicitly included)
-- ag-grid-enterprise.min.js
-- d3.v2.js
-- Sortable.min.js
-- popper.min.js
-- moment.min.js
-- moment-timezone-data.js
-- moment-timezone.min.js
-- pikaday-1.3.2.js
-- dragula-3-7-2.js
-- dragula.min.js
-- papaparse-4.1.2.min.js
-- pdfjsWorker.ad4dcdd9.js
-- underscore-1.6.min.js
-- vuejs-datepicker.min.js
-- vue-multiselect.min.js
-- vue-treeselect.umd.min.js
-- v-calendar.umd.min.js
+invokables.js has access to:
+- lodash
+- flatpicker (for date manipulation)
+
+interesting api methods not documented:
+- getSelectedSamples()
+- getSelectedCells()
+- setEmailNotification()
+- getProtocolName()
+- getWorkflowName()
+- checkRequiredFields()
 
 Spin library:
 https://spin.js.org/
 ReportApp.utils.startSpinner and stopSpinner
 ```
-let spinner = new Spinner({"top": "25%"}).spin(clearBtn)
-spinner.el.classList.add("btn-spinner")
+let spinner = new Spinner({"top": "25%"}).spin(clearBtn);
+spinner.el.classList.add("btn-spinner");
 ```
-
-```
-~/Lab7_ESP/current/lib/www/static/css/blueprint$ ll
-total 36
-drwxr-xr-x 4 vagrant vagrant  4096 Sep 27 17:10 ./
-drwxr-xr-x 6 vagrant vagrant  4096 Sep 27 17:24 ../
--rw-r--r-- 1 vagrant vagrant  1936 Sep 27 17:10 ie.css
-drwxr-xr-x 6 vagrant vagrant  4096 Sep 27 17:10 plugins/
--rw-r--r-- 1 vagrant vagrant  1284 Sep 27 17:10 print.css
--rw-r--r-- 1 vagrant vagrant 12225 Sep 27 17:10 screen.css
-drwxr-xr-x 2 vagrant vagrant  4096 Sep 27 17:10 src/
-```
-
-font-family: Open Sans,sans-serif; font-size: 14px;
-
----
-
-#### Client-side JS API methods / properties
-
-- activeModal()
-- addChainButton(e, t)
-- addPrintGridButton(e, t, n, r, a, s, o)
-- addProtocolButton(e)
-- addProtocolLink(e)
-- alias(e)
-- allSamplesComplete()
-- anySamplesComplete()
-- checkRequiredFields()
-- checkResponseStatus(e)
-- destroyModal()
-- evalExpression(e, t, n)
-- experimentUuidAt(e)
-- experimentUuids()
-- getColumn(e)
-- getColumnDef(e)
-- getColumnIndex(e)
-- getColumnName(e)
-- getDataAt(e, t, n)
-- getDropdownSource(e, t)
-- getFromESP(e, t, n)
-- getProtocolName()
-- getRowCount()
-- getRowData(e)
-- getSampleCount()
-- getSampleSheetName()
-- getSampleSheetUuid()
-- getSampleUuidAt(e)
-- getSampleUuids()
-- getSelectedSamples()
-- getWorkflowName()
-- gridOptions: {…}
-- hideColumns(e)
-- hideColumnsTransposed(e)
-- isProtocolDirty()
-- isProtocolFirst()
-- isProtocolGrouped()
-- isProtocolLast()
-- isProtocolTransposed()
-- makeForm(e)
-- modal: null
-- pollPipelineInstances(e, t, n)
-- postToESP(e, t, n, r)
-- putToESP(e, t, n, r)
-- redraw()
-- refetchTab()
-- responseToJson(e)
-- runPipeline(e, t, n)
-- sampleSheetName: "RNA QC WS testing DEC 17"
-- sampleSheetUuid: "3478ae46-da4a-4e4b-94e6-1c95cfd65945"
-- saveSheet(e)
-- setCellStyle(e, t, n)
-- setDataAt(e, t, n)
-- setDropdownSource(e, t, n)
-- setFocus(e, t)
-- showColumns(e)
-- showColumnsTransposed(e)
-- showModal(e, t, n)
-- showNotification(e, t, n)
-- switchTab(e)
-- test()
-
-invokables.js has access to Underscore.js
 
 ---
 

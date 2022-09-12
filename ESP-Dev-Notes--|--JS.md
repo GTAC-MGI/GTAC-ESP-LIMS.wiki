@@ -73,7 +73,7 @@ spinner.el.classList.add("btn-spinner");
 - /static/js/modules/vue/vue.min.js
 - /static/js/modules/ag-grid/ag-grid-enterprise.min.js
 - /static/js/modules/ag-grid/ag-grid-vue.umd.min.js
-/static/js/modules/l7-common/l7_common_ui.min.js
+- /static/js/modules/l7-common/l7_common_ui.min.js
 
 ---
 

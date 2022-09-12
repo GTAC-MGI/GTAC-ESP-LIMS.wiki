@@ -58,6 +58,25 @@ spinner.el.classList.add("btn-spinner");
 
 ---
 
+## Libraries Available for Dashboard Reports & Applets
+
+/static/js/modules/ag-grid/ag-grid.min.css
+/static/js/modules/ag-grid/ag-theme-balham.min.css
+/report/static/css/general-reports.css
+/static/js/modules/l7-common/base.css
+/static/js/spin.js
+/static/js/jquery.spin.js
+/static/js/d3.v2.js
+/static/js/fas-content.js
+/static/js/invokables.js
+/static/js/renderers.js
+/static/js/modules/vue/vue.min.js
+/static/js/modules/ag-grid/ag-grid-enterprise.min.js
+/static/js/modules/ag-grid/ag-grid-vue.umd.min.js
+/static/js/modules/l7-common/l7_common_ui.min.js
+
+---
+
 ## Applets
 
 L7: You can also add your own static files inside extensions/client.

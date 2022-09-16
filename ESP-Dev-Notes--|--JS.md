@@ -34,30 +34,6 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 
 ---
 
-## Misc
-
-invokables.js has access to:
-- lodash
-- flatpicker (for date manipulation)
-
-interesting api methods not documented:
-- getSelectedSamples()
-- getSelectedCells()
-- setEmailNotification()
-- getProtocolName()
-- getWorkflowName()
-- checkRequiredFields()
-
-Spin library:
-https://spin.js.org/
-ReportApp.utils.startSpinner and stopSpinner
-```
-let spinner = new Spinner({"top": "25%"}).spin(clearBtn);
-spinner.el.classList.add("btn-spinner");
-```
-
----
-
 ## Libraries Available for Dashboard Reports & Applets
 
 - /static/js/modules/ag-grid/ag-grid.min.css
@@ -111,6 +87,36 @@ Then you add a seed in roles/seed/content.yaml
 
 ---
 
+## Misc
+
+invokables.js has access to:
+- lodash
+- flatpicker (for date manipulation)
+
+interesting api methods not documented:
+- getSelectedSamples()
+- getSelectedCells()
+- setEmailNotification()
+- getProtocolName()
+- getWorkflowName()
+- checkRequiredFields()
+
+Spin library:
+https://spin.js.org/
+ReportApp.utils.startSpinner and stopSpinner
+```
+let spinner = new Spinner({"top": "25%"}).spin(clearBtn);
+spinner.el.classList.add("btn-spinner");
+```
+
+Toast examples:
+
+`1appsApi.$toast({title: 'Error', description:'An error occured!', status: 'error'})`
+
+`1appsApi.$toast({title: 'Success', description: 'Successful execution!', status: 'success'})`
+
+---
+
 ## Training Notes
 
 - you can use custom cell renderers in ag-grid - addCustomRender in Builder UI, or use api.gridOptions in onRender or onChange
@@ -123,3 +129,4 @@ Then you add a seed in roles/seed/content.yaml
 ### Customizing protocols with JS
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
 - ESP uses web workers
+

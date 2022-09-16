@@ -14,7 +14,7 @@ js api obj/wrapper to make calls to python api (put, post, get, etc see online d
 
 Reports are very similar to Applets, just in a different part of the UI (intent is read-only reports vs user-action driven applets). Both have access to base.css and general-reports.css. base.css has utility classes! See curation_utility.html for reference.
 
---
+---
 
 After updating invokables.js, you need to run:
 ```
@@ -22,7 +22,7 @@ make clientext
 ```
 and do a hard refresh in your browser.
 
---
+---
 
 #### Passing worksheet values to JS
 
@@ -111,9 +111,9 @@ spinner.el.classList.add("btn-spinner");
 
 Toast examples:
 
-`1appsApi.$toast({title: 'Error', description:'An error occured!', status: 'error'})`
+`appsApi.$toast({title: 'Error', description:'An error occured!', status: 'error'})`
 
-`1appsApi.$toast({title: 'Success', description: 'Successful execution!', status: 'success'})`
+`appsApi.$toast({title: 'Success', description: 'Successful execution!', status: 'success'})`
 
 ---
 

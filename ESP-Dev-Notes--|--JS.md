@@ -92,6 +92,8 @@ Then you add a seed in roles/seed/content.yaml
 invokables.js has access to:
 - lodash
 - flatpicker (for date manipulation)
+- fabric.js - canvas library
+- tippy.js
 
 interesting api methods not documented:
 - getSelectedSamples()

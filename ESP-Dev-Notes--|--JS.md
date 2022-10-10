@@ -187,54 +187,6 @@ table.data-table td {
     cursor: default
 }
 
-.tags-wrapper .vue-input-tag-wrapper {
-    border: 1px solid #979797;
-    border-radius: 2px
-}
-
-.tags-wrapper .vue-input-tag-wrapper .input-tag {
-    border-radius: 2px;
-    background-color: #eee;
-    border: 1px solid #c3c3c3;
-    margin-bottom: 4px;
-    margin-top: 0;
-    padding: 4px 8px;
-    font-size: 12px;
-    font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    line-height: normal;
-    letter-spacing: normal;
-    text-align: left;
-    color: #676767
-}
-
-.tags-wrapper .vue-input-tag-wrapper .remove {
-    display: none
-}
-
-.tags-wrapper .vue-input-tag-wrapper input {
-    padding-left: 4px
-}
-
-.tag {
-    margin-right: 4px;
-    border-radius: 2px;
-    background-color: #eee;
-    border: 1px solid #c3c3c3;
-    margin-bottom: 4px;
-    margin-top: 0;
-    padding: 2px 6px;
-    font-size: 12px;
-    font-weight: 600;
-    font-style: normal;
-    font-stretch: normal;
-    line-height: normal;
-    letter-spacing: normal;
-    text-align: left;
-    color: #676767
-}
-
 .link {
     color: #0e76ba
 }

@@ -133,7 +133,7 @@ Toast examples:
 - ESP uses web workers
 
 
-## Hepler Classes in Base.css
+## Utility Classes in Base.css
 
 ```
 .required-cell {

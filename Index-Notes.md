@@ -23,9 +23,9 @@ i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2b
 ---
 
 - Adapters - added to a cDNA fragment
-    1. primers - complementary to targets, known sequences (ligation and adapters)
-    2. i7 = index 1, i5 = index 2
-    3. p5 oligo, p7 oligo - used to stick the fragment to the flowcell
+    - primers - complementary to targets, known sequences (ligation and adapters)
+    - i7 = index 1, i5 = index 2
+    - p5 oligo, p7 oligo - used to stick the fragment to the flowcell
 - UMI - unique molecular identifier - random 9bp sequence, used to trace a segment back to a particular gene, helps against PCR duplication issues. quantitative check, especially for RNA, for which genes are being expressed.
 - some primers are read in one direction, others in the other (workflow A vs workflow B), which can cause problems when sequencing from the i5 index side.
 

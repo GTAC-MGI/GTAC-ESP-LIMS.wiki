@@ -1,5 +1,3 @@
-## Overview
-
 The key to sequencing random fragments of DNA is by the addition of short nucleotide sequences which allow any DNA fragment to:
 
 - Bind to a flow cell for next generation sequencing

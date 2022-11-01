@@ -18,10 +18,6 @@ Library kits may contain adapters unique to that kit.  Meaning you would have a 
 
 To take that a step further, some library kits allow you to use your own adapters (as I described with the sets we had synthesized unique to the labs), while others require you to use the adapters provided in the library kit.  Obviously, we try to use our unique indexes as much as possible, but we are still forced to use library kit adapters at times.
 
----
-
-![IMG_0026](https://user-images.githubusercontent.com/91081406/164469940-c3f8fbb4-90aa-437c-a569-51f22c2f0e26.jpeg)
-
 i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2bp are added (AC) to handle sequencing downstream. 
 
 ---

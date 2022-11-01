@@ -55,7 +55,7 @@ Reverse reads:
 
 ![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
 
-<img width="1018" alt="Screen Shot 2022-04-28 at 11 30 15 AM" src="https://user-images.githubusercontent.com/91081406/165800577-4e060f1b-5041-4dd3-a788-439565f186be.png">
-
 ![paired-end](https://user-images.githubusercontent.com/91081406/184653395-0d6d26aa-3869-476f-b01f-827fee019380.jpg)
+
+
 

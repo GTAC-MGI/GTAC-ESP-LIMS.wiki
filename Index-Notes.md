@@ -6,28 +6,26 @@ The key to sequencing random fragments of DNA is by the addition of short nucleo
 - Allow for PCR enrichment (amplifying or capturing target sequences) of adapter‐ligated DNA fragments only
 - Allow for indexing or “barcoding” of samples so multiple DNA libraries can be mixed together into 1 sequencing lane (known as multiplexing)
 
-## Adapters vs Indexes
-
-A typical adapter used for Illumina sequencing is a designed sequence that contains several things including indexes.  The adapter is ligated to the specific DNA/RNA that you are interested in sequencing and contains the sequencing primers (R1, R2), index sequencing primers and index sequences (i7, i5).
- 
-Here is an adapter that contains indexes.
+---
 
 ![image001](https://user-images.githubusercontent.com/91081406/180834182-b5da0ae9-3b49-42c7-8b70-3ab0fcfe920e.png)
+
+- Adapters - added to a cDNA fragment
+    - p5 oligo, p7 oligo - used to stick the fragment to the flowcell
+    - i7 = index 1, i5 = index 2
+    - primers - complementary to targets, known sequences (ligation and adapters)
+- UMI - unique molecular identifier - random 9bp sequence, used to trace a segment back to a particular gene, helps against PCR duplication issues. quantitative check, especially for RNA, for which genes are being expressed.
+- some primers are read in one direction, others in the other (workflow A vs workflow B), which can cause problems when sequencing from the i5 index side.
+
+---
+
+A typical adapter used for Illumina sequencing is a designed sequence that contains several things including indexes.  The adapter is ligated to the specific DNA/RNA that you are interested in sequencing and contains the sequencing primers (R1, R2), index sequencing primers and index sequences (i7, i5).
 
 Library kits may contain adapters unique to that kit.  Meaning you would have a library kit that is compatible with Illumina sequencing (P5 and P7) along with unique indexes in that adapter that are unique to the kit (i5 and i7).  We use these at MGI along with libraries that come in through direct to seq.  We also have a large list of adapters that were synthesized specifically for MGI (CLE, DNA prep and RNA prep each have a set of 384 that are unique to their labs).  Those adapters are all common in that they are compatible with Illumina sequencing (P5 and P7) yet they all contain unique dual indexes within the adapters (i5 and i7) to identify the insert.
 
 To take that a step further, some library kits allow you to use your own adapters (as I described with the sets we had synthesized unique to the labs), while others require you to use the adapters provided in the library kit.  Obviously, we try to use our unique indexes as much as possible, but we are still forced to use library kit adapters at times.
 
 i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2bp are added (AC) to handle sequencing downstream. 
-
----
-
-- Adapters - added to a cDNA fragment
-    - primers - complementary to targets, known sequences (ligation and adapters)
-    - i7 = index 1, i5 = index 2
-    - p5 oligo, p7 oligo - used to stick the fragment to the flowcell
-- UMI - unique molecular identifier - random 9bp sequence, used to trace a segment back to a particular gene, helps against PCR duplication issues. quantitative check, especially for RNA, for which genes are being expressed.
-- some primers are read in one direction, others in the other (workflow A vs workflow B), which can cause problems when sequencing from the i5 index side.
 
 ---
 

@@ -53,5 +53,4 @@ Reverse reads:
 
 ![paired-end](https://user-images.githubusercontent.com/91081406/184653395-0d6d26aa-3869-476f-b01f-827fee019380.jpg)
 
-
-
+https://www.youtube.com/watch?v=0cn8Q6RMINI

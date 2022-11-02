@@ -4,6 +4,8 @@ The key to sequencing random fragments of DNA is by the addition of short nucleo
 - Allow for PCR enrichment (amplifying or capturing target sequences) of adapter‐ligated DNA fragments only
 - Allow for indexing or “barcoding” of samples so multiple DNA libraries can be mixed together into 1 sequencing lane (known as multiplexing)
 
+https://www.youtube.com/watch?v=0cn8Q6RMINI
+
 ---
 
 ![image001](https://user-images.githubusercontent.com/91081406/180834182-b5da0ae9-3b49-42c7-8b70-3ab0fcfe920e.png)
@@ -52,5 +54,3 @@ Reverse reads:
 ![indexes](https://user-images.githubusercontent.com/91081406/165575603-e2315a6d-ca94-4cc8-b707-584bea688051.jpeg)
 
 ![paired-end](https://user-images.githubusercontent.com/91081406/184653395-0d6d26aa-3869-476f-b01f-827fee019380.jpg)
-
-https://www.youtube.com/watch?v=0cn8Q6RMINI

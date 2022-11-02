@@ -37,7 +37,7 @@ i5 and i7 indexes are paired (dual-indexed) 8bp vs 10bp, old stuff has 8bp so 2b
 
 ---
 
-#### Reverse compliments
+Reverse compliments
 
 Forward reads:
 `5' -> 3'`

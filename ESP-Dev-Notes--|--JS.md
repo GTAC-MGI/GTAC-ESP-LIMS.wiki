@@ -1,4 +1,4 @@
-## Javascript Development
+# Javascript Development
 
 The user interface supports the following extensions: invokables.js, renderers.js, and fas-overrides.js, in descending order of usage likelihood.
 
@@ -24,7 +24,7 @@ and do a hard refresh in your browser.
 
 ---
 
-#### Passing worksheet values to JS
+## Passing worksheet values to JS
 
 Use hidden fields populated with default values using the LIMS expression API to pass values along to onChange / onRender js functions. use something like:
 
@@ -129,11 +129,12 @@ Toast examples:
 - applet dev - /content/applets/my-applet.yml -> points to html file, store js files in /static/js/
 
 ### Customizing protocols with JS
+
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
 - ESP uses web workers
 
 
-## Utility Classes in Base.css
+# Utility Classes in Base.css
 
 ```
 .required-cell {

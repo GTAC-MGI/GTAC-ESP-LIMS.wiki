@@ -67,6 +67,7 @@ S = Illumina Library Pool
 
 - There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
 - You can only create one entity type per sample protocol!
+- Sample protocols must be at the end of a workflow! Will cause an error if they are not.
 - Sample protocols cannot be repeated, if something needs to be changed, the workflow needs to be re-started.
 - The actual fan-in/fan-out and child sample creation happens in the sample protocol itself - that is why it can't be the 1st protocol in a workflow.  It needs some setup data from a standard protocol to transform parent samples -> child samples.
 - For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
@@ -76,10 +77,12 @@ S = Illumina Library Pool
 - You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
 
 ## Entities
+
 - Process Data under Samples / Entities, view the history of an entity and relationships
 - container types are versioned - so it's often better to keep the 'contains' field as the least restricted as possible
 
 ## Workflow Chains
+
 - what is a 'virtual transition'? just moving 'backwards' in the wf chain.
 - transitions: 
     - createsample: allows you to create a sample as part of the transition. supports a 1-to-n sample creation. does not support n-to-n transitions. normally don't use this, use a sample protocol instead.
@@ -91,16 +94,17 @@ S = Illumina Library Pool
 ## Workflow Chain Transition Strategies
 
 transition:
-{{ is_node_selected() }}
+`{{ is_node_selected() }}`
 
 ### 3 standard transition strategies:
+
 - identity: Workflow chain sample transition strategy that directly transitions the passing samples to the next workflow 
 - resubmit: Workflow chain sample transition strategy that resubmits the original Samples that are ancestors of the current passing Samples. May be several WorkflowInstances upstream in the WorkflowChainInstance. 
 - createsample: Workflow chain sample transition strategy that creates new Samples that are 1-to-1 children of the passing Samples. 
 
 GTAC also has custom 'create_kit_child_samples' strategy
 
-The other transition strategies are custom transitions for your project and are Server extensions (./extensions/server/transition_strategies.py) and are decorated with the @transition_strategy decorator.
+The other transition strategies are custom transitions for your project and are Server extensions (./extensions/server/transition_strategies.py) and are decorated with the `@transition_strategy` decorator.
 There are doc strings for these custom strategies, but there are no additional UI elements for them currently.
 
 The basic premise is you will be given a list of UUIDs from the transitioning Workflow Instance experiment node (in a workflow chain instance experiment graph).  In the transition strategy, you will have the backend functionality (lab7 modules) and Python to filter out uuids that shouldn't transition. This is effectively what the Rule does in the UI - it's a Python-based esp expression the evaluates for each sample. means all samples pass the Rule filter.
@@ -137,7 +141,7 @@ def tag_sampling_and_stop(uuids, context):
 ```
 
 This strategy adds a new tag to the transitioning samples, but then ends the current chain (no samples passed to next node).
-This was done because sampling of plants is typically done ad hoc (we could sample plants many times, or sample them at different times... it's not the default ESP behavior in which all samples in an experiment chain transition in lockstep).  Samples with the tag "esp:sampling" will appear in a custom "Sampling" applet (JavaScript+Html+CSS custom frontend).  The applet manages how samples get pushed to resume the experiment chain.
+This was done because sampling of plants is typically done ad hoc (we could sample plants many times, or sample them at different times... it's not the default ESP behavior in which all samples in an experiment chain transition in lockstep).  Samples with the tag "esp:sampling" will appear in a custom "Sampling" applet (JavaScript + HTML + CSS custom frontend).  The applet manages how samples get pushed to resume the experiment chain.
 
 ---
 
@@ -158,16 +162,19 @@ Add picklist column with the default expression:
 ---
 
 ## Data & Process Modeling
+
 samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
 
-entity class -> entity type -> entity (instance) with a sequence type
-example - sample -> nucliec acid -> rna (rna00123)
+entity class --> entity type --> entity (instance) with a sequence type
+example - sample --> nucliec acid --> rna (rna00123)
 you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
-we don't appear to have the option to create new entity classes in our build however. we only have samples. for GTAC, entities = samples
+we don't appear to have the option to create new entity classes in our build however. we only have samples. 
+for GTAC, entities = samples
 
 a sample protocol can only create one entity type!
 
 ## Workflows
+
 - in general, split a workflow if there is a handoff of samples between two different users.
 - if a process takes more than one day, it's a good idea to split the workflow.
 - if you need to repeat a step, it should be it's own workflow.
@@ -183,8 +190,10 @@ a sample protocol can only create one entity type!
 - use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
 - sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
 - sample set 1: parent, 2: children
+- in YAML: `sample_group_indices` correspond to the number shown in the UI when viewing the protocols from the Workflow builder.
 
 ## Workgroups
+
 Referred to as 'labs' in the API
 https://l7informatics.zendesk.com/hc/en-us/requests/1372
 
@@ -193,7 +202,8 @@ https://l7informatics.zendesk.com/hc/en-us/requests/1372
 ## Exporting Content as YAML files
 
 - need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
-- use `esp export --shallow`
+- activate esp environment first: `source ~/data/extensions/client/bin/activate`
+- use `esp export --shallow content-type "Content Name"`
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
 - When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
 - `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
@@ -298,8 +308,15 @@ export PATH="/opt/l7esp/server/bin:$PATH"
 You do *not* however, need to export `LAB7_API_KEY_FILE`.
 
 ### Worksheet vs SampleSheet
+
 - SampleSheet - instance of workflow, contains protocols
 - Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
+
+You can export individual instances of items like so:
+
+```
+esp export Sample PL000003
+```
 
 ### esp.models.Objects
 
@@ -503,10 +520,12 @@ Kits contain:
 ## Training Notes
 
 ### Ingest
+
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
 - need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
 
 ### REST client
+
 - workgroups can be applied to samples, but only one at a time
 - test expressions, when ssh'ed in to ESP with: 
     - from lab7.extensions import expression
@@ -522,6 +541,7 @@ Kits contain:
     - /api/sample_sheets?tag="manual"
 
 ### ESP client
+
 - check esp.models BaseModel for all basic methods on esp objects
 - labs == workgroups
 - Workgroup.associate_resources() to restrict items to workgroups
@@ -529,15 +549,18 @@ Kits contain:
 - pass params list to simplify what is returned from api, also use return_dict=False
 
 ### Custom Expressions
+
 - use 'expression' decorator
 - include APIcall if you need to make api calls
 - import python modules as needed to avoid circular imports
 
 ### Custom endpoints
+
 - send login info in auth header
 - or send api key generated from user settings
 
 ### DevOps Notes
+
 The data folder is part of a volume that persists between container stop/starts.  The content folder here represents the "installed/runtime" files. The data/project folder is a bind mount from your host system project that represents the source files.
  
 By default, only `make install` will copy the source files over to the runtime files. An alternative solution is to `cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py`
@@ -546,12 +569,13 @@ A more extensible solution is to use a custom Ansible task (link content or some
 Production releases will always get make install'ed to reseed yamls, copy client extensions into the static files directory, copy the python extensions into the l7ext folder.  Because these folders will be part of a volume, you can blow away the container after the make install and still have the static/extension files that aren't stored in the database.
 
 ### Misc
+
 - Export only with —shallow option, except for pipelines - to attach corresponding tasks to
 - Be mindful of spacing and indentation when copying and pasting YAML content!
 The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 - Data links used for adding default values from another protocol at the workflow level
--`make test` - populate with dummy data
+- `make test` - populate with dummy data
 - Need to group things together in containers to get one protocol button per group on a sheet
 - Group Samples: None, All, Column
 - You can enter a LIMS var {{foo}} in a text field in LIMS to test on save

@@ -205,6 +205,7 @@ https://l7informatics.zendesk.com/hc/en-us/requests/1372
 - activate esp environment first: `source ~/data/extensions/client/bin/activate`
 - use `esp export --shallow content-type "Content Name"`
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
+- if you are exporting on the Prod server, the server has a different password for your `admin@localhost` account, you need to specify it like so: `esp -p MySuperSecretPassword export YourModelType YourModelName`.
 - When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
 - `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
 - custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
@@ -467,18 +468,6 @@ ipdb.set_trace(context=10)
 - Check Extensions Applet
 - invokables.py - Test via postman/API utility
 - expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, blank free-text field in LIMS will evaluate expressions on save, and are evaluated from left to right.
-
----
-
-- use the standard Python debugger in VS Code to debug server-side extensions, as long as we attach to the correct running process. To use the debugger, do the following:
-
-- Place a breakpoint in the file you are interested in
-- Ensure your changes are synced properly: `make serverext`
-- Stop the web worker services: `l7 stop l7-esp.http:*`
-- Start a single web worker service: `l7 start l7-esp.http:l7-esp.http.0`
-- Put the webworker into the foreground: `/usr/bin/python /usr/local/bin/supervisorctl fg l7-esp.http:l7-esp.http.0`
-- Trigger your extension (e.g. transition samples, execute expression, etc.)
-- When you're finished debugging, you can re-sync your changes with the backend, then run `l7 stop l7-esp.http:*` and `l7 start l7-esp.http:*`
     
 ---
 

@@ -26,10 +26,6 @@
 
 ## Git Branching
 
-Work off of stage-gtac branch
-
-Always branch from stage. Stage will get merged in to master for deploying builds to production.
-
 Branch naming: 
 - gtac/feat-###
 - gtac/bug-###

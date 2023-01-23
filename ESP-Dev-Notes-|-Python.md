@@ -33,6 +33,12 @@ Always branch from stage. Stage will get merged in to master for deploying build
 Branch naming: 
 - gtac/feat-###
 - gtac/bug-###
+- gtac/release-###
+
+Branch and merge new release branches off of:
+- gtac/main
+
+Branch and merge feat and bug branches off of release branches.
 
 ---
 

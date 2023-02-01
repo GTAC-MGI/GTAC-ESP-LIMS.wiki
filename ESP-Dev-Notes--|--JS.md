@@ -32,6 +32,14 @@ Use hidden fields populated with default values using the LIMS expression API to
 
 See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 
+
+---
+
+## Getting Sample, Worksheet, and Workflow Instance data from the API
+
+- use `fetch()` for more control over hitting up the API rather than L7's JS functions
+- it's best to use `/api/workflow_intance/uuid` as it has both worksheet (step instances) and resource val (sample) data - rather than querying each sample individually (though you still need to get the workflow instance uuid from `api/sample_sheets/${api.sampleSheetUuid}`)
+
 ---
 
 ## Libraries Available for Dashboard Reports & Applets

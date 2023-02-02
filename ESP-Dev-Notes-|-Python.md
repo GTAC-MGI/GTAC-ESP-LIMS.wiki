@@ -547,8 +547,21 @@ Kits contain:
 
 ### Custom endpoints
 
+In expressions.py:
+```
+@invokable(name='addnums')
+def custom_api(agent, a, b):
+    return {'result': int(a)+int(b)}
+```
+http://localhost:11702/api/invoke/addnums via POST
+a = 2
+b = 2
+
+---
+
 - send login info in auth header
 - or send api key generated from user settings
+- need to run `make serverext` after each update 
 
 ### DevOps Notes
 

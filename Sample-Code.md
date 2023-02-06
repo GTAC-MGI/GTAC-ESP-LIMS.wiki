@@ -1,3 +1,13 @@
+# Helpful Links
+
+https://cdn.jsdelivr.net/gh/GTAC-MGI/css-layout-utils@main/layout.css
+
+https://learnvue.co/tutorials/vue-lifecycle-hooks-guide
+
+https://firebase.blog/posts/2019/06/understanding-collection-group-queries
+
+---
+
 # analysis.py
 
 ```

@@ -6,6 +6,10 @@ https://learnvue.co/tutorials/vue-lifecycle-hooks-guide
 
 https://firebase.blog/posts/2019/06/understanding-collection-group-queries
 
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
+
 ---
 
 # analysis.py

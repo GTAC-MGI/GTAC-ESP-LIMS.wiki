@@ -1,16 +1,6 @@
 # Javascript Development
 
-The user interface supports the following extensions: invokables.js, renderers.js, and fas-overrides.js, in descending order of usage likelihood.
-
-invokable.js - use to add functions for onRender() and onChange() event handlers. prefer this to inline.
-Loaded in LIMS, Reports, and Applet apps. Therefore, any functions, objects, or variables placed in this file are available to protocol event handlers (onrender, onchange) as well as to reports and applets. Other than loading symbols from this file, ESP does not do anything special with this file.
-
-renderers.js - adds custom column renders
-Loaded by the LIMS app. Unlike invokables.js, ESP will examine renderers.js for specific symbols and process them if found.
-
-fas-overrides.js is a file loaded in global scope on every page. As with api_callback on the server-side, this file should only be used in circumstances where other techniques fail to adequately address user-needs and the functionality required is so specific to a single use-case that others would not benefit from the functionality as a more general feature.
-
-js api obj/wrapper to make calls to python api (put, post, get, etc see online docs), run pipelines, manipulate sheet data
+invokable.js - use to add functions for onRender() and onChange() event handlers. prefer this to inline. Loaded in LIMS, Reports, and Applet apps. Therefore, any functions, objects, or variables placed in this file are available to protocol event handlers (onrender, onchange) as well as to reports and applets. Other than loading symbols from this file, ESP does not do anything special with this file.
 
 Reports are very similar to Applets, just in a different part of the UI (intent is read-only reports vs user-action driven applets). Both have access to base.css and general-reports.css. base.css has utility classes! See curation_utility.html for reference.
 
@@ -31,7 +21,6 @@ Use hidden fields populated with default values using the LIMS expression API to
 `{{ chain_info() }}`
 
 See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
-
 
 ---
 
@@ -100,7 +89,6 @@ Then you add a seed in roles/seed/content.yaml
 invokables.js has access to:
 - lodash
 - flatpicker (for date manipulation)
-- fabric.js - canvas library
 - tippy.js
 
 interesting api methods not documented:
@@ -126,15 +114,6 @@ Toast examples:
 `appsApi.$toast({title: 'Success', description: 'Successful execution!', status: 'success'})`
 
 ---
-
-## Training Notes
-
-- you can use custom cell renderers in ag-grid - addCustomRender in Builder UI, or use api.gridOptions in onRender or onChange
-- applets and reports are functionally the same, the only difference is their location
-- applets can be shown / hidden in menus in IAM
-- applets use ReportApp.utils model
-- can get API key from user settings to use with a REST client, or use user/pwd in auth settings
-- applet dev - /content/applets/my-applet.yml -> points to html file, store js files in /static/js/
 
 ### Customizing protocols with JS
 

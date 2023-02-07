@@ -31,6 +31,8 @@ Branch naming:
 - gtac/bug-###
 - gtac/release-###
 
+where `###` is the number on the corresponding ticket on the kanban board.
+
 Branch and merge new release branches off of:
 - gtac/main
 

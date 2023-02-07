@@ -27,14 +27,14 @@
 ## Git Branching
 
 Branch naming: 
-- gtac/feat-###
-- gtac/bug-###
-- gtac/release-###
+- `gtac/feat-###`
+- `gtac/bug-###`
+- `gtac/release-###`
 
 where `###` is the number on the corresponding ticket on the kanban board.
 
 Branch and merge new release branches off of:
-- gtac/main
+- `gtac/main`
 
 Branch and merge feat and bug branches off of release branches.
 

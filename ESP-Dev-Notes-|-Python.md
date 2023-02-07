@@ -74,8 +74,8 @@ When combining multiple libraries for sequencing, we would need to create a new 
 - For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
 - For a fan-in protocol, you will need to specify how to group parents to fan-in to a child sample.
 - You can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
-- You can access entity / sample values with something like: {{ entity_value('Volume') }}
-- You can access generational data on parent or grandparent samples with something like: {{ entity_value('Molarity', generation=-2) }}
+- You can access entity / sample values with something like: `{{ entity_value('Volume') }}`
+- You can access generational data on parent or grandparent samples with something like: `{{ entity_value('Molarity', generation=-2) }}`
 
 ## Entities
 

@@ -1,3 +1,5 @@
+For 3.0.2
+
 `http://localhost:11702/api` 
 
 filtered on: `$[*].path`

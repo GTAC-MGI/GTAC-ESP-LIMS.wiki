@@ -8,7 +8,7 @@
 
 [Developer documentation](https://wustl.box.com/s/o58pgm2rvnzz77u1mirfwjg1jof0fwio)
 
-[SDK documentation](https://cdn.l7esp.com/docs/sdk/latest/)
+[Infrastructure documentation](https://cdn.l7esp.com/docs/sdk/latest/)
 
 [API tool](https://gtac-mgi-lims.wustl.edu/main/static/util.html)
 

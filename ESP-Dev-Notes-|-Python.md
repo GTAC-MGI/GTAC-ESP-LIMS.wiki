@@ -61,7 +61,6 @@ For additional workflows:
 * D = gDNA/DNA
 
 When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
-S = Illumina Library Pool
 
 ---
 
@@ -74,9 +73,9 @@ S = Illumina Library Pool
 - The actual fan-in/fan-out and child sample creation happens in the sample protocol itself - that is why it can't be the 1st protocol in a workflow.  It needs some setup data from a standard protocol to transform parent samples -> child samples.
 - For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
 - For a fan-in protocol, you will need to specify how to group parents to fan-in to a child sample.
-- Counter-intuitively, you can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
-- You can access entity / sample values with something like: {{ sample_value('Volume') }}
-- You can access generational data on parent or grandparent samples with something like: {{ sample_value('Collection Site', generation=-2) }}
+- You can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
+- You can access entity / sample values with something like: {{ entity_value('Volume') }}
+- You can access generational data on parent or grandparent samples with something like: {{ entity_value('Molarity', generation=-2) }}
 
 ## Entities
 
@@ -85,13 +84,13 @@ S = Illumina Library Pool
 
 ## Workflow Chains
 
-- what is a 'virtual transition'? just moving 'backwards' in the wf chain.
+- workflow chains are *not* versioned.
+- a 'virtual transition' is just moving 'backwards' in the wf chain.
 - transitions: 
     - createsample: allows you to create a sample as part of the transition. supports a 1-to-n sample creation. does not support n-to-n transitions. normally don't use this, use a sample protocol instead.
     - identity: same sample that ends a workflow will start the next workflow
     - resubmit: send a sample back, with the relevant entity type by looking back up to the previous generation of entity.
 - {{ is_node_selected() }} added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
-- workflow chains are *not* versioned.
 
 ## Workflow Chain Transition Strategies
 
@@ -156,14 +155,14 @@ This was done because sampling of plants is typically done ad hoc (we could samp
 
 Add picklist column with the default expression:
 ```
-{{ next_node_choices() }}
+{{ next_node_choices_ht() }}
 ```
-
-'Send to Next Workflow' button is now added automatically in 3.0.
 
 ---
 
 ## Data & Process Modeling
+
+expressions are evaluated in a worksheet from left to right.
 
 samples / entities require a sample id sequence - a defined id format - to be used. id sequences are defined in the configuration json.
 
@@ -171,15 +170,15 @@ entity class --> entity type --> entity (instance) with a sequence type
 example - sample --> nucliec acid --> rna (rna00123)
 you could model one entity type to one sequence type, or one entity type to multiple sequence types, like in the example above.
 we don't appear to have the option to create new entity classes in our build however. we only have samples. 
-for GTAC, entities = samples
 
 a sample protocol can only create one entity type!
 
 ## Workflows
 
+
 - in general, split a workflow if there is a handoff of samples between two different users.
 - if a process takes more than one day, it's a good idea to split the workflow.
-- if you need to repeat a step, it should be it's own workflow.
+- if you need to repeat a step, it should be its own workflow.
 - data link values will override values at the protocol level.
 - you cannot start a workflow with a sample protocol.
 - workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
@@ -189,8 +188,6 @@ a sample protocol can only create one entity type!
 - You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
 - Pass / fail rules apply before transition strategies in a workflow chain.
 - sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
-- use expressions for default values for values contained within a protocol, use data links for getting values from across protocols. expressions are evaluated in a worksheet from left to right.
-- sometimes the broker esp service will stop working if you run `make serverext` so be sure to check if your server extensions don't seem to be updating. use the Extension Check applet for error messages and debugging!
 - sample set 1: parent, 2: children
 - in YAML: `sample_group_indices` correspond to the number shown in the UI when viewing the protocols from the Workflow builder.
 
@@ -213,6 +210,10 @@ https://l7informatics.zendesk.com/hc/en-us/requests/1372
 - custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
 - new configurations must be exported as yaml and put in to version control!
 - you can create Samples, experiments, and protocols with YAML files.
+- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
+- Be mindful of spacing and indentation when copying and pasting YAML content!
+- The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
+- If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 
 #### esp watch
 
@@ -273,42 +274,17 @@ from esp.models.analysis import LimsAnalysis
 worksheet = LimsAnalysis.current().sample_sheet
 ```
 
-### Debugging with ESP client
-
-- Create an Experiment YAML (automated test) to execute an experiment up to the pipeline protocol
-- Write to stdout i.e. print() (ok) or stderr i.e. sys.stderr.write (better)
-- Execute pipeline script in the client python environment (after supplying the context yourself, see below)
-- ~/data/project$ tail -f ../log/l7-esp.http.*
-- ESP services crash often, use 'l7 status' and 'l7 restart'
-
-```
-import ipdb
-ipdb.set_trace(context=10) 
-```
-
-When the pipeline runs from the UI, it creates a new folder in 
+When the pipeline runs from the UI, it creates a new folder in: 
 ```
 ~/data/pipeline/pipeline-name-<name+datetime>
 ```
 
-The pipeline is authenticated for the launching user via an API key file that is automatically added/removed when the pipeline is launched.
-You can manually generate an API key through the UI through the top-right icon -> User Settings menu.
+## General Debugging Tips
 
-### ESP client script contexts
+- start working in the L7 console / bpython
+- then move on to custom APIs for easy debugging and development
+- use experiment yaml to load dummy data quickly
 
-For permission issues, you'll need to export the env vars that you'll find listed in the files in the pipeline folder, for example:
-
-```
-export LAB7_API_SERVER='http://localhost:8002'
-export LAB7_PIPELINE_URL='/api/pipeline_instances/e2ec396c-947c-4030-bc3e-ca7c47a9524a'
-export LAB7_PIPELINE_UUID='e2ec396c-947c-4030-bc3e-ca7c47a9524a'
-export LAB7_TASK_URL='/api/task_instances/01c4682a-af34-4e12-b521-ddcc94200459'
-export LAB7_TASK_UUID='01c4682a-af34-4e12-b521-ddcc94200459'
-
-export PATH="/opt/l7esp/server/bin:$PATH"
-```
-
-You do *not* however, need to export `LAB7_API_KEY_FILE`.
 
 ### Worksheet vs SampleSheet
 
@@ -321,49 +297,7 @@ You can export individual instances of items like so:
 esp export Sample PL000003
 ```
 
-### esp.models.Objects
-
-- WorkflowChain - wf chain definitions
-- Workflow - wf definition
-- Experiment Chain - instance of wf chain
-    - ec.samples
-    - ec.project
-    - ec.experiments
-    - ec.chain
-    - ec.workflows
-    - ec.active # status
-    - ec.submit()
-    - ec.fill({config})
-- Experiment - meta/sample data for experiment, references a wf.
-    - hooks: before, actions (data, load, user/password, verify, run, wait), after
-    - exp.samples
-    - exp.project
-    - exp.workflow
-    - exp.sheet
-    - exp.protocols[n]
-    - exp.protocol(name)[col]
-    - exp.active # status
-    - exp.submit()
-    - exp.fill({config})
-    - exp.archive()
-- SampleSheet - instance of workflow
-    - ss.samples
-    - ss.protocol
-    - ss.protocols
-    - ss.experiments
-    - ss.project
-    - ss.add_experiment
-    - ss.archive
-    - ss.create
-    - ss.export
-    - ss.history
-- Worksheet - protocol instance
-
-Experiment objects use tabular/Pandas-like data.
-
-the `espclient` class is slowly being deprecated in favor of the `esp` class. some connectors/integration still rely on the old `espclient` models (or a mix of `esp` and `espclient` models). there are no plans to remove `espclient` entirely, but `esp` is newer and the APIs are not the same.
-
-be sure to not run `esp.options(...)` in production!
+Experiment objects use data frames
 
 workflow_instance == experiment
 
@@ -409,53 +343,6 @@ make ext
 
 - Note: setting 'return_dict=False' may return additional data not found in regular dict!
 
-### Lab7 Objects
-
-- L7FS
-    The l7fs module handles ESP’s File registry. Python API for the Lab7 file system.
-    create_file() returns file as dict.
-
-- LIMS
-    Python functions for manipulating SampleSheets, Workflows, Protocols, and their instances.
-    The LIMS module handles the LIMS-related objects, including:
-    - SampleSheet (front-end: Worksheet)
-    - Workflow
-    - WorkflowInstance (front-end: Experiment tied to a workflow) WorkflowChain
-    - WorkflowChainInsance (front-end: Experiment tied to a workflow chain) Protocol
-    - ProtocolInstance
-
-- Main
-    The main module handles common functionality that doesn't fit other places, including executing named queries.
-
-- Notification  
-    The notification module handles sending L7|ESP notifications. Note that notifications are not resources.
-
-- Projects
-    The projects API handles project objects and related functionality. Python functions for manipulating Projects.
-
-- Report
-    The report API handles reports and derivative object types, including Applets and Doclets.
-
-- Resource
-    API for performing "generic" resource manipulations.
-    The Resource API handles core resource operations. Note that many (most) other modules rely on functionality provided by the core Resource module. Most, if not all,
-    create_x, update_x, and query_x functionalities will call into base Resource-level functions to handle common operations. For instance, filtering by an object's name is normally handled by apply_resource_filters offered by the core resource API.
-
-    With a few possible exceptions, these func!ons are meant to support other functions found in the Resource-subclass API modules and therefore should not be called directly from the web or CLI applications.
-
-- Utils
-    In addition to the standard api module, the lab7.resource package provides some generally useful utility functions such as resource_from_uuid and check_user_perm.
-
-- Sample
-    Python API for manipulating Samples and SampleTypes.
-    Provides entity-related functionality, including:
-    - WorkflowableResource (UI: Entity) WorkflowableResourceType (UI: EntityType)
-    - WorkflowableResourceClass (UI: EntityClass)
-    Historically, WorkflowableResource was called Sample and the APIs have retained the nomenclature for backwards compatibility.
-
-- Search
-    Provides access to ESP's global search facility.
-
 #### Debugging with the lab7 module
 
 ```
@@ -469,7 +356,7 @@ ipdb.set_trace(context=10)
 - Turn off the celery queue (via Config App → feature_flags-> async_calls)
 - Check Extensions Applet
 - invokables.py - Test via postman/API utility
-- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression, blank free-text field in LIMS will evaluate expressions on save, and are evaluated from left to right.
+- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression
     
 ---
 
@@ -481,20 +368,6 @@ ipdb.set_trace(context=10)
 - from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
 - Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
 - You can run sheets with multiple data from multiple experiments (and possibly projects)!
-
----
-
-## TapeStation Protocol Testing
-
-Toni: The locations on protocol 1 have to match, this tape was run starting in well A8 through H10 laid out in columns. As long as your fake samples are in one of those wells it should work. Screentape type should be RNA, analysis type should be eukaryotic.
-
----
-
-## General Debugging Tips
-
-- start working in the L7 console / bpython
-- then move on to custom APIs for easy debugging and development
-- use experiment yaml to load dummy data quickly
 
 ---
 
@@ -531,19 +404,7 @@ Kits contain:
     - /api/sample_sheets?name.like="Blood"&ingore_deleted=true
     - /api/sample_sheets?tag="manual"
 
-### ESP client
-
-- check esp.models BaseModel for all basic methods on esp objects
-- labs == workgroups
-- Workgroup.associate_resources() to restrict items to workgroups
-- esp.utils eval_expression() to test expressions with the esp client
-- pass params list to simplify what is returned from api, also use return_dict=False
-
-### Custom Expressions
-
-- use 'expression' decorator
-- include APIcall if you need to make api calls
-- import python modules as needed to avoid circular imports
+---
 
 ### Custom endpoints
 
@@ -574,10 +435,6 @@ Production releases will always get make install'ed to reseed yamls, copy client
 
 ### Misc
 
-- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
-- Be mindful of spacing and indentation when copying and pasting YAML content!
-The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
-If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 - Data links used for adding default values from another protocol at the workflow level
 - `make test` - populate with dummy data
 - Need to group things together in containers to get one protocol button per group on a sheet
@@ -590,25 +447,15 @@ If you add a dash for the name so that it matches other items into a .yml file, 
 
 ---
 
-- tags prefixed with esp: provide some functinality, do no alter them.
-- tags can be used to refer samples to experiments.
 - parent-child relationships can be set up in the samples app, outside of workflows if needed.
 - there is only one entity class currently: sample - there will be more in the future.
 - sample positions in instruments / containers (bioanalyzer chip) maps back to individual samples.
-- experiments are tracked at the workflow-level. each node in a workflow chain is considered an experiment.
-- each workflow is an experiment, so every time you go back a step in a chain, you are creating a new expermient.
 - for resubmits, ESP goes back to the relevant sample for that workflow, it doesn't create a new one and passes it through a new experiment - so you're not overwriting exiting data, you're creating a second experiment for the same workflow, with the same sample(s)
 - default pw is in dev.yml
-- each worksheet is 'tranactional' (historical)
 - Pipelines originally were for bioinformatics, but now can be applied for other things, thus why they exist in the Analysis app.
 - entites => samples (on the backend) for historical reasons.
-- workflowable = entity or sample
 - almost everything that can be done in the ui can be done in the esp cli.
 - entity id and entity name are synonomous in the backend.
-- pipeline protocol - output_protocol - what the downstream protocol should be - where the results should go
-- there is a *bug* when you update a protocol, the sample set value is reset.
-- everything in LIMS can be consider transactional.
-- sample is an entity class in the backend. in the backend everything is a sample, for historical reasons.
 - Testing with the SDK - uses pytest, can auto-setup experiments and worksheets, passing data through them. do integration tests.
 
 ---

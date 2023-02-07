@@ -13,3 +13,5 @@
 [API tool](https://gtac-mgi-lims.wustl.edu/main/static/util.html)
 
 [BitBucket Repo](https://bitbucket.org/lab7io/washu_gtac/src/stage/)
+
+[Kanban Board](https://github.com/orgs/GTAC-MGI/projects/2/views/1)

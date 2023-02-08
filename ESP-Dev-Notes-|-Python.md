@@ -177,7 +177,6 @@ a sample protocol can only create one entity type!
 
 ## Workflows
 
-
 - in general, split a workflow if there is a handoff of samples between two different users.
 - if a process takes more than one day, it's a good idea to split the workflow.
 - if you need to repeat a step, it should be its own workflow.
@@ -370,16 +369,6 @@ ipdb.set_trace(context=10)
 - from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
 - Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
 - You can run sheets with multiple data from multiple experiments (and possibly projects)!
-
----
-
-## Illumina expression API for indexes
-
-Kits contain:
-- i5/i7 adapters - name and index
-- i5/i7 names - adapter names
-- sequences - adapter indexes (without names)
-- primers - kits with only one index per read
 
 ---
 

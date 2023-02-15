@@ -84,6 +84,28 @@ Then you add a seed in roles/seed/content.yaml
 
 ---
 
+## Calling REST Endpoints
+
+```
+const options = {
+  method: 'GET',
+  headers: {
+    'Content-Type': 'application/json',
+    Connection: 'keep-alive',
+    Accept: 'application/json',
+    Authorization: 'Bearer API_KEY_HERE'
+  },
+  body: 'false'
+};
+
+fetch('https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80', options)
+  .then(response => response.json())
+  .then(response => console.log(response))
+  .catch(err => console.error(err));  
+```
+
+---
+
 ## Misc
 
 invokables.js has access to:

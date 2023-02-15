@@ -372,6 +372,26 @@ ipdb.set_trace(context=10)
 
 ---
 
+## Calling API REST Endpoints from Python via a 3rd party application
+
+```
+import http.client
+conn = http.client.HTTPSConnection("gtac-mgi-lims.wustl.edu")
+payload = ""
+headers = {
+    'Content-Type': "application/json",
+    'Connection': "keep-alive",
+    'Accept': "application/json",
+    'Authorization': "Bearer API_KEY_HERE"
+    }
+conn.request("GET", "/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80", payload, headers)
+res = conn.getresponse()
+data = res.read()
+print(data.decode("utf-8"))
+```
+
+---
+
 ## Training Notes
 
 ### Ingest

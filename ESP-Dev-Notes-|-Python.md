@@ -331,7 +331,7 @@ headers = {
     "Content-Type": "application/json",
     "Connection": "keep-alive",
     "Accept": "application/json",
-    "Authorization": "Bearer NDczMzkwNDEtNWNiMC00YmYwLTkxZmUtY2Q4MzlhN2NhMzhh"
+    "Authorization": "Bearer API_KEY_HERE"
 }
 response = requests.request("GET", url, headers=headers)
 print(response.text)

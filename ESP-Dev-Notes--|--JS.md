@@ -91,7 +91,6 @@ const options = {
   method: 'GET',
   headers: {
     'Content-Type': 'application/json',
-    Connection: 'keep-alive',
     Accept: 'application/json',
     Authorization: 'Bearer API_KEY_HERE'
   },

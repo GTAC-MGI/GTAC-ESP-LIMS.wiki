@@ -322,6 +322,23 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ---
 
+# Calling API REST Endpoints from Python via a 3rd party application
+
+```
+import requests
+url = "https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80"
+headers = {
+    "Content-Type": "application/json",
+    "Connection": "keep-alive",
+    "Accept": "application/json",
+    "Authorization": "Bearer NDczMzkwNDEtNWNiMC00YmYwLTkxZmUtY2Q4MzlhN2NhMzhh"
+}
+response = requests.request("GET", url, headers=headers)
+print(response.text)
+```
+
+---
+
 # Lab7 Module (server-side extensions)
 
 after updating invokables.py, expressions.py, etc, you need to run:
@@ -369,26 +386,6 @@ ipdb.set_trace(context=10)
 - from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
 - Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
 - You can run sheets with multiple data from multiple experiments (and possibly projects)!
-
----
-
-## Calling API REST Endpoints from Python via a 3rd party application
-
-```
-import http.client
-conn = http.client.HTTPSConnection("gtac-mgi-lims.wustl.edu")
-payload = ""
-headers = {
-    'Content-Type': "application/json",
-    'Connection': "keep-alive",
-    'Accept': "application/json",
-    'Authorization': "Bearer API_KEY_HERE"
-    }
-conn.request("GET", "/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80", payload, headers)
-res = conn.getresponse()
-data = res.read()
-print(data.decode("utf-8"))
-```
 
 ---
 

@@ -329,7 +329,6 @@ import requests
 url = "https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80"
 headers = {
     "Content-Type": "application/json",
-    "Connection": "keep-alive",
     "Accept": "application/json",
     "Authorization": "Bearer API_KEY_HERE"
 }

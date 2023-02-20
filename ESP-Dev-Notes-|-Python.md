@@ -261,6 +261,8 @@ After updating a pipeline script, you must copy it to the appropriate location l
 cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py
 ```
 
+- pass values to pipelines scripts arguments from a worksheet like so: `{{column_name}}`
+- tasks themselves do not know about LIMS expressions, you *must* pass values via column names
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
 - can ingest data from 3rd parties

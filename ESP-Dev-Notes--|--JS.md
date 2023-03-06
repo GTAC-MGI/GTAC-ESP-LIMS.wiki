@@ -48,6 +48,14 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 - /static/js/modules/ag-grid/ag-grid-vue.umd.min.js
 - /static/js/modules/l7-common/l7_common_ui.min.js
 
+Spin library:
+https://spin.js.org/
+ReportApp.utils.startSpinner and stopSpinner
+```
+let spinner = new Spinner({"top": "25%"}).spin(clearBtn);
+spinner.el.classList.add("btn-spinner");
+```
+
 ---
 
 ## Applets
@@ -119,14 +127,6 @@ interesting api methods not documented:
 - getProtocolName()
 - getWorkflowName()
 - checkRequiredFields()
-
-Spin library:
-https://spin.js.org/
-ReportApp.utils.startSpinner and stopSpinner
-```
-let spinner = new Spinner({"top": "25%"}).spin(clearBtn);
-spinner.el.classList.add("btn-spinner");
-```
 
 Toast examples:
 

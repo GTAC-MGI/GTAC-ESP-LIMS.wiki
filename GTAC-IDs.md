@@ -1,5 +1,3 @@
-## GTAC IDs
-
 GTAC IDs are generated in record service request protocols.
 
 Unique sample identifier for ESP/Bartender labeling – RNAseq workflow = GTAC ID & Pool ID

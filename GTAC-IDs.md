@@ -17,5 +17,7 @@ Suffixes to be used:
 
 For additional workflows:
 * D = gDNA/DNA
+* U = Dilution
+* P = Pool
 
 When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.

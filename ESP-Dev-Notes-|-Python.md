@@ -4,6 +4,7 @@
 - `docker-compose exec server bash`
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
+- bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 
 ---
 
@@ -40,32 +41,6 @@ Branch and merge feat and bug branches off of release branches.
 
 ---
 
-## GTAC IDs
-
-GTAC IDs are generated in record service request protocols.
-
-Unique sample identifier for ESP/Bartender labeling – RNAseq workflow = GTAC ID & Pool ID
-
-In order to generate a 2D barcode for the labels, the identifier must be 13 characters long. We have designed the Bartender template to hide the first 6 characters and only print the last 7 characters for the human readable ID. The ID should have 6 integers and a single letter suffix to identify the entity type. The actual IDs would be 000000000123R, 000000000124R, etc. But for the label and all locations this appears in ESP, it should appear as 000123 or 000123R etc. In every location that ESP displays the sample name, there should also be this identifier displayed as well. ESP should assign these integers sequentially as new samples/specimens are accessioned. For Bartender, the suffix should be assigned based on which entity we are making labels per list below.
-
-This identifier should stick with the sample through all steps of the process, just changing suffix but not the integers. It cannot be the same as the ESP assigned entity number, since that may change through the different steps of the process.
-
-Suffixes to be used:
-* T = Tissue
-* E = Cells
-* Y = Lysate
-* R = total RNA/RNA
-* C = cDNA
-* M = mRNA
-* L = Illumina Library
-
-For additional workflows:
-* D = gDNA/DNA
-
-When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
-
----
-
 ## Sample Protocols
 
 - There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
@@ -73,7 +48,7 @@ When combining multiple libraries for sequencing, we would need to create a new 
 - Sample protocols must be at the end of a workflow! Will cause an error if they are not.
 - Sample protocols cannot be repeated, if something needs to be changed, the workflow needs to be re-started.
 - The actual fan-in/fan-out and child sample creation happens in the sample protocol itself - that is why it can't be the 1st protocol in a workflow.  It needs some setup data from a standard protocol to transform parent samples -> child samples.
-- For fan-out you will need to specify how many child samples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
+- For fan-out you will need to specify how many childsamples to make.  Most often, you will have a Standard protocol just before a Sample protocol.  You will link a column specifying the number of children from the Standard protocol to the Sample protocol in a Number Of Children column
 - For a fan-in protocol, you will need to specify how to group parents to fan-in to a child sample.
 - You can restrict what type of samples are processed in a workflow (that contains a sample protocol) at the workflow level.
 - You can access entity / sample values with something like: `{{ entity_value('Volume') }}`
@@ -324,7 +299,7 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ---
 
-# Calling API REST Endpoints from Python via a 3rd party application
+# Calling REST API Endpoints
 
 ```
 import requests

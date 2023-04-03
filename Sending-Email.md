@@ -18,7 +18,7 @@ The plaintext config, and the masked secrets:# plaintext config - left hand side
   },
 ```
 
-# masked secrets - right hand side
+masked secrets - right hand side
 
 ```
 "email": {

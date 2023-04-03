@@ -74,7 +74,7 @@ Branch and merge feat and bug branches off of release branches.
 transition:
 `{{ is_node_selected() }}`
 
-### 3 standard transition strategies:
+## 3 standard transition strategies:
 
 - identity: Workflow chain sample transition strategy that directly transitions the passing samples to the next workflow 
 - resubmit: Workflow chain sample transition strategy that resubmits the original Samples that are ancestors of the current passing Samples. May be several WorkflowInstances upstream in the WorkflowChainInstance. 
@@ -150,6 +150,8 @@ we don't appear to have the option to create new entity classes in our build how
 
 a sample protocol can only create one entity type!
 
+---
+
 ## Workflows
 
 - in general, split a workflow if there is a handoff of samples between two different users.
@@ -166,6 +168,8 @@ a sample protocol can only create one entity type!
 - sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
 - sample set 1: parent, 2: children
 - in YAML: `sample_group_indices` correspond to the number shown in the UI when viewing the protocols from the Workflow builder.
+
+---
 
 ## Workgroups
 
@@ -184,14 +188,12 @@ https://l7informatics.zendesk.com/hc/en-us/requests/1372
 - When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
 - `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
 - custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
-- new configurations must be exported as yaml and put in to version control!
-- you can create Samples, experiments, and protocols with YAML files.
 - Export only with —shallow option, except for pipelines - to attach corresponding tasks to
 - Be mindful of spacing and indentation when copying and pasting YAML content!
 - The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 - If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 
-#### esp watch
+## esp watch
 
 During development, it's useful to have real-time updates of changes you make to content config files. This is possible with the `watch` entrypoint. To use the `watch` entrypoint, include `watch` before your `seed` or `import` command:
 
@@ -213,7 +215,7 @@ This makes the process of iterating on multi-part configuration for an instance 
 
 ---
 
-## Python Development
+## General Python Development Notes
 
 Python development can generally be broken in to two use cases:
 1. ESP client (ESP module) for running pipeline scripts - manipulating data directly with esp module or via rest apis. 
@@ -257,6 +259,8 @@ When the pipeline runs from the UI, it creates a new folder in:
 ~/data/pipeline/pipeline-name-<name+datetime>
 ```
 
+---
+
 ## General Debugging Tips
 
 - start working in the L7 console / bpython
@@ -264,7 +268,7 @@ When the pipeline runs from the UI, it creates a new folder in:
 - use experiment yaml to load dummy data quickly
 
 
-### Worksheet vs SampleSheet
+## Worksheet vs SampleSheet
 
 - SampleSheet - instance of workflow, contains protocols
 - Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
@@ -299,7 +303,7 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ---
 
-# Calling REST API Endpoints
+## Calling REST API Endpoints
 
 ```
 import requests
@@ -318,36 +322,46 @@ print(response.text)
 # Lab7 Module (server-side extensions)
 
 after updating invokables.py, expressions.py, etc, you need to run:
-```
-make serverext
-```
+
+`make serverext`
 
 To update both server and client-side code, you can run:
-```
-make ext
-```
+
+`make ext`
+
+---
 
 - use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container
+- common lab7 module for sample interaction: 
+    - `import lab7.sample.api as sapi`
+    - `lab7.sample.api.lookup_generation`
+    - `from lab7.utils import send_notification`
+- for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
+    - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
+    - `sample = sample_api.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
+    - `sample_api.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
+- use: `return_dict=False` for performance reasons, and it may return additional data not found in regular dict!
+- run `help(esp.obj)` in python console to access docstrings
 
-- common lab7 module for sample interaction: `import lab7.sample.api as sapi`, `lab7.sample.api.lookup_generation`, `from lab7.utils import send_notification`
+---
 
-- for making api calls with the lab7 module, use the built-in 'admin' and 'session' varialbes: `sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
+## Custom endpoints
 
-- debugging for the lab7 module is complicated and requires stopping & restarting web workers
-
-- Note: setting 'return_dict=False' may return additional data not found in regular dict!
-
-#### Debugging with the lab7 module
-
+In expressions.py:
 ```
-import ipdb
-ipdb.set_trace(context=10)
+@invokable(name='addnums')
+def custom_api(agent, a, b):
+    return {'result': int(a)+int(b)}
 ```
+http://localhost:11702/api/invoke/addnums via POST
+a = 2
+b = 2
+
+---
+
+## Debugging with the lab7 module
 
 - use `l7 console` to test back-end APIs
-- data/logs for server logs (look at web worker-related services http.*)
-- VS Code debugger (turn off web workers, start up VS Code with 1)
-- Turn off the celery queue (via Config App → feature_flags-> async_calls)
 - Check Extensions Applet
 - invokables.py - Test via postman/API utility
 - expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression
@@ -365,14 +379,20 @@ ipdb.set_trace(context=10)
 
 ---
 
-## Training Notes
+## Custom Protocol Actions
 
-### Ingest
+- in `invokables.py`
+
+---
+
+# Training Notes
+
+## Ingest
 
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
 - need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
 
-### REST client
+## REST client
 
 - workgroups can be applied to samples, but only one at a time
 - test expressions, when ssh'ed in to ESP with: 
@@ -390,70 +410,21 @@ ipdb.set_trace(context=10)
 
 ---
 
-### Custom endpoints
-
-In expressions.py:
-```
-@invokable(name='addnums')
-def custom_api(agent, a, b):
-    return {'result': int(a)+int(b)}
-```
-http://localhost:11702/api/invoke/addnums via POST
-a = 2
-b = 2
-
----
 
 - send login info in auth header
 - or send api key generated from user settings
 - need to run `make serverext` after each update 
 
-### DevOps Notes
+# DevOps Notes
 
 The data folder is part of a volume that persists between container stop/starts.  The content folder here represents the "installed/runtime" files. The data/project folder is a bind mount from your host system project that represents the source files.
  
 By default, only `make install` will copy the source files over to the runtime files. An alternative solution is to `cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py`
 A more extensible solution is to use a custom Ansible task (link content or sometimes called "copy" content) to symlink from `~/data/project/content` inside the container to `~/data/content`.  `make copy_content`
  
-Production releases will always get make install'ed to reseed yamls, copy client extensions into the static files directory, copy the python extensions into the l7ext folder.  Because these folders will be part of a volume, you can blow away the container after the make install and still have the static/extension files that aren't stored in the database.
+Production releases will always get `make install`'ed to reseed yamls, copy client extensions into the static files directory, copy the python extensions into the l7ext folder.  Because these folders will be part of a volume, you can blow away the container after the make install and still have the static/extension files that aren't stored in the database.
 
-### Misc
+# Misc
 
-- Data links used for adding default values from another protocol at the workflow level
-- `make test` - populate with dummy data
-- Need to group things together in containers to get one protocol button per group on a sheet
-- Group Samples: None, All, Column
-- You can enter a LIMS var {{foo}} in a text field in LIMS to test on save
+- `make test` - to populate ESP with dummy data
 - The Data/conf directory contains the configuration files for the L7 Informatics System Services. The Data/conf/lab7.conf file contains configuration information for the L7 Informatics web server and system services. The Data/conf/postgresql.conf file contains configuration information used by the PostgreSQL database server.
-- An individual with the Admin Role may edit these files to customize the L7 Informatics ESP installation. After editing, ESP should be restarted by running `l7 stop` then `l7 start` from the current version directory.
-- Projects - collection of experiments and a very loose coupling of samples. Samples can be shared across projects,
-- Pipelines are versioned, but whenever you start a pipeline from LIMS, it runs the latest version of that pipeline. Reports are not versioned explicitly, but every pipeline has its own report template. So you should see changes to the report reflected when re-running the pipeline.
-
----
-
-- parent-child relationships can be set up in the samples app, outside of workflows if needed.
-- there is only one entity class currently: sample - there will be more in the future.
-- sample positions in instruments / containers (bioanalyzer chip) maps back to individual samples.
-- for resubmits, ESP goes back to the relevant sample for that workflow, it doesn't create a new one and passes it through a new experiment - so you're not overwriting exiting data, you're creating a second experiment for the same workflow, with the same sample(s)
-- default pw is in dev.yml
-- Pipelines originally were for bioinformatics, but now can be applied for other things, thus why they exist in the Analysis app.
-- entites => samples (on the backend) for historical reasons.
-- almost everything that can be done in the ui can be done in the esp cli.
-- entity id and entity name are synonomous in the backend.
-- Testing with the SDK - uses pytest, can auto-setup experiments and worksheets, passing data through them. do integration tests.
-
----
-
-- runsheet - any kind of file that provides instructions for an instrument
-- connector - python script(s) for generating runsheets and parsing results from an instrument - manages data inputs and outputs for instruments (pipeline script)
-- build and test scripts from analysis app first, outside of lims protocol
-- fyi group values in a protocol LIMS UI only show unique values, not duplicates
-- run help(esp.obj) in python console to access docstrings
-- probably best to dig in to docs via help in the CLI for the ESP obj
-- use stderr instead of print statements for debugging, sometimes print does not clear out between pipeline script runs?
-- a worksheet can be composed of multiple experiments
-- use SampleSheet instead of WorkSheet with esp client
-- install ipython in client env (container) for debugging purposes. or use esp client installed globally
-- would be helpful to export new ESP 3.0 yaml that was generated in 2.4.2 for new features that may have been since added.
-- param groups are being deprecated in favor of config settings
-- there is a report element that can display a csv as a table

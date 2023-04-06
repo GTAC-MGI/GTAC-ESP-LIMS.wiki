@@ -34,7 +34,7 @@ use the parent HID number for the GTAC ID
 ```
 
 use a new HID number for the GTAC ID
-````
+```
 {{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
 ```
 

@@ -1,3 +1,5 @@
+## Description
+
 *This identifier should stick with the sample through all steps of the process, just changing suffix but not the integers. It cannot be the same as the ESP assigned entity number, since that may change through the different steps of the process.*
 
 GTAC IDs are generated in record service request protocols.
@@ -21,3 +23,10 @@ For additional workflows:
 * S = Pool
 
 When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
+
+## Expression Examples
+
+`{{ gtac_id(entity_value('uuid')) }}` - use the parent HID number for the GTAC ID
+`{{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}` - use a new HID number for the GTAC ID
+`{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid')) }}` - use the current GTAC ID if it exists, otherwise create a new one with the parent HID
+`{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}` - use the current GTAC ID if it exists, otherwise create a new one with a new  HID

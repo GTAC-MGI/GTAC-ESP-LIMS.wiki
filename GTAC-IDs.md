@@ -28,10 +28,22 @@ When combining multiple libraries for sequencing, we would need to create a new 
 
 ## Expression Examples
 
-`{{ gtac_id(entity_value('uuid')) }}` - use the parent HID number for the GTAC ID
+use the parent HID number for the GTAC ID
+```
+{{ gtac_id(entity_value('uuid')) }}
+```
 
-`{{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}` - use a new HID number for the GTAC ID
+use a new HID number for the GTAC ID
+````
+{{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
+```
 
-`{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid')) }}` - use the current GTAC ID if it exists, otherwise create a new one with the parent HID
+use the current GTAC ID if it exists, otherwise create a new one with the parent HID
+```
+{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid')) }}
+```
 
-`{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}` - use the current GTAC ID if it exists, otherwise create a new one with a new  HID
+use the current GTAC ID if it exists, otherwise create a new one with a new  HID
+```
+{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
+```

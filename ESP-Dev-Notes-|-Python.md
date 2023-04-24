@@ -319,6 +319,18 @@ print(response.text)
 
 ---
 
+## Writing to File System
+
+```
+from esp.models import File, SampleSheet
+from esp.utils import format_attachment_value
+fi = File.create({ 'uri': '/opt/l7esp/data/project/test_file.txt', 'name': 'myfile', 'upload': 'true'})
+ss = SampleSheet('your_uuid')
+prot = SampleSheet.protocol('your_protocol_name')
+prot[{int_for_row_desired}]['your_attachment_column_name'] = format_attachment_value(fi)
+prot.save()
+```
+
 # Lab7 Module (server-side extensions)
 
 after updating invokables.py, expressions.py, etc, you need to run:

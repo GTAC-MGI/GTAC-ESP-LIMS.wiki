@@ -331,6 +331,8 @@ prot[{int_for_row_desired}]['your_attachment_column_name'] = format_attachment_v
 prot.save()
 ```
 
+---
+
 # Lab7 Module (server-side extensions)
 
 after updating invokables.py, expressions.py, etc, you need to run:

@@ -1,3 +1,21 @@
+## Git Branching
+
+Branch naming: 
+- `gtac/feat-###`
+- `gtac/bugfix-###`
+- `gtac/release-###`
+
+where `###` is the number on the corresponding ticket on the kanban board.
+
+Branch and merge new release branches off of:
+- `gtac/main`
+
+Branch and merge feat and bug branches off of release branches.
+
+---
+
+## ESP Protocols & Workflows
+
 Protocols and Workflows in the ESP UI should be named in the following format:
 
 > LABNAME Lab: Protocol / Wf Name Like This

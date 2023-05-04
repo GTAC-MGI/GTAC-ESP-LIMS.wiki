@@ -25,22 +25,6 @@
 
 ---
 
-## Git Branching
-
-Branch naming: 
-- `gtac/feat-###`
-- `gtac/bug-###`
-- `gtac/release-###`
-
-where `###` is the number on the corresponding ticket on the kanban board.
-
-Branch and merge new release branches off of:
-- `gtac/main`
-
-Branch and merge feat and bug branches off of release branches.
-
----
-
 ## Sample Protocols
 
 - There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  

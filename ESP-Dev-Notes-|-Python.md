@@ -4,6 +4,7 @@
 - `docker-compose exec server bash`
 - `conda activate` / `conda deactivate` or `source ~/data/extensions/client/bin/activate` for bringing up ESP client env, if not brought up by default
 - `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
+- bpython in container: `python3 -m bpython`
 - bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 
 ---
@@ -317,6 +318,18 @@ prot.save()
 
 ---
 
+## SampleSheet vs Worksheet vs LimsAnalysis
+
+- It’s recommended that you interact with LIMS Worksheets via Experiment.protocols or *SampleSheet.protocols* which return a list of Worksheet objects.
+- esp.models.SampleSheet (/api/sample_sheets)
+- esp.models.Worksheet (/api/protocol_instance)
+- from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
+- Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
+- You can run sheets with multiple data from multiple experiments (and possibly projects)!
+
+---
+
+
 # Lab7 Module (server-side extensions)
 
 after updating invokables.py, expressions.py, etc, you need to run:
@@ -363,17 +376,6 @@ b = 2
 - Check Extensions Applet
 - invokables.py - Test via postman/API utility
 - expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression
-    
----
-
-## SampleSheet vs Worksheet vs LimsAnalysis
-
-- It’s recommended that you interact with LIMS Worksheets via Experiment.protocols or *SampleSheet.protocols* which return a list of Worksheet objects.
-- esp.models.SampleSheet (/api/sample_sheets)
-- esp.models.Worksheet (/api/protocol_instance)
-- from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
-- Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
-- You can run sheets with multiple data from multiple experiments (and possibly projects)!
 
 ---
 

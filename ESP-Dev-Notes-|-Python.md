@@ -26,9 +26,25 @@
 
 ---
 
+## Exporting Content as YAML files
+
+- need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
+- activate esp environment first: `source ~/data/extensions/client/bin/activate`
+- use `esp export --shallow content-type "Content Name"`
+- after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
+- if you are exporting on the Prod server, the server has a different password for your `admin@localhost` account, you need to specify it like so: `esp -p MySuperSecretPassword export YourModelType YourModelName`.
+- When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
+- `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
+- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
+- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
+- Be mindful of spacing and indentation when copying and pasting YAML content!
+- The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
+- If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
+
+---
+
 ## Sample Protocols
 
-- There are 3 types of sampling - 1:1 (1 parent -> 1 child sample), fan-out (1 parent -> arbitrary number of children), fan-in (many parents -> 1 child for each group).  
 - You can only create one entity type per sample protocol!
 - Sample protocols must be at the end of a workflow! Will cause an error if they are not.
 - Sample protocols cannot be repeated, if something needs to be changed, the workflow needs to be re-started.
@@ -39,10 +55,7 @@
 - You can access entity / sample values with something like: `{{ entity_value('Volume') }}`
 - You can access generational data on parent or grandparent samples with something like: `{{ entity_value('Molarity', generation=-2) }}`
 
-## Entities
-
-- Process Data under Samples / Entities, view the history of an entity and relationships
-- container types are versioned - so it's often better to keep the 'contains' field as the least restricted as possible
+---
 
 ## Workflow Chains
 
@@ -52,7 +65,7 @@
     - createsample: allows you to create a sample as part of the transition. supports a 1-to-n sample creation. does not support n-to-n transitions. normally don't use this, use a sample protocol instead.
     - identity: same sample that ends a workflow will start the next workflow
     - resubmit: send a sample back, with the relevant entity type by looking back up to the previous generation of entity.
-- {{ is_node_selected() }} added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
+- `{{ is_node_selected() }}` added automatically? no. used when there are more than 1 nodes to move to in the chain. these are part of the expressions api (see LIMS section). you can paste an expression in the worksheet to test it.
 
 ## Workflow Chain Transition Strategies
 
@@ -67,12 +80,7 @@ transition:
 
 GTAC also has custom 'create_kit_child_samples' strategy
 
-The other transition strategies are custom transitions for your project and are Server extensions (./extensions/server/transition_strategies.py) and are decorated with the `@transition_strategy` decorator.
-There are doc strings for these custom strategies, but there are no additional UI elements for them currently.
-
-The basic premise is you will be given a list of UUIDs from the transitioning Workflow Instance experiment node (in a workflow chain instance experiment graph).  In the transition strategy, you will have the backend functionality (lab7 modules) and Python to filter out uuids that shouldn't transition. This is effectively what the Rule does in the UI - it's a Python-based esp expression the evaluates for each sample. means all samples pass the Rule filter.
-
-You could also take the set of transition sample uuids, and look up a separate set of different sample uuids (parent samples, grandparent samples, something completely different if you want...) and push those in to the receiving Workflow Instance experiment node.  Whatever is returned should be a list of sample uuids which will appear in the receiving workflow.
+The other transition strategies are custom transitions for your project and are Server extensions (`/extensions/server/transition_strategies.py`) and are decorated with the `@transition_strategy` decorator. There are doc strings for these custom strategies, but there are no additional UI elements for them currently.
 
 You can also do additional actions beyond just filtering the original list of uuids.
 For example - this custom transition used for an agriculture lab:
@@ -103,8 +111,7 @@ def tag_sampling_and_stop(uuids, context):
  return []
 ```
 
-This strategy adds a new tag to the transitioning samples, but then ends the current chain (no samples passed to next node).
-This was done because sampling of plants is typically done ad hoc (we could sample plants many times, or sample them at different times... it's not the default ESP behavior in which all samples in an experiment chain transition in lockstep).  Samples with the tag "esp:sampling" will appear in a custom "Sampling" applet (JavaScript + HTML + CSS custom frontend).  The applet manages how samples get pushed to resume the experiment chain.
+This strategy adds a new tag to the transitioning samples, but then ends the current chain (no samples passed to next node). This was done because sampling of plants is typically done ad hoc (we could sample plants many times, or sample them at different times... it's not the default ESP behavior in which all samples in an experiment chain transition in lockstep).  Samples with the tag "esp:sampling" will appear in a custom "Sampling" applet (JavaScript + HTML + CSS custom frontend). The applet manages how samples get pushed to resume the experiment chain.
 
 ---
 
@@ -147,8 +154,6 @@ a sample protocol can only create one entity type!
 - workflow - workflow object / concept in ESP that *points* to a workflow definition (this is how versioning works)
 - workflow definition - the data behind the workflow, protocols, metadata, etc
 - workflow_instance - the actual running workflow with real data
-- Experiment chain - test data in YAML to populate a workflow chain
-- You can't (shouldn't) repeat workflows on themselves in a workflow chain. The samples themselves will not be-reprocessed (maybe)? You need to start a new experiment chain if you need to start over.
 - Pass / fail rules apply before transition strategies in a workflow chain.
 - sample set [a, b, c] or [1, 2, 3] in the workflow view is a label, not an indicator of number of samples. be sure to check that it is not reset when editing a protocol via the workflow view.
 - sample set 1: parent, 2: children
@@ -162,21 +167,6 @@ Referred to as 'labs' in the API
 https://l7informatics.zendesk.com/hc/en-us/requests/1372
 
 ---
-
-## Exporting Content as YAML files
-
-- need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
-- activate esp environment first: `source ~/data/extensions/client/bin/activate`
-- use `esp export --shallow content-type "Content Name"`
-- after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
-- if you are exporting on the Prod server, the server has a different password for your `admin@localhost` account, you need to specify it like so: `esp -p MySuperSecretPassword export YourModelType YourModelName`.
-- When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
-- `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
-- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
-- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
-- Be mindful of spacing and indentation when copying and pasting YAML content!
-- The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
-- If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 
 ## esp watch
 
@@ -330,7 +320,7 @@ prot.save()
 ---
 
 
-# Lab7 Module (server-side extensions)
+# Lab7 Module (server-side extensions, custom transition strategies)
 
 after updating invokables.py, expressions.py, etc, you need to run:
 

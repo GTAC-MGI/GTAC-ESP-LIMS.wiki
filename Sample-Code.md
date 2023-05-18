@@ -10,6 +10,57 @@ https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
 
+--
+
+# Lab7 Module
+
+```
+@invokable(session="session")
+def my_custom_invokable(agent: str, session: Session):
+    import lab7.lims.api as lims_api
+    # Calculate delta for resoure_vals
+    # ...
+    # Iterate through every row in every sheet
+    sample_sheets = lims_api.query_sample_sheets(
+        filters={"name": "My SampleSheet Name"}, return_dict=False, session=session, agent=agent
+    ) # Function returns a list of results - return_dict ensures we get a model which is usually more performant
+    for sheet_uuid, rows in sample_sheets.items():
+        resource_vals = {}
+        for sample_uuid, columns in rows.items():
+            resource_vals[columns["Error Message"]["uuid"]] = "" # resource_vals = {rval_uuid: rval_value, ...}
+         # Update sheet with new values
+         lims_api.set_resource_vals_and_update_sheet(
+            sheet_uuid, resource_vals, session=session, agent=agent
+         )
+    return {"status": "Sheet was updated!"}
+```
+
+```
+@resource_op(("sample_sheet", "update", SampleSheet, _update_sheet_fetch2))
+def set_resource_vals_and_update_sheet(sample_sheet, resource_vals, not_applicables=None,
+                                       protocol_instance_uuids=None, write_output=False,
+                                       evaluate=True, evaluate_incomplete=False,
+                                       edit_changes='{}', edit_reason='', session=None, agent=None):
+    """
+    Set ResourceVal values within the context of a SampleSheet.
+
+    Args:
+        sample_sheet : SampleSheet or UUID
+        resource_vals : dict
+            {resource_val UUID: new value, ...}; ResourceVal values to be set
+        not_applicables : dict
+            {resource_val UUID: bool, ...}; whether or not ResourceVals have
+            been set to "N/A"
+        protocol_instance_uuids : list
+            DEPRECATED
+        write_output : bool
+        evaluate : bool (True)
+        evaluate_incomplete : bool (False)
+        session : SQLAlchemy session
+        agent : User
+    """
+```
+
 ---
 
 # analysis.py

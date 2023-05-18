@@ -4,6 +4,8 @@
 
 [End-user documentation](https://gtac-mgi-lims.wustl.edu/doc/index.html)
 
+[ESP How-Tos](https://support.l7informatics.com/hc/en-us/sections/14003619408659-How-to-Articles)
+
 [Training materials](https://wustl.box.com/s/0wu46zxju0fkjvagmbkl3t5vd8uniabs)
 
 [L7 University](https://university.l7informatics.com/w/ondemand/)

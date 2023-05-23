@@ -18,7 +18,7 @@
 5. From the blue icon in the bottom left or from the command palette, run 'open in container'
 6. If VS Code can't find the workspace, choose `opt/l7esp/data/project`
 7. (Re-)install the Python VS Code extension inside the container
-8. Run the debugger!
+8. Run the debugger
 
 - https://code.visualstudio.com/docs/remote/containers
 - https://code.visualstudio.com/docs/editor/debugging#_launch-configurations
@@ -38,6 +38,12 @@
 - Be mindful of spacing and indentation when copying and pasting YAML content!
 - The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 - If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
+
+---
+
+## Importing Individual YAML files
+
+`esp import protocol content/protocols/seq_receive_library_pools_protocol.yml`
 
 ---
 

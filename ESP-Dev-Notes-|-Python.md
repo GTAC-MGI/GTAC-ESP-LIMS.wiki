@@ -34,8 +34,7 @@
 - if you are exporting on the Prod server, the server has a different password for your `admin@localhost` account, you need to specify it like so: `esp -p MySuperSecretPassword export YourModelType YourModelName`.
 - When you are able to reuse a protocol, `esp --port <port> export --shallow` comes in handy for workflows. (Protocols referenced by name only in the workflow. Protocol defined in its own YML.  Will need remember to add a seed for the referenced protocol though otherwise the reference will throw an error if it doesn't exist in your database.)
 - `esp dump --help` - can create a file structure for you based on a config file, produces a seed file. good when starting out a new ESP build. example: `esp dump --model protocol` dumps out all protocols.
-- custom configurations: `Configuration.create()` `from esp.models import Configuration` is the ESP client model
-- Export only with —shallow option, except for pipelines - to attach corresponding tasks to
+- Export only with `—shallow` option, except for pipelines - to attach corresponding tasks to
 - Be mindful of spacing and indentation when copying and pasting YAML content!
 - The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 - If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
@@ -221,13 +220,6 @@ cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/
 - can put, post, delete, etc via class esp.base.Session
 - the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
 
-LimsAnalysis is a special class that can grab the current worksheet from which the pipeline was called.
-
-```
-from esp.models.analysis import LimsAnalysis
-worksheet = LimsAnalysis.current().sample_sheet
-```
-
 When the pipeline runs from the UI, it creates a new folder in: 
 ```
 ~/data/pipeline/pipeline-name-<name+datetime>
@@ -312,9 +304,15 @@ prot.save()
 - It’s recommended that you interact with LIMS Worksheets via Experiment.protocols or *SampleSheet.protocols* which return a list of Worksheet objects.
 - esp.models.SampleSheet (/api/sample_sheets)
 - esp.models.Worksheet (/api/protocol_instance)
-- from esp.models.analysis import LimsAnalysis / la = LimsAnalysis.current() an easy way to get sample data in a sheet
 - Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
 - You can run sheets with multiple data from multiple experiments (and possibly projects)!
+
+LimsAnalysis is a special class that can grab the current worksheet from which the pipeline was called.
+
+```
+from esp.models.analysis import LimsAnalysis
+worksheet = LimsAnalysis.current().sample_sheet
+```
 
 ---
 

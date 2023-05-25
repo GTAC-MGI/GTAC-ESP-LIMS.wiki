@@ -235,10 +235,10 @@ When the pipeline runs from the UI, it creates a new folder in:
 
 ## Pandas DF links
 
-https://www.makeuseof.com/sort-python-dataframes/
-https://datagy.io/pandas-iterate-over-rows/
-https://datagy.io/pandas-dataframe-to-list/
-https://datagy.io/pandas-replace-nan-with-zeroes/
+- https://www.makeuseof.com/sort-python-dataframes/
+- https://datagy.io/pandas-iterate-over-rows/
+- https://datagy.io/pandas-dataframe-to-list/
+- https://datagy.io/pandas-replace-nan-with-zeroes/
 
 ---
 

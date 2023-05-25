@@ -243,7 +243,7 @@ https://datagy.io/pandas-replace-nan-with-zeroes/
 ---
 
 
-## Working with the SampleSheet and Sample Modules
+## Working with ESP models
 
 ```
 import esp
@@ -254,9 +254,19 @@ pd.set_option('max_columns', None)
 pd.set_option('display.width', None)
 
 worksheet = SampleSheet(args.worksheet) 
+worksheet.summary()
+# queries are performed lazily when a property is accessed
+# worksheet.uuid
+# worksheet.name 
+# worksheet.created_at
+# worksheet.samples
+# worksheet.project
+# worksheet.tags
+
 # get the protocols
 p1 = worksheet.protocol('Protocol One')
 p2 = worksheet.protocol('Protocol Two')
+
 # access all the values in the worksheet as a df
 print(p1.df)
 print(p1.samples) # returns a list
@@ -270,11 +280,19 @@ p1.save()
 
 ```
 import esp
-from esp.models import SampleSheet
+from esp.models import Sample
 
 s = Sample(sample_uuid)
+# queries are performed lazily when a property is accessed
+print(s.uuid)
 print(s.name)
 print(s.variables)
+print(s.experiments)
+print(s.parents)
+print(s.children)
+print(s.locations)
+print(s.tags)
+print(s.summary())
 s.variables['Pool Name'] = 'Custom Pool Name'
 s.push() # saves sample
 
@@ -282,12 +300,47 @@ s.push() # saves sample
 
 ---
 
+```
+>>> from esp.models import Project
+>>> p = Project('39e2b85d-1d06-4d30-9b87-7eb991c3523c')
+>>> p.data
+>>> p.experiments
+>>> p.summary()
+```
+
+---
+
+## Evaluate LIMS expressions server-side
+
+```
+>>> from esp import utils
+utils.eval_expression("ds('instruments')")
+```
+
+---
+
+## Query resources with the REST API
+
+query items like: 
+
+- /api/sample_sheets?name="Blood Banking 1"
+- /api/sample_sheets?name.like="Blood"
+- /api/sample_sheets?name.like="Blood"&params=["uuid"] #returns only uuid    
+- /api/sample_sheets?name.like="Blood"&ingore_deleted=true
+- /api/sample_sheets?tag="manual"
+
+
+---
+
+
 ## General Debugging Tips
 
 - start working in the L7 console / bpython
 - then move on to custom APIs for easy debugging and development
 - use experiment yaml to load dummy data quickly
 
+
+---
 
 ## Worksheet vs SampleSheet
 
@@ -490,9 +543,6 @@ b = 2
 
 - need to use 'add_unique_ids' preprocessor to generate new GTAC ids for each ingested entity
 - need to define column attributes when setting up the template (by clicking on whitespace in a cell item)
-
-## REST client
-
 - workgroups can be applied to samples, but only one at a time
 - test expressions, when ssh'ed in to ESP with: 
     - from lab7.extensions import expression
@@ -500,13 +550,9 @@ b = 2
 - esp client is a wrapper for the rest api
 - use GET /api/resources/UUID - in API sandbox for more info about an entity
 - a sample sheet can contain multiple experiments at once
-- query items like: 
-    - /api/sample_sheets?name="Blood Banking 1"
-    - /api/sample_sheets?name.like="Blood"
-    - /api/sample_sheets?name.like="Blood"&params=["uuid"] #return only uuid    
-    - /api/sample_sheets?name.like="Blood"&ingore_deleted=true
-    - /api/sample_sheets?tag="manual"
 
+
+---
 
 ## Sample API Request
 

@@ -435,23 +435,26 @@ To update both server and client-side code, you can run:
 
 `make ext`
 
----
-
 - use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container
 - common lab7 module for sample interaction: 
     - `import lab7.sample.api as sapi`
+    - `import lab7.lims.api as lims_api`
     - `lab7.sample.api.lookup_generation`
     - `from lab7.utils import send_notification`
+
 - for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
     - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
     - `sample = sample_api.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
     - `sample_api.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
+
 - use: `return_dict=False` for performance reasons, and it may return additional data not found in regular dict!
 - run `help(esp.obj)` in python console to access docstrings
 
 ---
 
+
 ## Sample Lab7 Modlue Code
+
 
 ```
 @invokable(session="session")
@@ -473,35 +476,6 @@ def my_custom_invokable(agent: str, session: Session):
          )
     return {"status": "Sheet was updated!"}
     
-```
-
----
-
-```
-
-@resource_op(("sample_sheet", "update", SampleSheet, _update_sheet_fetch2))
-def set_resource_vals_and_update_sheet(sample_sheet, resource_vals, not_applicables=None,
-                                       protocol_instance_uuids=None, write_output=False,
-                                       evaluate=True, evaluate_incomplete=False,
-                                       edit_changes='{}', edit_reason='', session=None, agent=None):
-    """
-    Set ResourceVal values within the context of a SampleSheet.
-
-    Args:
-        sample_sheet : SampleSheet or UUID
-        resource_vals : dict
-            {resource_val UUID: new value, ...}; ResourceVal values to be set
-        not_applicables : dict
-            {resource_val UUID: bool, ...}; whether or not ResourceVals have
-            been set to "N/A"
-        protocol_instance_uuids : list
-            DEPRECATED
-        write_output : bool
-        evaluate : bool (True)
-        evaluate_incomplete : bool (False)
-        session : SQLAlchemy session
-        agent : User
-    """
 ```
 
 

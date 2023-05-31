@@ -453,8 +453,7 @@ To update both server and client-side code, you can run:
 ---
 
 
-## Sample Lab7 Modlue Code
-
+## Sample Lab7 Module Code
 
 ```
 @invokable(session="session")

@@ -233,12 +233,19 @@ When the pipeline runs from the UI, it creates a new folder in:
 
 ---
 
-## Pandas DF links
+## Pandas Resources
 
 - https://www.makeuseof.com/sort-python-dataframes/
 - https://datagy.io/pandas-iterate-over-rows/
 - https://datagy.io/pandas-dataframe-to-list/
 - https://datagy.io/pandas-replace-nan-with-zeroes/
+
+
+## Pandas Settings
+
+pd.set_option('display.max_columns', 500)
+pd.set_option('display.width', None)
+
 
 ---
 
@@ -358,25 +365,6 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 
 ---
 
-## Worksheet vs SampleSheet
-
-- SampleSheet - instance of workflow, contains protocols
-- Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
-
-You can export individual instances of items like so:
-
-```
-esp export Sample PL000003
-```
-
-workflow_instance == experiment
-
-Most development with ESP module will use Experiment and Sample sheet models
-
-sample_sheet == all ‘sub sheets’ in a protocol
-
----
-
 ## API Objects
 
 A Workflow Instance is the parent of a Protocol Instance.  Both WorkflowInstance and ProtocolInstance have what are called "StepInstanceSamples", otherwise known as rows.  
@@ -419,7 +407,30 @@ prot[{int_for_row_desired}]['your_attachment_column_name'] = format_attachment_v
 prot.save()
 ```
 
+
 ---
+
+
+## Worksheet vs SampleSheet
+
+- SampleSheet - instance of workflow, contains protocols
+- Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
+
+You can export individual instances of items like so:
+
+```
+esp export Sample PL000003
+```
+
+workflow_instance == experiment
+
+Most development with ESP module will use Experiment and Sample sheet models
+
+sample_sheet == all ‘sub sheets’ in a protocol
+
+
+---
+
 
 ## SampleSheet vs Worksheet vs LimsAnalysis
 

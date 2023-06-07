@@ -243,8 +243,10 @@ When the pipeline runs from the UI, it creates a new folder in:
 
 ## Pandas Settings
 
+```
 pd.set_option('display.max_columns', 500)
 pd.set_option('display.width', None)
+```
 
 
 ---

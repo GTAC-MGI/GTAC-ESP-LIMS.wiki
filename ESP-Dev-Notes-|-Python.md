@@ -322,6 +322,25 @@ s.push() # saves sample
 
 ---
 
+
+## Saving worksheets
+
+`sheet.save(evaluate=True, refresh=True)`
+
+- a save with expression evaluation
+- A fetch of worksheet data (that you won't use)
+- pipeline finishes
+- pipeline service re-evaluates expressions
+
+`sheet.save(evaluate=False, refresh=False)`
+
+- a save without expression evaluation
+- pipeline finishes
+- pipeline service evaluates the sheet expressions.
+
+
+---
+
 ## Evaluate LIMS expressions server-side
 
 ```

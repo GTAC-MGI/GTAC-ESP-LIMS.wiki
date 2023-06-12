@@ -32,6 +32,7 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
   - `/api/samples?names=["ESP000001","ESP000002"]`
   - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
   - `/api/samples?name.like="ESP00"`
+- query no more than ~150 batches at a time!
 
 ---
 

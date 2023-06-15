@@ -84,41 +84,6 @@ spinner.el.classList.add("btn-spinner");
 
 ---
 
-## Applets
-
-L7: You can also add your own static files inside extensions/client.
-Just know that any static files won't be accessible for editing for anyone using Builders -> Applets (since you are linking/loading CSS/JS rather than doing it in the main file)
-I usually keep all my custom applet code html/cs/js in the same file unless it is a public library I want to load.
-
-Normally we will create an applets (and/or reports folder) under content.
-In there we can add the Applet and/or Report yml.
-
-applets.yml
-```
-- Scanning:
-    desc: |+
-        Scanning interface
-    contents: ${CWD}/scanning_applet.html
-    report_type: applet
-    tags:
-        - esp:applet
-- Sampling:
-    desc: |+
-        Applet used to periodically sample plants for analysis
-        by creating an experiment & sample sheet for processing
-        a cherry-picked group of samples into plates.
-    contents: ${CWD}/sampling_app.html
-    report_type: applet
-    tags:
-        - esp:applet
-```
-contents:
-key defines where to find the html file that houses your HTML/CSS/JS
-Then you add a seed in roles/seed/content.yaml
-
-
----
-
 
 ## Invokables Misc
 
@@ -155,11 +120,9 @@ Toast examples:
 .required-cell {
     background-color: rgba(212, 64, 60, .15) !important
 }
-
 .read-only {
     background-color: #f8f8f8
 }
-
 .full-height,
 .full-width {
     display: flex;
@@ -167,175 +130,137 @@ Toast examples:
     flex: 1;
     height: 100%
 }
-
 table.data-table {
     width: 100%;
     background-color: #fff;
     border-collapse: collapse;
     color: #232323
 }
-
 table.data-table a {
     color: #1e84c7;
     text-decoration: none;
     font-weight: 600
 }
-
 table.data-table thead {
     background-color: #f8f8f8;
     border-bottom: 1px solid #d8d8d8;
     width: 100%
 }
-
 table.data-table thead th {
     font-weight: 400;
     text-align: left;
     padding: 4px 8px;
     cursor: default
 }
-
 table.data-table tr:hover {
     background-color: rgba(14, 118, 186, .08)
 }
-
 table.data-table td {
     padding: 6px;
     cursor: default
 }
-
 .link {
     color: #0e76ba
 }
-
 .link:hover {
     text-decoration: underline
 }
-
 .row-failed {
     opacity: .5;
     background: repeating-linear-gradient(45deg, #fff, #fff 10px, #ffd0d0 0, #ffd0d0 20px)
 }
-
 input.error,
 select.error,
 textarea.error {
     border: 1px solid #bf231f;
     background-color: rgba(191, 35, 31, .05)
 }
-
 input[type=checkbox] {
     display: inline-block;
     width: auto
 }
-
 .form-field {
     display: flex;
     align-items: center;
     margin-bottom: 10px
 }
-
 .form-field label {
     width: 100px;
     display: block
 }
-
 .form-field label.required:before {
     content: "* ";
     color: red
 }
-
 .text-bold {
     font-weight: 700 !important
 }
-
 .text-normal {
     font-weight: 400 !important
 }
-
 .text-primary {
     color: #0e76ba !important
 }
-
 .text-error {
     color: #bf231f !important
 }
-
 .text-success {
     color: #10a073 !important
 }
-
 .align-left {
     text-align: left !important
 }
-
 .align-right {
     text-align: right !important
 }
-
 .align-center {
     text-align: center !important
 }
-
 .background-error {
     background-color: rgba(191, 35, 31, .08) !important
 }
-
 .background-success {
     background-color: rgba(16, 160, 115, .08) !important
 }
-
 .opacity-50 {
     opacity: .5 !important
 }
-
 .ml5 {
     margin-left: 5px
 }
-
 .ml10 {
     margin-left: 10px
 }
-
 .ml20 {
     margin-left: 20px
 }
-
 .mr5 {
     margin-right: 5px
 }
-
 .mr10 {
     margin-right: 10px
 }
-
 .mr20 {
     margin-right: 20px
 }
-
 .mt10 {
     margin-top: 10px
 }
-
 .mt30 {
     margin-top: 30px
 }
-
 .mb-10 {
     margin-bottom: 10px
 }
-
 .p5 {
     padding: 5px
 }
-
 .p10 {
     padding: 10px
 }
-
 .p20 {
     padding: 20px
 }
-
 .noselect {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
@@ -344,11 +269,9 @@ input[type=checkbox] {
     -ms-user-select: none;
     user-select: none
 }
-
 .clickable {
     cursor: pointer
 }
-
 .scrollable {
     overflow: scroll
 }

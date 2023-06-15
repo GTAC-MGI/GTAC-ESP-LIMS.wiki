@@ -48,6 +48,14 @@
 
 ---
 
+## Architecture
+
+- Use 'group' column in a sample protocol to do many-to-few (fan in to multiple groups / pools) sample creation, with data-links
+- Group samples to run different pipelines (or at least different pipline paramters) in one worksheet - ie for DNA, automated vs manual workflows
+- should generally break up worksheets per tech - not a good idea to have multiple techs work in the same worksheet. you can use the project view to see a summary / collection of all samples together in a project
+
+---
+
 ## Sample Protocols
 
 - You can only create one entity type per sample protocol!
@@ -285,6 +293,7 @@ print(p1.samples) # returns a list
 print(p1.samples[0].variables) # returns a dict of entity props
 # iterate through the df and alter it
 p1.df.at[i, colName] = "new value"
+# optional save params: evaluate=False, refresh=False
 p1.save()
 ```
 
@@ -307,6 +316,7 @@ print(s.tags)
 print(s.summary())
 s.variables['Pool Name'] = 'Custom Pool Name'
 s.push() # saves sample
+s.push(dry=True) # returns the obj as dict, but does not save
 
 ```
 
@@ -318,6 +328,16 @@ s.push() # saves sample
 >>> p.data
 >>> p.experiments
 >>> p.summary()
+```
+
+---
+
+## Making direct API calls
+
+```
+import esp.base as ebase
+payload = { ... }
+ebase.SESSION.put('/api/samples', json={'samples': payload})
 ```
 
 ---

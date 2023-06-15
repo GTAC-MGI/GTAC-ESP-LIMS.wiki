@@ -22,7 +22,9 @@ Use hidden fields populated with default values using the LIMS expression API to
 
 See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 
+
 ---
+
 
 ## Getting Sample, Worksheet, and Workflow Instance data from the API
 
@@ -34,7 +36,26 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
   - `/api/samples?name.like="ESP00"`
 - query no more than ~150 batches at a time!
 
+```
+const options = {
+  method: 'GET',
+  headers: {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    Authorization: 'Bearer API_KEY_HERE'
+  },
+  body: 'false'
+};
+
+fetch('https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80', options)
+  .then(response => response.json())
+  .then(response => console.log(response))
+  .catch(err => console.error(err));  
+```
+
+
 ---
+
 
 ## Libraries Available for Dashboard Reports & Applets
 
@@ -95,28 +116,9 @@ contents:
 key defines where to find the html file that houses your HTML/CSS/JS
 Then you add a seed in roles/seed/content.yaml
 
----
-
-## Calling REST Endpoints
-
-```
-const options = {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json',
-    Accept: 'application/json',
-    Authorization: 'Bearer API_KEY_HERE'
-  },
-  body: 'false'
-};
-
-fetch('https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80', options)
-  .then(response => response.json())
-  .then(response => console.log(response))
-  .catch(err => console.error(err));  
-```
 
 ---
+
 
 ## Invokables Misc
 

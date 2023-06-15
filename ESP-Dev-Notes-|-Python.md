@@ -332,7 +332,7 @@ s.push(dry=True) # returns the obj as dict, but does not save
 
 ---
 
-## Making direct API calls
+## Making direct API calls and saving in batches
 
 ```
 import esp.base as ebase

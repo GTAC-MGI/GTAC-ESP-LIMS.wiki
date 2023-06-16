@@ -24,6 +24,9 @@ For additional workflows:
 
 When combining multiple libraries for sequencing, we would need to create a new "Pool ID" since all samples within the pool had their own GTAC ID. So, the Pool ID would be a new 6 digit integer followed by the letter S to indicate sequencing readiness and would stick with the “pool” for the remainder of the workflow. We would also need to be able to show a list of all samples/GTAC IDs included.
 
+Somewhat related:
+Sample Name is the name given to a sample by a collaborator, and is not unique - a dilution or sample can have the same name as their parents.
+
 ---
 
 ## Expression Examples

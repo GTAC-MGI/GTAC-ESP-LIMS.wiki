@@ -50,6 +50,7 @@
 
 ## Architecture
 
+- Sample Name is the name given to a sample by a collaborator, and is not unique - a dilution or sample can have the same name as their parents.
 - Use 'group' column in a sample protocol to do many-to-few (fan in to multiple groups / pools) sample creation, with data-links
 - Group samples to run different pipelines (or at least different pipline paramters) in one worksheet - ie for DNA, automated vs manual workflows
 - should generally break up worksheets per tech - not a good idea to have multiple techs work in the same worksheet. you can use the project view to see a summary / collection of all samples together in a project
@@ -338,7 +339,7 @@ s.push(dry=True) # returns the obj as dict, but does not save
 ```
 import esp
 import esp.base as ebase
-payload = { ... }
+payload = { ... } 
 ebase.SESSION.put('/api/samples', json={'samples': payload})
 ```
 

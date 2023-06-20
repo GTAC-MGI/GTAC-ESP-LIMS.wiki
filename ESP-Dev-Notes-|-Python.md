@@ -489,8 +489,9 @@ To update both server and client-side code, you can run:
 
 - use `l7 console` to launch ipython with l7 module imported to debug l7 modules scripts from within the container
 - common lab7 module for sample interaction: 
+    - `import lab7.main.api as mapi`
     - `import lab7.sample.api as sapi`
-    - `import lab7.lims.api as lims_api`
+    - `import lab7.lims.api as lapi`
     - `lab7.sample.api.lookup_generation`
     - `from lab7.utils import send_notification`
 

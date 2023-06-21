@@ -40,6 +40,28 @@
 - The export only provides one tab, two spaces, but it requires two tabs, four spaces, when using a '-' to start the name. If you were to just export the item, copy it into a new file, then import that file, it will work as-is.  
 - If you add a dash for the name so that it matches other items into a .yml file, you will need to add the extra spaces.
 
+### Models Available for Export
+
+- config
+- container_type
+- container
+- item_type
+- item
+- vendor
+- sample_type
+- sample
+- task
+- pipeline
+- protocol
+- workflow
+- workflow_chain
+- applet
+- report
+- workflowable_class
+- user
+- role
+- workgroup
+
 ---
 
 ## Importing Individual YAML files
@@ -541,9 +563,7 @@ def my_custom_invokable(agent: str, session: Session):
     
 ```
 
-
 ---
-
 
 ## Custom endpoints
 

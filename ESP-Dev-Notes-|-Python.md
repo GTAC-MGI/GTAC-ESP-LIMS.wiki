@@ -563,7 +563,9 @@ def my_custom_invokable(agent: str, session: Session):
     
 ```
 
+
 ---
+
 
 ## Custom endpoints
 
@@ -591,26 +593,6 @@ b = 2
 ## Custom Protocol Actions
 
 - in `invokables.py`
-
----
-
-## Sample API Request
-
-```
-import requests
-#url = "https://gtac-mgi-lims.wustl.edu/api/version"
-url = "https://gtac-mgi-lims.wustl.edu/api/samples/0832004b-e591-4005-8f3b-a94ba264b760"
-
-headers = {
-  "Content-Type": "application/json",
-  "Connection": "keep-alive",
-  "Accept": "application/json",
-  "Authorization": "Bearer YOUR_API_KEY_HERE"
-}
-
-response = requests.request("GET", url, headers=headers)
-print(response.text)    
-```
 
 ---
 

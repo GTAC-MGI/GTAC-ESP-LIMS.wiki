@@ -377,19 +377,6 @@ utils.eval_expression("ds('instruments')")
 
 ---
 
-## Query resources with the REST API
-
-query items like: 
-
-- /api/sample_sheets?name="Blood Banking 1"
-- /api/sample_sheets?name.like="Blood"
-- /api/sample_sheets?name.like="Blood"&params=["uuid"] #returns only uuid    
-- /api/sample_sheets?name.like="Blood"&ingore_deleted=true
-- /api/sample_sheets?tag="manual"
-
-
----
-
 
 ## General Debugging Tips
 

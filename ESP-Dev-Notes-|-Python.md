@@ -420,6 +420,17 @@ response = requests.request("GET", url, headers=headers)
 print(response.text)
 ```
 
+- query for multiple samples and sheets: 
+  - `/api/samples?names=["ESP000001","ESP000002"]`
+  - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
+  - `/api/samples?name.like="ESP00"`
+  - `/api/sample_sheets?name="Blood Banking 1"`
+  - `/api/sample_sheets?name.like="Blood"`
+  - `/api/sample_sheets?name.like="Blood"&params=["uuid"]` #returns only uuid
+  - `/api/sample_sheets?name.like="Blood"&ingore_deleted=true`
+  - `/api/sample_sheets?tag="manual"`
+- query no more than ~150 batches at a time!
+
 ---
 
 ## Writing to File System

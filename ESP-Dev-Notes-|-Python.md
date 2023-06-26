@@ -7,6 +7,7 @@
 - install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
 - bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 - ansible playbook: `roles/container.yml`
+- `docker compose build` to pull down the latest image (must be logged in to docker hub)
 
 ---
 

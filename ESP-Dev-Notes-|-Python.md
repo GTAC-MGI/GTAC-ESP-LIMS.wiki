@@ -402,6 +402,12 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 -rw-r--r-- 1 l7esp l7esp   37 Jun  4 18:49 lab7-pi-uuid.txt
 ```
 
+### Debugging in the container with VS Code
+- need to bring up the esp environment:
+    - `. ~/data/extensions/client/bin/activate`
+- make sure you are running the correct Python in the VS Code debugger!
+    - `which python`
+
 
 ---
 

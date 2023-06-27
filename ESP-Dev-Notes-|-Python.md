@@ -2,7 +2,7 @@
 
 - `docker-compose up`
 - `docker-compose exec server bash`
-- for bringing up ESP client env, if not brought up by default:
+- for bringing up ESP client env (if not brought up by default):
     - `. ~/data/extensions/client/bin/activate`
     - `conda activate` / `conda deactivate`
     - `source ~/data/extensions/client/bin/activate` 
@@ -33,7 +33,6 @@
 ## Exporting Content as YAML files
 
 - need to export pipelines, workflows, entities, etc (things built in the Builder UI) as YAML and added to the repo - as well as *custom configurations (JSON)*!
-- activate esp environment first: `source ~/data/extensions/client/bin/activate`
 - use `esp export --shallow content-type "Content Name"`
 - after exporting a new yaml file, need to add a new entry to content.yaml that references the new file.
 - if you are exporting on the Prod server, the server has a different password for your `admin@localhost` account, you need to specify it like so: `esp -p MySuperSecretPassword export YourModelType YourModelName`.

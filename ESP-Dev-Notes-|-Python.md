@@ -18,7 +18,7 @@
 
 1. Start Docker container outside of VS Code as normal
 2. Log in to the container and run `make install`
-3. Activate the ESP Python environment `source ~/data/extensions/client/bin/activate`
+3. Activate the ESP Python environment (if not done automatically): `source ~/data/extensions/client/bin/activate`
 4. Open VS Code
 5. From the blue icon in the bottom left or from the command palette, run 'open in container'
 6. If VS Code can't find the workspace, choose `opt/l7esp/data/project`

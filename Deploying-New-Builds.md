@@ -21,14 +21,14 @@
 
 # Useful Docker commands:
 
-`docker container ls -a` - get running containers and their IDs
-`touch l7-esp.log`
-`docker-compose logs -f`
-`docker system df`
-`docker image ls`
-`docker image rm <image>`
-`docker system prune -a` - DO NOT USE WITHOUT CONTAINER RUNNING!
-`docker-compose build`  - DO NOT USE WITH CONTAINER RUNNING!
-`docker volume inspect`
-`docker volume ls`
-`docker ps -a -q`
+- `docker container ls -a` - get running containers and their IDs
+- `touch l7-esp.log`
+- `docker-compose logs -f`
+- `docker system df`
+- `docker image ls`
+- `docker image rm <image>`
+- `docker system prune -a` - DO NOT USE WITHOUT CONTAINER RUNNING!
+- `docker-compose build`  - DO NOT USE WITH CONTAINER RUNNING!
+- `docker volume inspect`
+- `docker volume ls`
+- `docker ps -a -q`

@@ -32,5 +32,5 @@
 - `docker volume inspect`
 - `docker volume ls`
 - `docker ps -a -q`
-- copying files between server and container - `https://devdocs.io/docker/engine/reference/commandline/cp/index`
+- copying files between server and container - https://devdocs.io/docker/engine/reference/commandline/cp/index
 

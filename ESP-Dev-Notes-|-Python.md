@@ -339,10 +339,15 @@ print(s.parents)
 print(s.children)
 print(s.locations)
 print(s.tags)
+print(s.entity_type.name)
 print(s.summary())
 s.variables['Pool Name'] = 'Custom Pool Name'
 s.push() # saves sample
 s.push(dry=True) # returns the obj as dict, but does not save
+
+# search on lists of items
+Sample.search(name=None, tags=None, method="or", uuids=None, names=None)
+sample_group = Sample.search(uuids=['e7168c50-9830-4681-aeea-19084bb3e631', '237e54db-864f-4502-a962-433a89ead05c', '2384649d-b3f9-46c7-baa1-b7a7f7015079'])
 
 ```
 

@@ -116,7 +116,6 @@ Toast examples:
 ### Customizing protocols with JS
 
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
-- ESP uses web workers
 
 
 # Utility Classes in Base.css

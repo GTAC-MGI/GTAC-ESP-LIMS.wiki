@@ -64,21 +64,6 @@ fetch('https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab
 
 ## Libraries Available for Dashboard Reports & Applets
 
-- /static/js/modules/ag-grid/ag-grid.min.css
-- /static/js/modules/ag-grid/ag-theme-balham.min.css
-- /report/static/css/general-reports.css
-- /static/js/modules/l7-common/base.css
-- /static/js/spin.js
-- /static/js/jquery.spin.js
-- /static/js/d3.v2.js
-- /static/js/fas-content.js
-- /static/js/invokables.js
-- /static/js/renderers.js
-- /static/js/modules/vue/vue.min.js
-- /static/js/modules/ag-grid/ag-grid-enterprise.min.js
-- /static/js/modules/ag-grid/ag-grid-vue.umd.min.js
-- /static/js/modules/l7-common/l7_common_ui.min.js
-
 Spin library:
 https://spin.js.org/
 ReportApp.utils.startSpinner and stopSpinner

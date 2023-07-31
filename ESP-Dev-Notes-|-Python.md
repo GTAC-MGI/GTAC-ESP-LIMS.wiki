@@ -386,6 +386,15 @@ after updating invokables.py, expressions.py, etc, you need to run:
 
 `make serverext`
 
+in order for this to work properly, however, you'll need to set this in `feature_flags.yml` and will need to re-do a `make install`:
+
+```
+  async_calls:
+    status: disabled
+```
+
+*DO NOT* commit this change to the repo! async calls need to be enabled in the production environment.
+
 To update both server and client-side code, you can run:
 
 `make ext`

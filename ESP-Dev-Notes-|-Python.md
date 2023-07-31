@@ -106,6 +106,7 @@ Python development can generally be broken in to two use cases:
 - new objects can be created / configured with json or imported yaml files
 - updating objects with the esp module makes use of obj.push(), obj.drop(), obj.create()
 - worksheet objects are based on pandas df
+- watching logs: `l7esp@20db3ab3fe40:~/data/log$ tail -f -n 40 *-l7-esp.log`
 
 ---
 

@@ -417,6 +417,29 @@ To update both server and client-side code, you can run:
 
 ---
 
+## Querying Samples with the Lab7 Sample API
+
+- if testing in the L7 console, set `agent=admin`
+- `return_dict=False` is a recommended option.  it returns the result as an object rather than a dictionary.  this has some efficiency considerations on the SQL Alchemy side of things, so it's almost always better to use an object.
+- querying other resources should work in a similar manner (`import lab7.projects.api as papi`, etc)
+
+```
+from lab7.sample import api as sapi
+
+sapi.query_samples(filters={"name.like": "ESP0000"}, session=session, agent=agent, return_dict=False)
+```
+
+Returns:
+
+[<lab7.sample.models.Sample at 0xffff7ce46bb0>,
+ <lab7.sample.models.Sample at 0xffff7d18cca0>,
+ <lab7.sample.models.Sample at 0xffff7cc5a310>,
+ <lab7.sample.models.Sample at 0xffff7cddf460>,
+ <lab7.sample.models.Sample at 0xffff7cddf910>]
+
+
+---
+
 
 ## Sample Lab7 Module Code
 

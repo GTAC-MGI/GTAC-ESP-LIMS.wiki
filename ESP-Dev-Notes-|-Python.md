@@ -444,6 +444,45 @@ def my_custom_invokable(agent: str, session: Session):
 
 ---
 
+## Logging output for Custom Protocol Actions
+
+```
+import logging
+import sys
+import esp
+import esp.models
+
+# Create a file handler with the desired log level
+file_handler = logging.FileHandler('esp.log')
+file_handler.setLevel(logging.DEBUG)
+
+# Create a stream handler to output to the console (optional)
+stream_handler = logging.StreamHandler(sys.stdout)
+stream_handler.setLevel(logging.DEBUG)
+
+# Create a formatter and add it to the handlers
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+file_handler.setFormatter(formatter)
+stream_handler.setFormatter(formatter)
+
+# Create a logger object
+logger = logging.getLogger('esp')
+logger.setLevel(logging.DEBUG)
+
+# Add the handlers to the logger
+logger.addHandler(file_handler)
+logger.addHandler(stream_handler)  # (optional)
+
+# Example usage of the logger
+logger.debug('This is a debug message')
+logger.info('This is an info message')
+logger.warning('This is a warning message')
+logger.error('This is an error message')
+logger.critical('This is a critical message')
+```
+
+---
+
 ## Custom endpoints
 
 In expressions.py:

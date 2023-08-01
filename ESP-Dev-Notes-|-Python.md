@@ -453,7 +453,7 @@ import esp
 import esp.models
 
 # Create a file handler with the desired log level
-file_handler = logging.FileHandler('esp.log')
+file_handler = logging.FileHandler('/opt/l7esp/data/log/esp.log')
 file_handler.setLevel(logging.DEBUG)
 
 # Create a stream handler to output to the console (optional)
@@ -480,6 +480,10 @@ logger.warning('This is a warning message')
 logger.error('This is an error message')
 logger.critical('This is a critical message')
 ```
+
+and then:
+
+`l7esp@20db3ab3fe40:~/data/log$ tail -f -n 20 'esp.log'`
 
 ---
 

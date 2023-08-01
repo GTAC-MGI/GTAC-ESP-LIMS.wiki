@@ -504,15 +504,9 @@ b = 2
 ## Debugging with the lab7 module
 
 - use `l7 console` to test back-end APIs
-- Check Extensions Applet
+- Check Extensions Applet to make sure extensions are loaded properly
 - invokables.py - Test via postman/API utility
-- expressions.py - Use REST API /api/extensions/eval_expression or esp.utils.eval_expression
-
----
-
-## Custom Protocol Actions
-
-- in `invokables.py`
+- expressions.py - Use REST API `/api/extensions/eval_expression` or `esp.utils.eval_expression`
 
 ---
 

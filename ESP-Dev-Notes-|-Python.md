@@ -419,7 +419,8 @@ To update both server and client-side code, you can run:
 
 ## Querying Samples with the Lab7 Sample API
 
-- if testing in the L7 console, set `agent=admin`
+- if testing in the L7 console, set `agent=admin`:
+    -  s = sample_api.query_samples(filters={"name.like": "LIB000001-DIL02-DIL01-DIL01"}, session=session, agent=admin, return_dict=False)
 - `return_dict=False` is a recommended option.  it returns the result as an object rather than a dictionary.  this has some efficiency considerations on the SQL Alchemy side of things, so it's almost always better to use an object.
 - querying other resources should work in a similar manner (`import lab7.projects.api as papi`, etc)
 
@@ -427,6 +428,9 @@ To update both server and client-side code, you can run:
 from lab7.sample import api as sapi
 
 sapi.query_samples(filters={"name.like": "ESP0000"}, session=session, agent=agent, return_dict=False)
+
+sample = sample_api.query_samples(filters={"name": "CDNA001"}, session=context.session, agent=context.agent, return_dict=False)
+
 ```
 
 Returns:
@@ -436,6 +440,31 @@ Returns:
  <lab7.sample.models.Sample at 0xffff7cc5a310>,
  <lab7.sample.models.Sample at 0xffff7cddf460>,
  <lab7.sample.models.Sample at 0xffff7cddf910>]
+
+
+---
+
+
+## Logging Setup
+
+```
+import logging, sys
+filename = '/opt/l7esp/data/log/tim.log'
+file_handler = logging.FileHandler(filename)
+if os.path.exists(filename):
+    os.remove(filename)
+file_handler.setLevel(logging.DEBUG)
+stream_handler = logging.StreamHandler(sys.stdout)
+stream_handler.setLevel(logging.DEBUG)
+formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+file_handler.setFormatter(formatter)
+stream_handler.setFormatter(formatter)
+logger = logging.getLogger('esp')
+logger.setLevel(logging.DEBUG)
+logger.addHandler(file_handler)
+logger.addHandler(stream_handler)
+logger.debug('---')
+```
 
 
 ---

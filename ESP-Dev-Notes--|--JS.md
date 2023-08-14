@@ -31,6 +31,7 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 - use `fetch()` for more control over hitting up the API rather than L7's JS functions
 - it's best to use `/api/workflow_intance/uuid` as it has both worksheet (step instances) and resource val (sample) data - rather than querying each sample individually (though you still need to get the workflow instance uuid from `api/sample_sheets/${api.sampleSheetUuid}`)
 - query for multiple samples and sheets: 
+  - `/api/samples?name=ESP000001`
   - `/api/samples?names=["ESP000001","ESP000002"]`
   - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
   - `/api/samples?name.like="ESP00"`

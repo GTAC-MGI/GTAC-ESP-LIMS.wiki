@@ -313,6 +313,7 @@ print(response.text)
 ```
 
 - query for multiple samples and sheets: 
+  - `/api/samples?name=ESP000001`
   - `/api/samples?names=["ESP000001","ESP000002"]`
   - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
   - `/api/samples?name.like="ESP00"`

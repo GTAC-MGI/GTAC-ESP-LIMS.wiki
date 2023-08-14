@@ -26,7 +26,7 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
 ---
 
 
-## Getting Sample, Worksheet, and Workflow Instance data from the API
+## REST API
 
 - use `fetch()` for more control over hitting up the API rather than L7's JS functions
 - it's best to use `/api/workflow_intance/uuid` as it has both worksheet (step instances) and resource val (sample) data - rather than querying each sample individually (though you still need to get the workflow instance uuid from `api/sample_sheets/${api.sampleSheetUuid}`)
@@ -39,6 +39,8 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
   - `/api/sample_sheets?name.like="Blood"&params=["uuid"]` #returns only uuid
   - `/api/sample_sheets?name.like="Blood"&ingore_deleted=true`
   - `/api/sample_sheets?tag="manual"`
+  - `/api/samples?owner=Matthew Cordes`
+
 - query no more than ~150 batches at a time!
 
 ```

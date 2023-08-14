@@ -321,6 +321,8 @@ print(response.text)
   - `/api/sample_sheets?name.like="Blood"&params=["uuid"]` #returns only uuid
   - `/api/sample_sheets?name.like="Blood"&ingore_deleted=true`
   - `/api/sample_sheets?tag="manual"`
+  - `/api/samples?owner=Matthew Cordes`
+
 - query no more than ~150 batches at a time!
 
 ---

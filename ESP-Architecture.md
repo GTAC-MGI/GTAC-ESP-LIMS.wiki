@@ -18,6 +18,14 @@ Unpinned workflow chains allow flexibility in the workflow versions, as the unpi
 
 Pinned workflow chains lock in the workflow versions at time of pinning.  This allows the workflow chain experiments (workflow chain instances) to execute consistent versions of their constituent workflows.  The tradeoff is that it is difficult to introduce changes / fixes to running experiments. (A new pin can be created for new workflow chain experiments to use, but existing workflow chain experiments will have to complete with the original released content)
 
+At time of Experiment creation, the workflow definition version is locked in.  Experiment creation happens when the samples for that experiment hit the backlog.  This generally occurs when you submit samples from the Project app (or any custom content such as Applets that set up experiments).  This also occurs at transition time (transition of the 1st sample of any experiment processed in a sample sheet).  Note that multiple experiments can be processed in a sample sheet, and each experiment retains its identity (creates a new downstream experiment) after transition.
+ 
+An unpinned workflow chain will always use the "Head" definition at transition time for each of its constituent workflows (nodes in a directed graph, transition members in a transition plan).
+
+Workflow experiments and their constituent samples have a fixed workflow definition version.  Only workflow experiments using the same workflow definition version can have their samples combined in a common sample sheet.  If you are not working in a workflow chain, you could simply archive and resubmit the samples to the latest workflow version.  If you are working in a workflow chain, it can be difficult to move the samples to a new workflow version once they have been transitioned.  Transitions to a downstream node can only be executed once per workflow chain instance.  You could resubmit the samples directly to a non-default starting node (starting a new workflow chain instance) in the unpinned chain to take on the latest workflow version for that node.
+
+Working off a known good pinned workflow chain (submitting all new experiments to the pinned version) can give you more consistent execution.  When a new version needs to be rolled out, you can make install all the latest definitions and create a new pin on the chain for all future experiments.  Processing groups in SampleSheets will need to be adjusted so they align with common workflow versions.
+
 ---
 
 ## Sample Protocols

@@ -447,6 +447,16 @@ Returns:
 
 ---
 
+## Step Instances vs Sample Sheets 
+
+- step_instances is a Protocol Instance, aka, the instance of the protocol definition.  This is which protocol the samples/experiment is using.  We would expect it to be the same for all samples. You generally wont ever use this model.
+ 
+- sample_sheets is a list of sample sheets that the samples in the experiment are located in.  For example, if you had an experiment that had 3 samples in it, you could send each sample into their own sample sheet, all into the same, or some combination.  sample_sheets are the recommended way of working with LIMS.
+
+- step_instance_sample is how we represent a sample inside of a sample_sheet
+
+---
+
 
 ## Logging Setup
 
@@ -469,33 +479,6 @@ logger.addHandler(stream_handler)
 logger.debug('---')
 ```
 
-
----
-
-
-## Sample Lab7 Module Code
-
-```
-@invokable(session="session")
-def my_custom_invokable(agent: str, session: Session):
-    import lab7.lims.api as lims_api
-    # Calculate delta for resoure_vals
-    # ...
-    # Iterate through every row in every sheet
-    sample_sheets = lims_api.query_sample_sheets(
-        filters={"name": "My SampleSheet Name"}, return_dict=False, session=session, agent=agent
-    ) # Function returns a list of results - return_dict ensures we get a model which is usually more performant
-    for sheet_uuid, rows in sample_sheets.items():
-        resource_vals = {}
-        for sample_uuid, columns in rows.items():
-            resource_vals[columns["Error Message"]["uuid"]] = "" # resource_vals = {rval_uuid: rval_value, ...}
-         # Update sheet with new values
-         lims_api.set_resource_vals_and_update_sheet(
-            sheet_uuid, resource_vals, session=session, agent=agent
-         )
-    return {"status": "Sheet was updated!"}
-    
-```
 
 ---
 

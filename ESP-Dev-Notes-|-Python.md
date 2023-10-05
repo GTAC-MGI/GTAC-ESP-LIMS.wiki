@@ -414,22 +414,14 @@ To update both server and client-side code, you can run:
     - `lab7.sample.api.lookup_generation`
     - `from lab7.utils import send_notification`
 
-- for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
-    - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
-    - `sample = sapi.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
-    - `sapi.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
-
-- use: `return_dict=False` for performance reasons, and it may return additional data not found in regular dict!
-- run `help(esp.obj)` in python console to access docstrings
-
-- sample 'resource_vals` is a list of the entity properties
 
 ---
 
-## Querying Samples with the Lab7 Sample API
+
+## Querying Samples with the Lab7 Sample and LIMS APIs
 
 - if testing in the L7 console, set `agent=admin`:
-    -  s = sample_api.query_samples(filters={"name.like": "LIB000001-DIL02-DIL01-DIL01"}, session=session, agent=admin, return_dict=False)
+    -  `s = sample_api.query_samples(filters={"name.like": "LIB000001-DIL02-DIL01-DIL01"}, session=session, agent=admin, return_dict=False)`
 - `return_dict=False` is a recommended option.  it returns the result as an object rather than a dictionary.  this has some efficiency considerations on the SQL Alchemy side of things, so it's almost always better to use an object.
 - querying other resources should work in a similar manner (`import lab7.projects.api as papi`, etc)
 
@@ -456,7 +448,21 @@ worksheet = lapi.create_sample_sheet_with_samples(
             agent=agent,
             name=f'{wf_name} - {current_datetime}'
         )
-```
+```    
+
+- for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
+    
+    - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
+    
+    - `sample = sapi.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
+    
+    - `sapi.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
+
+- use: `return_dict=False` for performance reasons, and it may return additional data not found in regular dict!
+- run `help(esp.obj)` in python console to access docstrings
+
+- sample 'resource_vals` is a list of the entity properties
+
 
 
 ---

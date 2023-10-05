@@ -432,7 +432,7 @@ import lab7.lims.api as lapi
 
 sapi.query_samples(filters={"name.like": "ESP0000"}, session=session, agent=agent, return_dict=False)
 
-sample = sample_api.query_samples(filters={"name": "CDNA001"}, session=context.session, agent=context.agent, return_dict=False)
+sample = sapi.query_samples(filters={"name": "CDNA001"}, session=context.session, agent=context.agent, return_dict=False)
 
 samples = sapi.query_samples({"names": sample_list}, session=session, agent=agent, return_dict=False)
 

@@ -275,6 +275,10 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 -rw-r--r-- 1 l7esp l7esp   37 Jun  4 18:49 lab7-pi-uuid.txt
 ```
 
+
+---
+
+
 ### Debugging in the container with VS Code
 - need to bring up the esp environment:
     - `. ~/data/extensions/client/bin/activate`
@@ -412,11 +416,13 @@ To update both server and client-side code, you can run:
 
 - for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
     - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`
-    - `sample = sample_api.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
-    - `sample_api.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
+    - `sample = sapi.get_sample('4e26cf0e-1f59-42c4-806e-dac10cee40cf', session=session, agent=admin, return_dict=False)`
+    - `sapi.hid_for_uuid("4e26cf0e-1f59-42c4-806e-dac10cee40cf", session=session, agent=admin, sequence="gtac_seq")`
 
 - use: `return_dict=False` for performance reasons, and it may return additional data not found in regular dict!
 - run `help(esp.obj)` in python console to access docstrings
+
+- sample 'resource_vals` is a list of the entity properties
 
 ---
 
@@ -427,22 +433,30 @@ To update both server and client-side code, you can run:
 - `return_dict=False` is a recommended option.  it returns the result as an object rather than a dictionary.  this has some efficiency considerations on the SQL Alchemy side of things, so it's almost always better to use an object.
 - querying other resources should work in a similar manner (`import lab7.projects.api as papi`, etc)
 
+
 ```
 from lab7.sample import api as sapi
+import lab7.lims.api as lapi
 
 sapi.query_samples(filters={"name.like": "ESP0000"}, session=session, agent=agent, return_dict=False)
 
 sample = sample_api.query_samples(filters={"name": "CDNA001"}, session=context.session, agent=context.agent, return_dict=False)
 
+samples = sapi.query_samples({"names": sample_list}, session=session, agent=agent, return_dict=False)
+
+library_st = sapi.query_sample_types({'name': ILLUMINA_LIBRARY}, return_dict=False, agent=agent, session=session)        
+
+workshsheet = lapi.get_sample_sheet(sample_sheet_uuid, session=session, agent=agent, return_dict=False)
+
+worksheet = lapi.create_sample_sheet_with_samples(
+            wf_def_uuid,
+            samples,
+            return_dict=False,
+            session=session,
+            agent=agent,
+            name=f'{wf_name} - {current_datetime}'
+        )
 ```
-
-Returns:
-
-[<lab7.sample.models.Sample at 0xffff7ce46bb0>,
- <lab7.sample.models.Sample at 0xffff7d18cca0>,
- <lab7.sample.models.Sample at 0xffff7cc5a310>,
- <lab7.sample.models.Sample at 0xffff7cddf460>,
- <lab7.sample.models.Sample at 0xffff7cddf910>]
 
 
 ---

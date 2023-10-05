@@ -450,6 +450,27 @@ worksheet = lapi.create_sample_sheet_with_samples(
         )
 ```    
 
+
+---
+
+
+```
+from lab7.sample import api as sapi
+
+sample = sapi.query_samples(filters={"name": "LIB005852"}, session=session, agent=admin, return_dict=False)
+sample = sample[0]
+pool = sapi.lookup_generation([sample.uuid], "closestdown:Illumina Library Pool", session=session, agent=admin)
+
+lib_list = ["LIB005852", "LIB006586"]
+libs = sapi.query_samples({"names": lib_list}, session=session, agent=agent, return_dict=False)
+libs_uuids = [lib.uuid for lib in libs]
+pools = sapi.lookup_generation(libs_uuids, "closestdown:Illumina Library Pool", session=session, agent=admin)
+
+```
+
+---
+
+
 - for making api calls with the lab7 module, use the built-in `admin` and `session` variables:
     
     - `gen = sapi.lookup_generation(["d01b770f-1299-4a52-8bc8-63d18babd904"], -1, session=session, agent=admin)`

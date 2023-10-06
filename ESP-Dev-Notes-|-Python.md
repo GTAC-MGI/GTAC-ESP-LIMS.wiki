@@ -387,6 +387,19 @@ worksheet = LimsAnalysis.current().sample_sheet
 ---
 
 
+## Step Instances vs Sample Sheets 
+
+- step_instances is a Protocol Instance, aka, the instance of the protocol definition.  This is which protocol the samples/experiment is using.  We would expect it to be the same for all samples. You generally wont ever use this model.
+ 
+- sample_sheets is a list of sample sheets that the samples in the experiment are located in.  For example, if you had an experiment that had 3 samples in it, you could send each sample into their own sample sheet, all into the same, or some combination.  sample_sheets are the recommended way of working with LIMS.
+
+- step_instance_sample is how we represent a sample inside of a sample_sheet
+
+
+---
+
+
+
 # Lab7 Module (server-side extensions, custom transition strategies)
 
 after updating invokables.py, expressions.py, etc, you need to run:
@@ -488,15 +501,7 @@ pools = sapi.lookup_generation(libs_uuids, "closestdown:Illumina Library Pool", 
 
 ---
 
-## Step Instances vs Sample Sheets 
 
-- step_instances is a Protocol Instance, aka, the instance of the protocol definition.  This is which protocol the samples/experiment is using.  We would expect it to be the same for all samples. You generally wont ever use this model.
- 
-- sample_sheets is a list of sample sheets that the samples in the experiment are located in.  For example, if you had an experiment that had 3 samples in it, you could send each sample into their own sample sheet, all into the same, or some combination.  sample_sheets are the recommended way of working with LIMS.
-
-- step_instance_sample is how we represent a sample inside of a sample_sheet
-
----
 
 
 ## Logging Setup

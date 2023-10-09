@@ -80,7 +80,7 @@ spinner.el.classList.add("btn-spinner");
 
 ## Updating an Applet
 
-`esp import applet /path/to/applet`
+`esp import applet '/opt/l7esp/data/project/content/applets/applets.yml'`
 
 
 ---
@@ -113,4 +113,6 @@ Toast examples:
 ### Customizing protocols with JS
 
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
+
+
 

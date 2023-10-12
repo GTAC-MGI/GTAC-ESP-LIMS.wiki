@@ -12,7 +12,20 @@
 - ansible playbook: `roles/container.yml`
 - `docker compose build` to pull down the latest image (must be logged in to docker hub)
 
+
+
 ---
+
+
+## Debugging with the ESP module on Prod
+
+you'll need to set `esp.options` in order to access resources successfully
+
+`esp.options(username="admin@localhost", password="*****")`
+
+
+---
+
 
 ## Running VS Code in Docker Container
 

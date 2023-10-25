@@ -43,6 +43,8 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
   - `/api/samples?owner=Matthew Cordes`
   - `api/workflow_instances?uuids=["228b5f225b-cc6f-40de-9972-cdf722d34c2a","22deecf9d8-305d-445d-9469-3ee031e31b4b"]`
   - `api/projects/<project uuid>/samples`
+  - `api/workflow_instances?name="092923_CLE_Illumina Sequencing"`
+  - `api/workflow_instance_samples` #everything in the LIMS queue
 
 - query no more than ~150 batches at a time!
 
@@ -115,3 +117,4 @@ Toast examples:
 ### Customizing protocols with JS
 
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
+

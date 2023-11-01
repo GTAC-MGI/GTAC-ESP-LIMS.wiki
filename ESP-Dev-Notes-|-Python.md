@@ -123,6 +123,17 @@ Python development can generally be broken in to two use cases:
 
 ---
 
+
+## ESP Object Nomenclature
+
+- `/api/workflow_instances` == `model.Experiment`
+- `/api/workflow_chain_instances` == `model.ExperimentChain`
+- `/api/sample_sheets` == `model.SampleSheet` (use `model.SampleSheet.protocols` to get worksheets
+- `/api/protocol_instance` === `model.Worksheet`
+
+
+---
+
 # ESP client (pipeline scripts)
 
 Pipeline scripts are only updated in ESP when you run `make install` which is a hassle. It's easier just to copy the script to where it needs to go.

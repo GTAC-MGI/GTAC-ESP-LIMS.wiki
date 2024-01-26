@@ -14,7 +14,7 @@ plate_name = "Plate #1"
 well_location_row = 1 # A = 1, B = 2, etc.
 well_location_col = 1
 
-# register/create a sample single sample in the existing "Blood" sample type
+## register/create a sample single sample in the existing "Blood" sample type
 sample = {
     "Name": "Sample-1",
     "DrawDate": "2024-01-10",

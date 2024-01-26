@@ -142,10 +142,8 @@ print("Successfully assigned storage location for sample: RowId: " + str(aliquot
 # we need the RowId for the inventory.Item row of the sample in order to check it out / check it in
 aliquot_storage1_rowid = assign_storage_response["rows"][0]["rowid"]
 aliquot_storage2_rowid = assign_storage_response["rows"][1]["rowid"]
-```
 
-## checking 2 aliquot samples out of storage
-```
+# checking 2 aliquot samples out of storage
 toUpdate = [
    {"rowId": aliquot_storage1_rowid, "checkedOutBy": user.id, "checkedOut": datetime.now().strftime("%Y-%m-%d %H:%M:%S")},
    {"rowId": aliquot_storage2_rowid, "checkedOutBy": user.id, "checkedOut": datetime.now().strftime("%Y-%m-%d %H:%M:%S")},

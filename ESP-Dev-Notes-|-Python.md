@@ -148,9 +148,6 @@ cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/
 - tasks themselves do not know about LIMS expressions, you *must* pass values via column names
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
-- can ingest data from 3rd parties
-- custom objects can be created via create() or custom yml files
-- can put, post, delete, etc via class esp.base.Session
 - the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
 
 When the pipeline runs from the UI, it creates a new folder in: 
@@ -257,19 +254,6 @@ p.summary()
 ---
 
 
-## Making direct API calls and saving in batches
-
-```
-import esp
-import esp.base as ebase
-payload = { ... } 
-ebase.SESSION.put('/api/samples', json={'samples': payload})
-```
-
-
----
-
-
 ## Evaluate LIMS Expressions server-side
 
 ```
@@ -311,6 +295,7 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 
 
 ### Debugging in the container with VS Code
+
 - need to bring up the esp environment:
     - `. ~/data/extensions/client/bin/activate`
 - make sure you are running the correct Python in the VS Code debugger!
@@ -334,6 +319,8 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 ---
 
 ## Calling REST API Endpoints
+
+Generally prefer using the REST API instead of the ESP client, which is just a wrapper for the API.
 
 ```
 import requests
@@ -364,6 +351,11 @@ print(response.text)
   - `api/workflow_instance_samples` #everything in the LIMS queue
 
 - query no more than ~150 batches at a time!
+
+
+- `limit`: max number of objecs to fetch.
+- `ignore_deleted`: how to deal with archived objects (False -> returned; True -> not returned)
+- `return_dict`: Whether to return dictionaries (True) or SQLAlchemy object (False) representations of the data.
 
 ---
 

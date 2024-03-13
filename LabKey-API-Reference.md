@@ -176,3 +176,73 @@ else:
     print("Successfully moved plate: " + plate_name + ", From: " + parent_location_path + ", To: " + new_parent_location_path)
 
 ```
+
+## Querying
+
+If you know the sample type for the sample, then you could query the "samples" schema 
+in the given sample type query (i.e. Blood, Plasma, <whatever the name of your sample type is>). 
+If you query this, you can filter for the given sample Name and would be looking for 
+some combination of the StorageLocation, StorageRow, StorageCol fields:
+
+```
+from rich import print, inspect
+import labkey
+from labkey.api_wrapper import APIWrapper
+from labkey.exceptions import (
+    RequestError,
+    QueryNotFoundError,
+    ServerContextError,
+    ServerNotFoundError,
+)
+from labkey.query import Pagination, QueryFilter
+from requests.exceptions import Timeout
+
+print("Create a server context")
+labkey_server = "gtac-mgi.app.labkey.host"
+project_name = "Illumina Sequencing"  # Project folder name
+context_path = "labkey"
+api = APIWrapper(labkey_server, project_name, context_path, use_ssl=False)
+
+my_results = api.query.select_rows(
+    schema_name='samples',
+    query_name='Blood',
+    columns='StorageLocation,StorageRow,StorageCol',
+    filter_array=[
+        labkey.query.QueryFilter('Name', 'Blood-1049', 'eq')
+    ]
+)
+```
+
+The other table to try, and this is probably the one you'll want to start with, is to query 
+the "inventory" schema, "Item" table/query. This is the table that holds the box location for a given sample. 
+The set of columns/fields you'll want to look for are slightly different here since this table is directly referencing 
+the box the sample is in, but you can still get the full storage location path 
+if you want via the box lookup field using something like this:
+
+```
+from rich import print, inspect
+import labkey
+from labkey.api_wrapper import APIWrapper
+from labkey.exceptions import (
+    RequestError,
+    QueryNotFoundError,
+    ServerContextError,
+    ServerNotFoundError,
+)
+from labkey.query import Pagination, QueryFilter
+from requests.exceptions import Timeout
+
+print("Create a server context")
+labkey_server = "gtac-mgi.app.labkey.host"
+project_name = "Illumina Sequencing"  # Project folder name
+context_path = "labkey"
+api = APIWrapper(labkey_server, project_name, context_path, use_ssl=False)
+my_results = api.query.select_rows(
+    schema_name='inventory',
+    query_name='Item',
+    columns='BoxId,Row,Col,BoxId/BoxPathDisplay',
+    filter_array=[
+        labkey.query.QueryFilter('MaterialId\/Name', 'Blood-1049', 'eq')
+    ]
+)
+```

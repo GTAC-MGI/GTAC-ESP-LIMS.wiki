@@ -9,8 +9,6 @@
 
 ## Versioning
 
-Workflows and protocols are versioned.
-Workflow chains are *not* versioned.
 
 Currently in ESP, experiments working against different workflow versions (workflow definitions) are incompatible in the same SampleSheet.  This is because there are no guarantees that the # of columns, the names of the columns, or any other features of the workflow version will align in a sensible way.  There is also no way to migrate an existing workflow experiment to a different workflow definition version, which is why resubmission (creation of a new experiment) is recommended.   This is due to the complexity of the state of an existing experiment (what do we do with sample sheet data that has been filled out, but the column has been removed - for example) and reconciling it with a different workflow definition version.
  

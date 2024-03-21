@@ -34,22 +34,22 @@ Documentation on `hid_for_uuid`: https://gtac-mgi-lims.wustl.edu/doc/expressions
 
 ## Expression Examples
 
-use the parent HID number for the GTAC ID
+use the parent HID number for the GTAC ID (one-to-one sample protocols)
 ```
 {{ gtac_id(entity_value('uuid')) }}
 ```
 
-use a new HID number for the GTAC ID
+use a new HID number for the GTAC ID (fan-in sample protocols)
 ```
 {{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
 ```
 
-use the current GTAC ID if it exists, otherwise create a new one with the parent HID
+use the current GTAC ID if it exists, otherwise create a new one with the parent HID 
 ```
-{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid')) }}
+{{ entity_value('GTAC_ID') or gtac_id(entity_value('uuid')) }}
 ```
 
-use the current GTAC ID if it exists, otherwise create a new one with a new  HID
+use the current GTAC ID if it exists, otherwise create a new one with a new HID (for startable workflow nodes)
 ```
-{{ entity_value('GTAC ID') or gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
+{{ entity_value('GTAC_ID') or gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
 ```

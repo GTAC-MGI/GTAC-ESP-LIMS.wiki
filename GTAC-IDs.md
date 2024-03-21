@@ -27,6 +27,7 @@ When combining multiple libraries for sequencing, we would need to create a new 
 Somewhat related:
 Sample Name is the name given to a sample by a collaborator, and is not unique - a dilution or sample can have the same name as their parents.
 
+Documentation on `hid_for_uuid`: https://gtac-mgi-lims.wustl.edu/doc/expressions/expressions.html?highlight=hid_for_uuid
 ---
 
 ## Expression Examples

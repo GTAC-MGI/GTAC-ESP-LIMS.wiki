@@ -2,7 +2,7 @@
 
 *This identifier should stick with the sample through all steps of the process, just changing suffix but not the integers. It cannot be the same as the ESP assigned entity number, since that may change through the different steps of the process.*
 
-GTAC IDs are generated in record service request protocols.
+GTAC IDs are generated in startable workflow nodes and sample protocols.
 
 Unique sample identifier for ESP/Bartender labeling – RNAseq workflow = GTAC ID & Pool ID
 

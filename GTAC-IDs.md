@@ -39,7 +39,7 @@ use the parent HID number for the GTAC ID (one-to-one sample protocols)
 {{ gtac_id(entity_value('uuid')) }}
 ```
 
-use a new HID number for the GTAC ID (fan-in sample protocols)
+use a new HID number for the GTAC ID (fan-in and fan-out sample protocols)
 ```
 {{ gtac_id(entity_value('uuid'), hid_for_uuid(entity_value('uuid'), 'gtac_seq')) }}
 ```

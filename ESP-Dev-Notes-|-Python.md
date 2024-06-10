@@ -1,8 +1,3 @@
-
-On deploy of `release-14` be sure to archive manual and janus Seq workflows and protocols!
-
-
-
 # Dev Environment Notes
 
 - `docker-compose up`

@@ -1,3 +1,8 @@
+
+On deploy of `release-14` be sure to archive manual and janus Seq workflows and protocols!
+
+
+
 # Dev Environment Notes
 
 - `docker-compose up`
@@ -176,6 +181,21 @@ pd.set_option('display.width', None)
 
 ## Working with ESP models
 
+### Projects
+
+```
+from esp.models import Project
+p = Project('39e2b85d-1d06-4d30-9b87-7eb991c3523c')
+# search on lists of items
+p_group = Project.search(name=None, tags=None, method="or", uuids=None, names=None)
+p.data
+p.samples
+p.experiments
+p.summary()
+```
+
+### Worksheets
+
 ```
 import esp
 from esp.models import SampleSheet
@@ -210,7 +230,7 @@ p1.df.at[i, colName] = "new value"
 p1.save()
 ```
 
----
+### Samples
 
 ```
 import esp
@@ -238,17 +258,6 @@ sample_group = Sample.search(uuids=['e7168c50-9830-4681-aeea-19084bb3e631', '237
 
 ```
 
----
-
-```
-from esp.models import Project
-p = Project('39e2b85d-1d06-4d30-9b87-7eb991c3523c')
-# search on lists of items
-p_group = Project.search(name=None, tags=None, method="or", uuids=None, names=None)
-p.data
-p.experiments
-p.summary()
-```
 
 
 ---

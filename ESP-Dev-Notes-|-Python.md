@@ -121,16 +121,6 @@ Python development can generally be broken in to two use cases:
 - worksheet objects are based on pandas df
 - watching logs: `l7esp@20db3ab3fe40:~/data/log$ tail -f -n 40 *-l7-esp.log`
 
----
-
-
-## ESP Object Nomenclature
-
-- `/api/workflow_instances` == `model.Experiment`
-- `/api/workflow_chain_instances` == `model.ExperimentChain`
-- `/api/sample_sheets` == `model.SampleSheet` (use `model.SampleSheet.protocols` to get worksheets
-- `/api/protocol_instance` === `model.Worksheet`
-
 
 ---
 
@@ -376,6 +366,16 @@ prot = SampleSheet.protocol('your_protocol_name')
 prot[{int_for_row_desired}]['your_attachment_column_name'] = format_attachment_value(fi)
 prot.save()
 ```
+
+
+---
+
+## ESP Object Nomenclature
+
+- `/api/workflow_instances` == `model.Experiment`
+- `/api/workflow_chain_instances` == `model.ExperimentChain`
+- `/api/sample_sheets` == `model.SampleSheet` (use `model.SampleSheet.protocols` to get worksheets
+- `/api/protocol_instance` === `model.Worksheet`
 
 
 ---

@@ -189,7 +189,7 @@ p.experiments
 p.summary()
 ```
 
-### Worksheets
+### SampleSheets
 
 ```
 import esp
@@ -202,14 +202,15 @@ pd.set_option('display.width', None)
 worksheet = SampleSheet(args.worksheet) 
 worksheet.summary()
 # queries are performed lazily when a property is accessed
-# worksheet.uuid
-# worksheet.name 
-# worksheet.created_at
-# worksheet.samples
-# worksheet.project
-# worksheet.workflow
-# ss.workflow.protocols
-# worksheet.tags
+worksheet.uuid
+worksheet.name 
+worksheet.created_at
+worksheet.samples
+worksheet.project
+worksheet.experiments
+worksheet.workflow
+ss.workflow.protocols
+worksheet.tags
 
 # get the protocols
 p1 = worksheet.protocol('Protocol One')
@@ -233,17 +234,17 @@ from esp.models import Sample
 
 s = Sample(sample_uuid)
 # queries are performed lazily when a property is accessed
-print(s.uuid)
-print(s.name)
-print(s.variables)
-print(s.experiments)
-print(s.parents)
-print(s.children)
-print(s.locations)
-print(s.projects)
-print(s.tags)
-print(s.entity_type.name)
-print(s.summary())
+s.uuid
+s.name
+s.variables
+s.experiments
+s.parents
+s.children
+s.locations
+s.projects
+s.tags
+s.entity_type.name
+s.summary()
 s.variables['Pool Name'] = 'Custom Pool Name'
 s.push() # saves sample
 s.push(dry=True) # returns the obj as dict, but does not save

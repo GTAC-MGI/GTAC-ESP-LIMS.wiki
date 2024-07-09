@@ -216,22 +216,22 @@ import pandas as pd
 pd.set_option('max_columns', None)
 pd.set_option('display.width', None)
 
-worksheet = SampleSheet(args.worksheet) 
-worksheet.summary()
+samplesheet = SampleSheet(args.worksheet) 
+samplesheet.summary()
 # queries are performed lazily when a property is accessed
-worksheet.uuid
-worksheet.name 
-worksheet.created_at
-worksheet.samples
-worksheet.project
-worksheet.experiments
-worksheet.workflow
-ss.workflow.protocols
-worksheet.tags
+samplesheet.uuid
+samplesheet.name 
+samplesheet.created_at
+samplesheet.samples
+samplesheet.project
+samplesheet.experiments
+samplesheet.workflow
+samplesheet.workflow.protocols
+samplesheet.tags
 
 # get the protocols
-p1 = worksheet.protocol('Protocol One')
-p2 = worksheet.protocol('Protocol Two')
+p1 = samplesheet.protocol('Protocol One')
+p2 = samplesheet.protocol('Protocol Two')
 
 # access all the values in the worksheet as a df
 print(p1.df)

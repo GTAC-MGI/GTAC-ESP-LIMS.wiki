@@ -6,9 +6,6 @@
     - `. ~/data/extensions/client/bin/activate`
     - `conda activate` / `conda deactivate`
     - `source ~/data/extensions/client/bin/activate` 
-- `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
-- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
-- bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 - ansible playbook: `roles/container.yml`
 - `docker compose build` to pull down the latest image (must be logged in to docker hub)
 
@@ -144,6 +141,9 @@ cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
 - the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
+
+- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
+- bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 
 When the pipeline runs from the UI, it creates a new folder in: 
 ```
@@ -445,6 +445,8 @@ To update both server and client-side code, you can run:
     - `lab7.sample.api.lookup_generation`
     - `from lab7.utils import send_notification`
 
+
+- `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
 
 ---
 

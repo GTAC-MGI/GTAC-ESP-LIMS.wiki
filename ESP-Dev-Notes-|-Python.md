@@ -84,8 +84,13 @@ you'll need to set `esp.options` in order to access resources successfully
 
 `esp import protocol content/protocols/seq_receive_library_pools_protocol.yml`
 
----
+You can export individual instances of items like so:
 
+```
+esp export Sample PL000003
+```
+
+---
 
 ## esp watch
 
@@ -163,6 +168,28 @@ pd.set_option('display.width', None)
 ```
 
 ---
+
+
+## Samplesheet vs Worksheet
+
+- Samplesheet - instance of workflow, contains protocols. Most development with ESP module will use Experiment and Sample sheet models
+- Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow.
+
+
+---
+
+
+## Step Instances vs Sample Sheets 
+
+- step_instances is a Protocol Instance, aka, the instance of the protocol definition.  This is which protocol the samples/experiment is using.  We would expect it to be the same for all samples. You generally wont ever use this model.
+ 
+- sample_sheets is a list of sample sheets that the samples in the experiment are located in.  For example, if you had an experiment that had 3 samples in it, you could send each sample into their own sample sheet, all into the same, or some combination.  sample_sheets are the recommended way of working with LIMS.
+
+- step_instance_sample is how we represent a sample inside of a sample_sheet
+
+
+---
+
 
 ## Working with ESP models
 
@@ -317,7 +344,7 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 ## Calling REST API Endpoints
 
 
-### Example One
+### Using Requests
 
 ```
 import requests
@@ -331,7 +358,7 @@ response = requests.request("GET", url, headers=headers)
 print(response.text)
 ```
 
-### Example Two
+### Using ebase.SESSION
 
 ```
 samples_str = '[' + ','.join(f'"{uuid}"' for uuid in sample_sheet['samples'][0]) + ']'
@@ -385,57 +412,6 @@ prot.save()
 - `/api/workflow_chain_instances` == `model.ExperimentChain`
 - `/api/sample_sheets` == `model.SampleSheet` (use `model.SampleSheet.protocols` to get worksheets
 - `/api/protocol_instance` === `model.Worksheet`
-
-
----
-
-
-## Worksheet vs SampleSheet
-
-- SampleSheet - instance of workflow, contains protocols
-- Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow
-
-You can export individual instances of items like so:
-
-```
-esp export Sample PL000003
-```
-
-workflow_instance == experiment
-
-Most development with ESP module will use Experiment and Sample sheet models
-
-sample_sheet == all ‘sub sheets’ in a protocol
-
-
----
-
-
-## SampleSheet vs Worksheet vs LimsAnalysis
-
-- It’s recommended that you interact with LIMS Worksheets via Experiment.protocols or *SampleSheet.protocols* which return a list of Worksheet objects.
-- esp.models.SampleSheet (/api/sample_sheets)
-- esp.models.Worksheet (/api/protocol_instance)
-- Workflow instance is a request for work, and a sample sheet is a batch record of the work performed. they are similar, but different items overall.
-- You can run sheets with multiple data from multiple experiments (and possibly projects)!
-
-LimsAnalysis is a special class that can grab the current worksheet from which the pipeline was called.
-
-```
-from esp.models.analysis import LimsAnalysis
-worksheet = LimsAnalysis.current().sample_sheet
-```
-
----
-
-
-## Step Instances vs Sample Sheets 
-
-- step_instances is a Protocol Instance, aka, the instance of the protocol definition.  This is which protocol the samples/experiment is using.  We would expect it to be the same for all samples. You generally wont ever use this model.
- 
-- sample_sheets is a list of sample sheets that the samples in the experiment are located in.  For example, if you had an experiment that had 3 samples in it, you could send each sample into their own sample sheet, all into the same, or some combination.  sample_sheets are the recommended way of working with LIMS.
-
-- step_instance_sample is how we represent a sample inside of a sample_sheet
 
 
 ---

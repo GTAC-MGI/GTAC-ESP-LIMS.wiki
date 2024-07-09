@@ -316,7 +316,8 @@ Querying Workflows is similar to querying Workflow Definitions, but Workflows po
 
 ## Calling REST API Endpoints
 
-Generally prefer using the REST API instead of the ESP client, which is just a wrapper for the API.
+
+### Example One
 
 ```
 import requests
@@ -329,6 +330,14 @@ headers = {
 response = requests.request("GET", url, headers=headers)
 print(response.text)
 ```
+
+### Example Two
+
+```
+samples_str = '[' + ','.join(f'"{uuid}"' for uuid in sample_sheet['samples'][0]) + ']'
+samples = ebase.SESSION.get(f'/api/samples?uuids={samples_str}')
+samples = samples.json()
+```    
 
 - query for multiple samples and sheets: 
   - `/api/samples?name=ESP000001`

@@ -9,10 +9,7 @@
 - ansible playbook: `roles/container.yml`
 - `docker compose build` to pull down the latest image (must be logged in to docker hub)
 
-
-
 ---
-
 
 ## Debugging with the ESP module on Prod
 
@@ -20,9 +17,7 @@ you'll need to set `esp.options` in order to access resources successfully
 
 `esp.options(username="admin@localhost", password="*****")`
 
-
 ---
-
 
 ## Running VS Code in Docker Container
 
@@ -123,7 +118,6 @@ Python development can generally be broken in to two use cases:
 - worksheet objects are based on pandas df
 - watching logs: `l7esp@20db3ab3fe40:~/data/log$ tail -f -n 40 *-l7-esp.log`
 
-
 ---
 
 # ESP client (pipeline scripts)
@@ -169,15 +163,12 @@ pd.set_option('display.width', None)
 
 ---
 
-
 ## Samplesheet vs Worksheet
 
 - Samplesheet - instance of workflow, contains protocols. Most development with ESP module will use Experiment and Sample sheet models
 - Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow.
 
-
 ---
-
 
 ## Step Instances vs Sample Sheets 
 
@@ -187,9 +178,7 @@ pd.set_option('display.width', None)
 
 - step_instance_sample is how we represent a sample inside of a sample_sheet
 
-
 ---
-
 
 ## Working with ESP models
 
@@ -272,10 +261,7 @@ sample_group = Sample.search(uuids=['e7168c50-9830-4681-aeea-19084bb3e631', '237
 
 ```
 
-
-
 ---
-
 
 ## Evaluate LIMS Expressions server-side
 
@@ -292,7 +278,6 @@ utils.eval_expression("entity_generation('closestup:Illumina Library', ['ddbef7e
 ESP Expressions are evaluted when the *entire* workflow loads, *not* on each sheet / page load.
 
 ---
-
 
 ## General Debugging Tips
 
@@ -314,9 +299,7 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 -rw-r--r-- 1 l7esp l7esp   37 Jun  4 18:49 lab7-pi-uuid.txt
 ```
 
-
 ---
-
 
 ### Debugging in the container with VS Code
 
@@ -324,7 +307,6 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
     - `. ~/data/extensions/client/bin/activate`
 - make sure you are running the correct Python in the VS Code debugger!
     - `which python`
-
 
 ---
 
@@ -340,9 +322,7 @@ Workflow definitions determine which Protocols are in a Workflow, how data flows
 
 Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
 
-
 ---
-
 
 ## Writing to File System
 
@@ -356,7 +336,6 @@ prot[{int_for_row_desired}]['your_attachment_column_name'] = format_attachment_v
 prot.save()
 ```
 
-
 ---
 
 ## ESP Object Nomenclature
@@ -366,10 +345,7 @@ prot.save()
 - `/api/sample_sheets` == `model.SampleSheet` (use `model.SampleSheet.protocols` to get worksheets
 - `/api/protocol_instance` === `model.Worksheet`
 
-
 ---
-
-
 
 # Lab7 Module (server-side extensions, custom transition strategies)
 
@@ -436,9 +412,7 @@ worksheet = lapi.create_sample_sheet_with_samples(
         )
 ```    
 
-
 ---
-
 
 ```
 from lab7.sample import api as sapi
@@ -470,12 +444,7 @@ pools = sapi.lookup_generation(libs_uuids, "closestdown:Illumina Library Pool", 
 
 - sample 'resource_vals` is a list of the entity properties
 
-
-
 ---
-
-
-
 
 ## Logging Setup
 
@@ -497,7 +466,6 @@ logger.addHandler(file_handler)
 logger.addHandler(stream_handler)
 logger.debug('---')
 ```
-
 
 ---
 
@@ -566,7 +534,6 @@ b = 2
 - expressions.py - Use REST API `/api/extensions/eval_expression` or `esp.utils.eval_expression`
 
 ---
-
 
 # DevOps Notes
 

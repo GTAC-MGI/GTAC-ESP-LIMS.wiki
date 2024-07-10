@@ -289,6 +289,7 @@ utils.eval_expression("current_locations('aed3080d-f682-4428-8824-6a7f49000540')
 utils.eval_expression("entity_generation('closestup:Illumina Library', ['ddbef7e5-389a-4e8e-a2b0-91b106776593', 'f902a4fe-8158-4f09-8c8d-c87eb8fb306b'])")
 ```
 
+ESP Expressions are evaluted when the *entire* workflow loads, *not* on each sheet / page load.
 
 ---
 

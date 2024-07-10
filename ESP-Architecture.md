@@ -38,6 +38,7 @@ Working off a known good pinned workflow chain (submitting all new experiments t
 - Access sample values: `{{ entity_value('Volume') }}`
 - Access generational data on parent or grandparent samples: `{{ entity_value('Molarity', generation=-2) }}`
 - Autopopulate Sample Protocol fields using Datalinks in the Workflow view: you can use entity expressions to pull in parent data: `{{ entity_value('Sample Name', generation=-1) }}`
+- ESP Expressions are evaluted when the *entire* workflow loads, *not* on each sheet / page load.
 
 ---
 

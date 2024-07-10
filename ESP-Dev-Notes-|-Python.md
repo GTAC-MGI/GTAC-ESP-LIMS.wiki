@@ -340,57 +340,9 @@ Workflow definitions determine which Protocols are in a Workflow, how data flows
 
 Querying Workflows is similar to querying Workflow Definitions, but Workflows point to the latest definitions.
 
----
-
-## Calling REST API Endpoints
-
-
-### Using Requests
-
-```
-import requests
-url = "https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab2795f80"
-headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "Authorization": "Bearer API_KEY_HERE"
-}
-response = requests.request("GET", url, headers=headers)
-print(response.text)
-```
-
-### Using ebase.SESSION
-
-```
-samples_str = '[' + ','.join(f'"{uuid}"' for uuid in sample_sheet['samples'][0]) + ']'
-samples = ebase.SESSION.get(f'/api/samples?uuids={samples_str}')
-samples = samples.json()
-```    
-
-- query for multiple samples and sheets: 
-  - `/api/samples?name=ESP000001`
-  - `/api/samples?names=["ESP000001","ESP000002"]`
-  - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
-  - `/api/samples?name.like="ESP00"`
-  - `/api/sample_sheets?name="Blood Banking 1"`
-  - `/api/sample_sheets?name.like="Blood"`
-  - `/api/sample_sheets?name.like="Blood"&params=["uuid"]` #returns only uuid
-  - `/api/sample_sheets?name.like="Blood"&ingore_deleted=true`
-  - `/api/sample_sheets?tag="manual"`
-  - `/api/samples?owner=Matthew Cordes`
-  - `api/workflow_instances?uuids=["228b5f225b-cc6f-40de-9972-cdf722d34c2a","22deecf9d8-305d-445d-9469-3ee031e31b4b"]`
-  - `api/projects/<project uuid>/samples`
-  - `api/workflow_instances?name="092923_CLE_Illumina Sequencing"`
-  - `api/workflow_instance_samples` #everything in the LIMS queue
-
-- query no more than ~150 batches at a time!
-
-
-- `limit`: max number of objecs to fetch.
-- `ignore_deleted`: how to deal with archived objects (False -> returned; True -> not returned)
-- `return_dict`: Whether to return dictionaries (True) or SQLAlchemy object (False) representations of the data.
 
 ---
+
 
 ## Writing to File System
 

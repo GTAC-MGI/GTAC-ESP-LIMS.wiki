@@ -2,10 +2,6 @@
 
 - `docker-compose up`
 - `docker-compose exec server bash`
-- for bringing up ESP client env (if not brought up by default):
-    - `. ~/data/extensions/client/bin/activate`
-    - `conda activate` / `conda deactivate`
-    - `source ~/data/extensions/client/bin/activate` 
 - ansible playbook: `roles/container.yml`
 - `docker compose build` to pull down the latest image (must be logged in to docker hub)
 
@@ -130,14 +126,25 @@ You can edit a pipeline script directorly in the container, or if you update it 
 cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/scripts/script1.py
 ```
 
+---
+
+## Developing and Debugging
+
+- for bringing up ESP client env (if not brought up by default):
+    - `. ~/data/extensions/client/bin/activate`
+    - `conda activate` / `conda deactivate`
+    - `source ~/data/extensions/client/bin/activate` 
+- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
+- bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
+
+---
+
 - pass values to pipelines scripts arguments from a worksheet like so: `{{column_name}}`
 - tasks themselves do not know about LIMS expressions, you *must* pass values via column names
 - by default sits on same server as esp, talks directly to it 
 - uses pandas to read csv files, parse data
 - the python client abstracts a lot of complexity associated with interacting with the ESP backend, but there are REST-based endpoints available for interacting with the backend directly as well (uses requests library)
 
-- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
-- bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 
 When the pipeline runs from the UI, it creates a new folder in: 
 ```

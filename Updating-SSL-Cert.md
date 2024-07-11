@@ -45,12 +45,14 @@ files listed in: `/etc/nginx/conf.d`
 
 update via nano:
 
-ssl_certificates     
-/etc/pki/tls/certs/gtac-mgi-lims_wustl_edu_bundle.cer
-/etc/pki/tls/certs/gtac-mgi-lims_wustl_edu_interm.cer 
+ssl_certificates
+     
+`/etc/pki/tls/certs/gtac-mgi-lims_wustl_edu_bundle.cer`
+`/etc/pki/tls/certs/gtac-mgi-lims_wustl_edu_interm.cer` 
 
 ssl_certificate_key
-/etc/pki/tls/private/gtac-mgi-lims.key
+
+`/etc/pki/tls/private/gtac-mgi-lims.key`
 
 ---
 

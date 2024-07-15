@@ -65,6 +65,24 @@ fetch('https://gtac-mgi-lims.wustl.edu/api/samples/1314592b-d6b7-4936-ac45-ef4ab
   .catch(err => console.error(err));  
 ```
 
+### Updating a Sample via PUT Request
+
+```
+function onchange_complete_update_rv(api, row, tgt_col, tgt_rv) {
+	let uuid = api.getSampleUuidAt(row);
+	let sheet_val = api.getDataAt(row, tgt_col) || null;
+	let payload = { "resource_vals": [{"name": tgt_rv, "value": sheet_val}] };
+	api.putToESP(
+		`/api/samples/${uuid}`,
+		JSON.stringify(payload),
+		data => {},
+		err => {
+			console.error(err);
+			api.showNotification(`Could not update ${tgt_rv}.`, "error");
+		}
+	);
+}
+```
 
 ---
 
@@ -117,4 +135,6 @@ Toast examples:
 ### Customizing protocols with JS
 
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
+
+
 

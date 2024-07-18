@@ -12,4 +12,4 @@ Welcome to the GTAC-ESP-LIMS wiki!
 
 [GTAC Web Tools](https://gtac-webtools.wustl.edu/)
 
-[Slack Channel](mgibio.slack.com)
+[Slack Channel](https://mgibio.slack.com)

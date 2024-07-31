@@ -87,18 +87,6 @@ function onchange_complete_update_rv(api, row, tgt_col, tgt_rv) {
 ---
 
 
-## Libraries Available for Dashboard Reports & Applets
-
-Spin library:
-https://spin.js.org/
-ReportApp.utils.startSpinner and stopSpinner
-```
-const spinner = new Spinner({"top": "25%"}).spin(clearBtn);
-spinner.el.classList.add("btn-spinner");
-```
-
----
-
 
 ## Updating an Applet
 
@@ -112,7 +100,6 @@ spinner.el.classList.add("btn-spinner");
 ## Invokables Misc
 
 invokables.js has access to:
-- lodash
 - flatpicker (for date manipulation)
 - tippy.js
 

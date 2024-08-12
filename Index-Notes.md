@@ -1,3 +1,5 @@
+![dna](https://github.com/user-attachments/assets/312d403a-6882-45d0-ac06-0df847f9b9ea)
+
 The terms "i5" and "i7 indexes" are related to next-generation sequencing (NGS) technologies, particularly in the context of Illumina sequencing platforms. These indexes are used in the process of multiplexing, which allows multiple samples to be sequenced in the same run, thereby increasing throughput and reducing costs. Here's a detailed explanation:
 
 ### 1. **Overview of Indexes in Sequencing**

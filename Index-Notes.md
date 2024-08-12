@@ -31,6 +31,8 @@ This detailed understanding is essential for anyone working with NGS data, espec
 
 ---
 
+### Indexes in Practice
+
 The key to sequencing random fragments of DNA is by the addition of short nucleotide sequences which allow any DNA fragment to:
 
 - Bind to a flow cell for next generation sequencing

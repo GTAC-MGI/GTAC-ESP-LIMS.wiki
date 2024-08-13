@@ -36,6 +36,7 @@ See: https://l7informatics.zendesk.com/hc/en-us/requests/1367
   - `/api/samples?uuids=["uuid1","uuid2","uuid3"]`
   - `/api/samples?name.like="ESP00"`
   - `/api/samples?names=["LIB00001", "LIB00002"]/children`
+  - `/api/samples/82263d1a-3f5f-4ee9-849d-3ea7df69cb42/parents`
   - `/api/sample_sheets?name="Blood Banking 1"`
   - `/api/sample_sheets?name.like="Blood"`
   - `/api/sample_sheets?name.like="Blood"&params=["uuid"]`  returns only UUID
@@ -123,6 +124,3 @@ Toast examples:
 ### Customizing protocols with JS
 
 - you can use api.runPipeline() to run a pipeline script without having a button and have the user run it manually
-
-
-

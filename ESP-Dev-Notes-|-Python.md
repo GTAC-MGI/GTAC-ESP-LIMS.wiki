@@ -128,13 +128,10 @@ cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/
 
 ---
 
-## Developing and Debugging
+## Developing and Debugging with BPython
 
-- for bringing up ESP client env (if not brought up by default):
-    - `. ~/data/extensions/client/bin/activate`
-    - `conda activate` / `conda deactivate`
-    - `source ~/data/extensions/client/bin/activate` 
-- install bpython in container: `pip install bpython` - run bpython: `python -m bpython`
+- for bringing up ESP client env (if not brought up by default):  `source ~/data/extensions/client/bin/activate` 
+- install bpython in container to use it within the ESP model context: `pip install bpython` - run bpython: `python -m bpython`
 - bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
 
 ---

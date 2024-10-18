@@ -170,7 +170,7 @@ pd.set_option('display.width', None)
 
 ## Samplesheet vs Worksheet
 
-- Samplesheet - instance of workflow, contains protocols. Most development with ESP module will use Experiment and Sample sheet models
+- Samplesheet - instance of workflow, contains all the protocols. Most development with ESP module will use Experiment and Sample sheet models
 - Worksheet - instance of protocol, one sheet in a collection of sheets in a workflow.
 
 ---
@@ -200,7 +200,7 @@ p.experiments
 p.summary()
 ```
 
-### SampleSheets
+### SampleSheets and Protocols
 
 ```
 import esp
@@ -236,6 +236,7 @@ p1.df.at[i, colName] = "new value"
 # optional save params: evaluate=False, refresh=False
 p1.save()
 ```
+
 
 ### Samples
 

@@ -232,9 +232,10 @@ print(p1.df)
 print(p1.samples) # returns a list
 print(p1.samples[0].variables) # returns a dict of entity props
 # iterate through the df and alter it
-p1.df.at[i, colName] = "new value"
+for i, r in protocol.df.iterrows():
+	protocol.df.at[i, colName] = "new value"
 # optional save params: evaluate=False, refresh=False
-p1.save()
+protocol.save()
 ```
 
 
@@ -529,6 +530,99 @@ b = 2
 - Check Extensions Applet to make sure extensions are loaded properly
 - invokables.py - Test via postman/API utility
 - expressions.py - Use REST API `/api/extensions/eval_expression` or `esp.utils.eval_expression`
+
+
+---
+
+## Debugging invokables.py in VS Code
+
+To debug `invokables.py` you need two files put in to a folder labeled `.vscode` in `/opt/l7esp` inside of a VS Code instance that is attached to a running container.
+
+tasks.json
+
+```
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "stop celery",
+            "type": "shell",
+            "command": "l7 stop l7-esp.celery"            
+        },
+        {
+            "label": "start celery",
+            "type": "shell",
+            "command": "l7 start l7-esp.celery"            
+        },
+        {
+            "label": "stop l7 webworkers",
+            "command": "l7 stop l7-esp.http:* || echo 0",
+            "type": "shell",
+        },
+        {
+            "label": "start l7 webworkers",
+            "command": "l7 start l7-esp.http:* || echo 0",
+            "type": "shell",
+        }
+    ]
+}
+```
+
+launch.json
+
+```
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "celery",
+            "type": "python",
+            "request": "launch",
+            "stopOnEntry": false,
+            "python": "/usr/bin/python",
+            "program": "/usr/bin/celery",
+            "console": "integratedTerminal",
+            "args": [
+                "-A",
+                "L7Celery",
+                "worker",
+                "-l",
+                "info",               
+            ],
+            "cwd": "/opt/l7esp/server/services",
+            "env": {
+                "LAB7DATA": "/opt/l7esp/data",
+                "CELERY_TASK_ALWAYS_EAGER": "true",
+                "TASK_ALWAYS_EAGER": "true"
+              },
+            "preLaunchTask": "stop celery",
+            "postDebugTask": "start celery",
+        },
+        {
+            "name": "l7-esp.http",
+            "type": "python",
+            "request": "launch",
+            "program": "/opt/l7esp/server/services/l7-esp.http.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "python": "/usr/bin/python",
+            "args": [
+                "-n",
+                "api"
+            ],
+            "preLaunchTask": "stop l7 webworkers",
+            "postDebugTask": "start l7 webworkers"
+        }
+    ]
+}
+```
+
+
+From there, place your breakpoint where appropriate in `invokables.py` and from the 'Run and Debug' dropdown in the Debug panel, choose `celery` and hit the green run button. 
+
+Now you can run whatever you need to from within the ESP UI. When the task you are running reaches the breakpoint, VS Code will surface over the browser and you can begin your debugging session.
+
+
 
 ---
 

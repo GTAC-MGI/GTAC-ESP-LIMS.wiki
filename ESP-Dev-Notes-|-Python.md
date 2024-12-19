@@ -259,8 +259,18 @@ s.tags
 s.entity_type.name
 s.summary()
 s.variables['Pool Name'] = 'Custom Pool Name'
-s.push() # saves sample
+s.push() # saves sample metadata, to update vars, use ebase.SESSION
 s.push(dry=True) # returns the obj as dict, but does not save
+
+# save sample
+ebase.SESSION.put('/api/samples', json={'samples': payload})
+
+sample_specs = []
+for sample in samples_by_uuid.values():
+    sample_spec = sample.push(dry=True)
+    sample_spec['uuid'] = sample.uuid
+    sample_specs.append(sample_spec)
+esp.base.SESSION.put('/api/samples', json={'samples': sample_specs})
 
 # search on lists of items
 Sample.search(name=None, tags=None, method="or", uuids=None, names=None)

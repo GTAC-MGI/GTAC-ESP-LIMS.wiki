@@ -259,10 +259,10 @@ s.tags
 s.entity_type.name
 s.summary()
 s.variables['Pool Name'] = 'Custom Pool Name'
-s.push() # saves sample metadata, to update vars, use ebase.SESSION
+s.push() # saves sample, but is slow
 s.push(dry=True) # returns the obj as dict, but does not save
 
-# save sample
+# save sample, but faster
 ebase.SESSION.put('/api/samples', json={'samples': payload})
 
 sample_specs = []

@@ -4,6 +4,11 @@
 - `docker-compose exec server bash`
 - ansible playbook: `roles/container.yml`
 - `docker compose build` to pull down the latest image (must be logged in to docker hub)
+- install ESP client locally: 
+```
+pip install --extra-index-url http://localhost:11702/pypi/simple espclient
+```
+
 
 ---
 
@@ -25,6 +30,14 @@ you'll need to set `esp.options` in order to access resources successfully
 6. If VS Code can't find the workspace, choose `opt/l7esp/data/project`
 7. (Re-)install the Python VS Code extension inside the container
 8. Run the debugger
+
+You might have to manually browse to find the client Python interpreter for ESP in VS Code. Something like:
+
+`/opt/l7esp/data/extensions/client/bin/python`
+
+or run:
+
+`(client) /opt/l7esp/data/extensions/client/bin/python /opt/l7esp/data/content/pipelines/scripts/cle_assign_seq_pool.py`
 
 - https://code.visualstudio.com/docs/remote/containers
 - https://code.visualstudio.com/docs/editor/debugging#_launch-configurations
@@ -236,7 +249,13 @@ for i, r in protocol.df.iterrows():
 	protocol.df.at[i, colName] = "new value"
 # optional save params: evaluate=False, refresh=False
 protocol.save()
+
+
+protocol.samples
+protocol.samples[1].variables
 ```
+
+
 
 
 ### Samples
@@ -316,14 +335,6 @@ drwxr-xr-x 4 l7esp l7esp 4096 Jun  4 18:49 ..
 -rw-r--r-- 1 l7esp l7esp   37 Jun  4 18:49 lab7-pi-uuid.txt
 ```
 
----
-
-### Debugging in the container with VS Code
-
-- need to bring up the esp environment:
-    - `. ~/data/extensions/client/bin/activate`
-- make sure you are running the correct Python in the VS Code debugger!
-    - `which python`
 
 ---
 

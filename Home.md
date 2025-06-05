@@ -8,7 +8,7 @@ Welcome to the GTAC-ESP-LIMS wiki!
 
 [Kanban Board](https://github.com/orgs/GTAC-MGI/projects/2/views/1)
 
-[ESP SDK Docs](https://cdn.l7esp.com/docs/sdk/latest/)
+[ESP Development and Data Modeling Docs](https://cdn.l7esp.com/refguide/l7esp34/?lang=en)
 
 [GTAC Web Tools](https://gtac-webtools.wustl.edu/)
 

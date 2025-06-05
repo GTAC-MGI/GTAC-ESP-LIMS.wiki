@@ -533,7 +533,7 @@ and then:
 
 ## Custom endpoints
 
-In expressions.py:
+In invokables.py:
 ```
 @invokable(name='addnums')
 def custom_api(agent, a, b):

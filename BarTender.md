@@ -1,3 +1,3 @@
 Placeholder
 
-[Download Bartender](url)
+[Download Bartender](https://portal.seagullscientific.com/downloads/bartender)

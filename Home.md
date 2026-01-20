@@ -12,6 +12,8 @@ Welcome to the GTAC-ESP-LIMS wiki!
 
 [ESP Development and Data Modeling Documentation](https://cdn.l7esp.com/refguide/l7esp34/?lang=en)
 
+[LabKey Sample Manager](https://gtac-mgi.lkcompliant.net/)
+
 [GTAC Web Tools](https://gtac-webtools.wustl.edu/)
 
 [MGI Slack Channel](https://mgibio.slack.com)

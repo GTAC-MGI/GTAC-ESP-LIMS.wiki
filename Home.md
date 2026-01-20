@@ -8,9 +8,9 @@ Welcome to the GTAC-ESP-LIMS wiki!
 
 [ESP Sandbox Site](https://sandbox5.wucon.wustl.edu/)
 
-[Kanban Board](https://github.com/orgs/GTAC-MGI/projects/2/views/1)
+[LIMS Team Kanban Board](https://github.com/orgs/GTAC-MGI/projects/2/views/1)
 
-[ESP Development and Data Modeling Docs](https://cdn.l7esp.com/refguide/l7esp34/?lang=en)
+[ESP Development and Data Modeling Documentation](https://cdn.l7esp.com/refguide/l7esp34/?lang=en)
 
 [GTAC Web Tools](https://gtac-webtools.wustl.edu/)
 

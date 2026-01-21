@@ -38,7 +38,9 @@ For example:
 - cle_accession_new_samples_protocol.yml
 
 workflow == `wf`
+
 workflow chain == `wf_chain`
+
 protocol == `protocol`
 
 `wf.export(f"wfs/{wf.name.lower().replace(' lab:', '').replace(' ', '_')}_wf.yml", deep=False)`

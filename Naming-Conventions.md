@@ -32,9 +32,14 @@ When creating new yaml files for workflows and protocols, or exporting from the 
 
 For example:
 
-- seq_create_illumina_library_workflow.yml
+- seq_alpha_wf_chain.yml
+- seq_create_illumina_library_wf.yml
 - rna_process_qc_data_protocol.yml
 - cle_accession_new_samples_protocol.yml
 
-`wf.export(f"wfs/{wf.name.lower().replace(' lab:', '').replace(' ', '_')}_workflow.yml", deep=False)`
+workflow == `wf`
+workflow chain == `wf_chain`
+protocol == `protocol`
+
+`wf.export(f"wfs/{wf.name.lower().replace(' lab:', '').replace(' ', '_')}_wf.yml", deep=False)`
 `pt.export(f"pts/{pt.name.lower().replace(' lab:', '').replace(' ', '_')}_protocol.yml", deep=False)`

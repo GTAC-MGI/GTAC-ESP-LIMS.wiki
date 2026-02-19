@@ -1,443 +1,406 @@
-# Functional Programming in Python: A Comprehensive Guide
+# Functional Programming in Python — A Practical Tutorial
 
-## Introduction to Functional Programming
+Python isn't a purely functional language, but it borrows heavily from the FP tradition. Understanding these tools gives you a richer vocabulary for expressing data transformations — and knowing when *not* to use them is just as important.
 
-Functional programming is a programming paradigm that treats computation as the evaluation of mathematical functions and avoids changing state and mutable data. Python, while not a purely functional language, provides excellent support for functional programming concepts.
+---
 
-### Core Principles
-- **Immutability**: Data doesn't change after creation
-- **Pure Functions**: Functions without side effects that always return the same output for the same input
-- **Higher-Order Functions**: Functions that take or return other functions
-- **Function Composition**: Building complex operations by combining simpler functions
+## 1. Core Concepts
 
-## Pure Functions and Immutability
+Functional programming revolves around a few key ideas:
 
-### Pure Functions
+- **Pure functions** — given the same inputs, always return the same output with no side effects.
+- **Immutability** — data isn't modified in place; new data is produced.
+- **First-class functions** — functions are values you can pass around, return, and compose.
+- **Declarative style** — you describe *what* to compute, not *how* to loop through it.
+
+Python supports all of these, but doesn't enforce them. You choose when the FP style fits.
+
+---
+
+## 2. First-Class Functions and Lambdas
+
+Functions in Python are objects. You can assign them to variables, store them in collections, and pass them as arguments.
+
 ```python
-# Pure function - no side effects, deterministic
-def add(x, y):
-    return x + y
+def double(x):
+    return x * 2
 
-# Impure function - has side effects
-total = 0
-def add_to_total(x):
-    global total
-    total += x
-    return total
+# assign to a variable
+transform = double
+print(transform(5))  # 10
+
+# store in a collection
+operations = [double, lambda x: x + 1, lambda x: x ** 2]
+for op in operations:
+    print(op(3))  # 6, 4, 9
 ```
 
-### Working with Immutable Data
+**Lambdas** are anonymous, single-expression functions. They're useful as throwaway callbacks but shouldn't replace named functions when readability matters.
+
 ```python
-# Using tuples for immutable sequences
-coordinates = (10, 20)
-# coordinates[0] = 15  # This would raise an error
+# lambda syntax
+square = lambda x: x ** 2
 
-# Creating new data instead of modifying
-def add_point(point, dx, dy):
-    x, y = point
-    return (x + dx, y + dy)
-
-new_point = add_point(coordinates, 5, 3)  # (15, 23)
+# useful as a sort key
+samples = [("S003", 42), ("S001", 17), ("S002", 88)]
+sorted_samples = sorted(samples, key=lambda s: s[1])
+# [('S001', 17), ('S003', 42), ('S002', 88)]
 ```
 
-## Higher-Order Functions
+---
 
-### Functions as First-Class Citizens
+## 3. The Big Three: `map`, `filter`, `reduce`
+
+These are the foundational FP higher-order functions. Each takes a function and an iterable.
+
+### `map(func, iterable)` — transform each element
+
 ```python
-# Assigning functions to variables
-def greet(name):
-    return f"Hello, {name}!"
+concentrations = [1.5, 3.2, 0.8, 4.1]
 
-my_func = greet
-print(my_func("Alice"))  # Hello, Alice!
+# FP style
+normalized = list(map(lambda c: c / max(concentrations), concentrations))
 
-# Functions in data structures
-operations = {
-    'add': lambda x, y: x + y,
-    'multiply': lambda x, y: x * y,
-    'subtract': lambda x, y: x - y
-}
-
-result = operations['add'](10, 5)  # 15
+# Comprehension equivalent
+normalized = [c / max(concentrations) for c in concentrations]
 ```
 
-### Built-in Higher-Order Functions
+### `filter(func, iterable)` — keep elements where func returns truthy
 
-#### map()
-Applies a function to every item in an iterable:
 ```python
-numbers = [1, 2, 3, 4, 5]
+readings = [0.02, 1.5, 0.001, 3.2, 0.0005]
 
-# Square each number
-squared = list(map(lambda x: x**2, numbers))
-# [1, 4, 9, 16, 25]
+# FP style
+significant = list(filter(lambda r: r > 0.01, readings))
 
-# Convert strings to integers
-str_nums = ['1', '2', '3']
-integers = list(map(int, str_nums))
-# [1, 2, 3]
-
-# Multiple iterables
-def add(x, y):
-    return x + y
-
-list1 = [1, 2, 3]
-list2 = [10, 20, 30]
-sums = list(map(add, list1, list2))
-# [11, 22, 33]
+# Comprehension equivalent
+significant = [r for r in readings if r > 0.01]
 ```
 
-#### filter()
-Filters elements based on a predicate function:
-```python
-numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+### `functools.reduce(func, iterable)` — accumulate to a single value
 
-# Keep only even numbers
-evens = list(filter(lambda x: x % 2 == 0, numbers))
-# [2, 4, 6, 8, 10]
-
-# Filter with custom function
-def is_prime(n):
-    if n < 2:
-        return False
-    for i in range(2, int(n**0.5) + 1):
-        if n % i == 0:
-            return False
-    return True
-
-primes = list(filter(is_prime, range(20)))
-# [2, 3, 5, 7, 11, 13, 17, 19]
-```
-
-#### reduce()
-Reduces an iterable to a single value:
 ```python
 from functools import reduce
 
-numbers = [1, 2, 3, 4, 5]
+values = [2, 3, 4, 5]
 
-# Sum all numbers
-total = reduce(lambda x, y: x + y, numbers)
-# 15
+# FP style — product of all values
+product = reduce(lambda acc, x: acc * x, values)  # 120
 
-# Find maximum
-maximum = reduce(lambda x, y: x if x > y else y, numbers)
-# 5
-
-# Factorial
-factorial = reduce(lambda x, y: x * y, range(1, 6))
-# 120
+# No direct comprehension equivalent, but you can use math.prod()
+import math
+product = math.prod(values)  # 120
 ```
 
-## Lambda Functions
+`reduce` is the odd one out. Python moved it to `functools` deliberately — Guido van Rossum has said he finds it hard to read. For most accumulation tasks, a simple loop or a built-in like `sum()`, `math.prod()`, `any()`, or `all()` is clearer.
 
-Lambda functions are small, anonymous functions defined inline:
+---
+
+## 4. Comprehensions vs FP — A Direct Comparison
+
+This is where Python diverges from traditional FP languages. Comprehensions are Pythonic and often preferred.
+
+### Simple transformation
 
 ```python
-# Basic lambda
-square = lambda x: x**2
-print(square(5))  # 25
+names = ["alice", "bob", "carol"]
 
-# Multiple parameters
-add = lambda x, y: x + y
-print(add(3, 4))  # 7
+# map + lambda
+upper_names = list(map(str.upper, names))
 
-# In sorting
-students = [
-    {'name': 'Alice', 'grade': 88},
-    {'name': 'Bob', 'grade': 92},
-    {'name': 'Charlie', 'grade': 85}
+# comprehension (preferred in Python)
+upper_names = [name.upper() for name in names]
+```
+
+When the function already exists (like `str.upper`), `map` is arguably cleaner. When you'd need a lambda, the comprehension wins.
+
+### Transformation + filtering
+
+```python
+data = [("SAMPLE_A", 95.2), ("SAMPLE_B", 42.1), ("SAMPLE_C", 88.7)]
+
+# FP style — chained map and filter
+passing = list(map(
+    lambda pair: pair[0],
+    filter(lambda pair: pair[1] >= 80, data)
+))
+# ['SAMPLE_A', 'SAMPLE_C']
+
+# Comprehension — does both in one pass, reads top-to-bottom
+passing = [name for name, score in data if score >= 80]
+# ['SAMPLE_A', 'SAMPLE_C']
+```
+
+The comprehension is dramatically more readable here. It handles unpacking, filtering, and projection in a single expression that reads almost like English.
+
+### Nested transformations
+
+```python
+plates = [
+    [0.1, 0.5, 0.9],
+    [0.2, 0.4, 0.8],
+    [0.3, 0.6, 0.7],
 ]
 
-# Sort by grade
-students.sort(key=lambda s: s['grade'])
+# FP style — nested maps
+scaled = list(map(lambda row: list(map(lambda x: x * 100, row)), plates))
 
-# With conditional logic
-max_value = lambda x, y: x if x > y else y
+# Comprehension — still flat and readable
+scaled = [[x * 100 for x in row] for row in plates]
 ```
 
-## Comprehensions
+### Dictionary construction
 
-Comprehensions provide a concise way to create collections based on existing iterables.
-
-### List Comprehensions
-
-Basic syntax: `[expression for item in iterable if condition]`
+Comprehensions support dict and set forms — `map`/`filter` don't naturally produce these.
 
 ```python
-# Basic list comprehension
-squares = [x**2 for x in range(10)]
-# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+samples = ["SAM001", "SAM002", "SAM003"]
+volumes = [10.5, 22.3, 15.8]
 
-# With condition
-evens = [x for x in range(20) if x % 2 == 0]
-# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+# Comprehension — natural dict construction
+volume_map = {s: v for s, v in zip(samples, volumes)}
 
-# Multiple conditions
-numbers = [x for x in range(30) if x % 2 == 0 if x % 3 == 0]
-# [0, 6, 12, 18, 24]
-
-# Nested loops
-pairs = [(x, y) for x in range(3) for y in range(3)]
-# [(0,0), (0,1), (0,2), (1,0), (1,1), (1,2), (2,0), (2,1), (2,2)]
-
-# With function calls
-words = ['hello', 'world', 'python']
-upper_words = [word.upper() for word in words]
-# ['HELLO', 'WORLD', 'PYTHON']
-
-# Nested list comprehension
-matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-flattened = [num for row in matrix for num in row]
-# [1, 2, 3, 4, 5, 6, 7, 8, 9]
-
-# Transpose a matrix
-transposed = [[row[i] for row in matrix] for i in range(len(matrix[0]))]
-# [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+# FP equivalent is awkward
+volume_map = dict(map(lambda pair: (pair[0], pair[1]), zip(samples, volumes)))
+# or just dict(zip(samples, volumes)), which isn't really FP
 ```
 
-### Dictionary Comprehensions
-
-Basic syntax: `{key: value for item in iterable if condition}`
+### Generator expressions — lazy comprehensions
 
 ```python
-# Basic dictionary comprehension
-squares_dict = {x: x**2 for x in range(5)}
-# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+# This is lazy (like map), consuming one item at a time
+total = sum(x ** 2 for x in range(1_000_000))
 
-# From two lists
-keys = ['a', 'b', 'c']
-values = [1, 2, 3]
-my_dict = {k: v for k, v in zip(keys, values)}
-# {'a': 1, 'b': 2, 'c': 3}
-
-# With condition
-even_squares = {x: x**2 for x in range(10) if x % 2 == 0}
-# {0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
-
-# Inverting a dictionary
-original = {'a': 1, 'b': 2, 'c': 3}
-inverted = {v: k for k, v in original.items()}
-# {1: 'a', 2: 'b', 3: 'c'}
-
-# Processing values
-words = ['hello', 'world', 'python']
-word_lengths = {word: len(word) for word in words}
-# {'hello': 5, 'world': 5, 'python': 6}
+# Equivalent to wrapping map in a generator, but more readable
+total = sum(map(lambda x: x ** 2, range(1_000_000)))
 ```
 
-### Set Comprehensions
+Both are lazy and memory-efficient, but the generator expression is more idiomatic Python.
 
-Basic syntax: `{expression for item in iterable if condition}`
+---
+
+## 5. When FP Wins in Python
+
+Comprehensions aren't always the better choice. Here are cases where FP patterns shine.
+
+### Passing existing functions (no lambda needed)
 
 ```python
-# Basic set comprehension
-unique_squares = {x**2 for x in range(-5, 6)}
-# {0, 1, 4, 9, 16, 25}
+raw_inputs = ["  hello ", " world  ", "  python "]
 
-# With condition
-even_squares = {x**2 for x in range(10) if x % 2 == 0}
-# {0, 4, 16, 36, 64}
+# clean — map with an existing function is concise
+cleaned = list(map(str.strip, raw_inputs))
 
-# Extracting unique values
-words = ['apple', 'banana', 'apple', 'cherry', 'banana']
-unique_lengths = {len(word) for word in words}
-# {5, 6}
-
-# Set operations with comprehension
-set1 = {1, 2, 3, 4, 5}
-set2 = {4, 5, 6, 7, 8}
-intersection = {x for x in set1 if x in set2}
-# {4, 5}
+# comprehension is fine but slightly more ceremony
+cleaned = [s.strip() for s in raw_inputs]
 ```
 
-### Generator Expressions
-
-Generator expressions are similar to list comprehensions but create generators (lazy evaluation):
+### Function composition and pipelines
 
 ```python
-# Generator expression (uses parentheses)
-squares_gen = (x**2 for x in range(10))
-print(squares_gen)  # <generator object>
+from functools import reduce
 
-# Memory efficient for large datasets
-sum_of_squares = sum(x**2 for x in range(1000000))
+def compose(*funcs):
+    """Compose functions right-to-left: compose(f, g)(x) == f(g(x))"""
+    return reduce(lambda f, g: lambda x: f(g(x)), funcs)
 
-# Converting to list when needed
-squares_list = list(x**2 for x in range(5))
-# [0, 1, 4, 9, 16]
+def strip_whitespace(s): return s.strip()
+def to_upper(s): return s.upper()
+def add_prefix(s): return f"PROC_{s}"
 
-# In function arguments
-max_value = max(x**2 for x in range(-5, 6))
-# 25
-
-# Chaining generators
-numbers = range(1, 11)
-squared = (x**2 for x in numbers)
-even_squares = (x for x in squared if x % 2 == 0)
-result = list(even_squares)
-# [4, 16, 36, 64, 100]
+process = compose(add_prefix, to_upper, strip_whitespace)
+print(process("  hello  "))  # "PROC_HELLO"
 ```
 
-## Functional Tools from functools
+There's no comprehension equivalent for composition — this is pure FP territory.
 
-### partial()
-Creates partial functions by fixing some arguments:
+### Partial application with `functools.partial`
+
 ```python
 from functools import partial
 
-def multiply(x, y):
-    return x * y
+def format_concentration(unit, decimal_places, value):
+    return f"{value:.{decimal_places}f} {unit}"
 
-# Create a function that always multiplies by 2
-double = partial(multiply, 2)
-print(double(5))  # 10
+format_nm = partial(format_concentration, "nM", 2)
+format_ug = partial(format_concentration, "µg/mL", 1)
 
-# Partial with multiple arguments
-def greet(greeting, name, punctuation='!'):
-    return f"{greeting}, {name}{punctuation}"
-
-say_hello = partial(greet, "Hello")
-print(say_hello("Alice"))  # Hello, Alice!
+values = [1.234, 5.678, 9.012]
+print(list(map(format_nm, values)))
+# ['1.23 nM', '5.68 nM', '9.01 nM']
 ```
 
-### lru_cache()
-Memoization decorator for caching function results:
+`partial` lets you pre-fill arguments to build specialized functions from general ones. This is a classic FP technique that has no comprehension analogue.
+
+### `itertools` — the FP powerhouse
+
+The `itertools` module provides lazy, composable building blocks that are pure FP in spirit.
+
 ```python
-from functools import lru_cache
+from itertools import chain, groupby, islice, starmap, accumulate
 
-@lru_cache(maxsize=128)
-def fibonacci(n):
-    if n < 2:
-        return n
-    return fibonacci(n-1) + fibonacci(n-2)
+# chain — flatten multiple iterables
+all_reads = list(chain([1, 2, 3], [4, 5], [6]))
+# [1, 2, 3, 4, 5, 6]
 
-# Much faster with caching
-result = fibonacci(100)
+# starmap — map that unpacks tuples as arguments
+pairs = [(2, 5), (3, 2), (10, 3)]
+powers = list(starmap(pow, pairs))
+# [32, 9, 1000]
+
+# accumulate — running totals (like a scan/prefix sum)
+counts = [10, 20, 30, 40]
+running = list(accumulate(counts))
+# [10, 30, 60, 100]
+
+# groupby — group consecutive items (requires sorted input)
+data = [("A", 1), ("A", 2), ("B", 3), ("B", 4)]
+grouped = {k: list(v) for k, v in groupby(data, key=lambda x: x[0])}
+# {'A': [('A', 1), ('A', 2)], 'B': [('B', 3), ('B', 4)]}
 ```
 
-## Function Composition
-
-Creating complex operations by combining simpler functions:
+### `operator` module — avoiding lambdas
 
 ```python
+from operator import itemgetter, attrgetter, mul
 from functools import reduce
 
-# Compose two functions
-def compose(f, g):
-    return lambda x: f(g(x))
+# Instead of lambda x: x[1]
+sorted_data = sorted(samples, key=itemgetter(1))
 
-# Example functions
-def add_one(x):
-    return x + 1
-
-def multiply_by_two(x):
-    return x * 2
-
-# Compose them
-add_then_multiply = compose(multiply_by_two, add_one)
-print(add_then_multiply(5))  # 12 ((5 + 1) * 2)
-
-# Compose multiple functions
-def compose_many(*functions):
-    return reduce(compose, functions, lambda x: x)
-
-def square(x):
-    return x ** 2
-
-# Chain multiple operations
-operation = compose_many(square, multiply_by_two, add_one)
-print(operation(3))  # 64 (((3 + 1) * 2) ** 2)
+# Instead of lambda a, b: a * b
+product = reduce(mul, [1, 2, 3, 4, 5])  # 120
 ```
 
-## Practical Examples
+The `operator` module provides function versions of Python's operators — cleaner than lambdas and slightly faster (implemented in C).
 
-### Data Processing Pipeline
+---
+
+## 6. Advanced FP Patterns
+
+### Decorators as higher-order functions
+
+Decorators are the most common FP pattern in real Python code.
+
 ```python
-# Processing a list of transactions
-transactions = [
-    {'type': 'credit', 'amount': 100},
-    {'type': 'debit', 'amount': 50},
-    {'type': 'credit', 'amount': 200},
-    {'type': 'debit', 'amount': 30},
-]
+import time
+from functools import wraps
 
-# Functional approach
-from functools import reduce
+def timed(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        result = func(*args, **kwargs)
+        elapsed = time.perf_counter() - start
+        print(f"{func.__name__} took {elapsed:.4f}s")
+        return result
+    return wrapper
 
-credits = filter(lambda t: t['type'] == 'credit', transactions)
-amounts = map(lambda t: t['amount'], credits)
-total_credits = reduce(lambda x, y: x + y, amounts, 0)
-print(total_credits)  # 300
-
-# Or with comprehension
-total_credits = sum(t['amount'] for t in transactions if t['type'] == 'credit')
+@timed
+def process_sequences(sequences):
+    return [seq.upper() for seq in sequences]
 ```
 
-### Text Processing
+### Closures — functions that remember their environment
+
 ```python
-text = "Hello World Python Programming"
+def make_threshold_filter(min_val, max_val):
+    def check(value):
+        return min_val <= value <= max_val
+    return check
 
-# Word frequency counter using functional approach
-from collections import Counter
-from functools import reduce
-
-words = text.lower().split()
-word_count = Counter(words)
-
-# Find words longer than 5 characters
-long_words = list(filter(lambda w: len(w) > 5, words))
-# ['python', 'programming']
-
-# Transform text
-pipeline = [
-    str.lower,
-    lambda s: s.replace(' ', '_'),
-    lambda s: s.upper()
-]
-
-result = reduce(lambda x, f: f(x), pipeline, text)
-# 'HELLO_WORLD_PYTHON_PROGRAMMING'
+in_range = make_threshold_filter(0.5, 10.0)
+readings = [0.1, 0.5, 3.2, 10.0, 15.7]
+valid = list(filter(in_range, readings))
+# [0.5, 3.2, 10.0]
 ```
 
-### Working with Nested Data
+### Immutable data with `NamedTuple` and `frozen dataclass`
+
+FP emphasizes immutability. Python has good tools for this:
+
 ```python
-data = [
-    {'name': 'Alice', 'scores': [85, 90, 88]},
-    {'name': 'Bob', 'scores': [80, 85, 82]},
-    {'name': 'Charlie', 'scores': [95, 92, 94]},
+from typing import NamedTuple
+from dataclasses import dataclass
+
+class Sample(NamedTuple):
+    sample_id: str
+    concentration: float
+    passing: bool
+
+# immutable — can't reassign fields
+s = Sample("SAM001", 15.2, True)
+
+@dataclass(frozen=True)
+class RunMetrics:
+    run_id: str
+    total_reads: int
+    q30_pct: float
+```
+
+---
+
+## 7. Decision Guide — FP vs Comprehensions
+
+| Scenario | Prefer | Why |
+|---|---|---|
+| Simple transform | Comprehension | `[f(x) for x in items]` is clear |
+| Transform + filter | Comprehension | Combines both in one readable expression |
+| Existing named function | `map`/`filter` | `map(str.strip, items)` — no lambda needed |
+| Dict/set construction | Comprehension | `{k: v for ...}` — native support |
+| Accumulation | `reduce` or built-in | `sum()`, `math.prod()`, or `reduce` |
+| Function composition | FP (`compose`, `partial`) | No comprehension equivalent |
+| Lazy pipeline over huge data | `itertools` + generators | Memory-efficient, composable |
+| Decorator patterns | FP (higher-order functions) | Core Python pattern |
+| Complex multi-step pipeline | Mix both | Use whichever is clearest at each step |
+
+---
+
+## 8. A Realistic Pipeline — Combining Both Styles
+
+```python
+from functools import partial, reduce
+from itertools import chain, groupby
+from operator import itemgetter
+
+# Raw sequencing QC data
+runs = [
+    {"run_id": "R001", "lane": 1, "reads": 1_500_000, "q30": 92.1},
+    {"run_id": "R001", "lane": 2, "reads": 1_200_000, "q30": 88.4},
+    {"run_id": "R002", "lane": 1, "reads": 2_100_000, "q30": 95.3},
+    {"run_id": "R002", "lane": 2, "reads": 1_800_000, "q30": 91.0},
+    {"run_id": "R002", "lane": 3, "reads": 900_000, "q30": 78.2},
 ]
 
-# Calculate average scores functionally
-averages = [
-    {
-        'name': student['name'],
-        'average': sum(student['scores']) / len(student['scores'])
+# Step 1: Filter — comprehension is clearest for filter + transform
+passing_lanes = [r for r in runs if r["q30"] >= 85.0]
+
+# Step 2: Group by run — itertools.groupby is the right tool
+sorted_by_run = sorted(passing_lanes, key=itemgetter("run_id"))
+by_run = {
+    run_id: list(lanes)
+    for run_id, lanes in groupby(sorted_by_run, key=itemgetter("run_id"))
+}
+
+# Step 3: Aggregate — comprehension for the outer loop, sum for the inner
+summary = {
+    run_id: {
+        "total_reads": sum(lane["reads"] for lane in lanes),
+        "mean_q30": sum(lane["q30"] for lane in lanes) / len(lanes),
+        "lane_count": len(lanes),
     }
-    for student in data
-]
+    for run_id, lanes in by_run.items()
+}
 
-# Find top performer
-top_student = max(averages, key=lambda s: s['average'])
-print(f"Top student: {top_student['name']} with {top_student['average']:.1f}")
+# Result:
+# {'R001': {'total_reads': 2700000, 'mean_q30': 90.25, 'lane_count': 2},
+#  'R002': {'total_reads': 3900000, 'mean_q30': 93.15, 'lane_count': 2}}
 ```
 
-## Best Practices
+This is idiomatic Python — using FP tools (`groupby`, `itemgetter`, generator expressions inside `sum`) alongside comprehensions, choosing whichever reads best at each step.
 
-1. **Use comprehensions for simple transformations** - They're more Pythonic and often more readable than map/filter for simple cases.
+---
 
-2. **Prefer generator expressions for large datasets** - They're memory efficient and lazy-evaluated.
+## Summary
 
-3. **Keep lambda functions simple** - For complex logic, use named functions for better readability.
-
-4. **Use functools for advanced functional patterns** - Tools like partial, lru_cache, and reduce are powerful.
-
-5. **Don't force functional style** - Python is multi-paradigm; use the right tool for the job.
-
-6. **Maintain readability** - Sometimes a simple for loop is clearer than a complex comprehension.
-
-7. **Test pure functions thoroughly** - They're easy to test due to lack of side effects.
-
-## Conclusion
-
-Functional programming in Python provides powerful tools for writing clean, maintainable, and efficient code. Comprehensions offer a concise way to transform data, while higher-order functions enable elegant solutions to complex problems. By combining these techniques appropriately, you can write more expressive and robust Python code.
+Python's FP support is practical rather than pure. The key takeaway: **comprehensions are Python's preferred syntax for simple transforms and filters**, while **FP patterns (`partial`, `compose`, decorators, `itertools`, closures) handle composition, pipelines, and higher-order abstractions** that comprehensions can't express. The best Python code uses both freely, picking whichever communicates intent most clearly.

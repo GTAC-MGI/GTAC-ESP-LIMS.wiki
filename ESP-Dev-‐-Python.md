@@ -147,6 +147,7 @@ cp ~/data/project/content/pipelines/scripts/script1.py ~/data/content/pipelines/
 - install bpython in container to use it within the ESP model context: `pip install bpython` 
 - run bpython: `python -m bpython`
 - bpython and esp client outside of container: `/usr/local/bin/python3.9 -m bpython`
+- make sure you are running the correct version of Python in VS Code in the container! click the version in the bottom right corner.
 
 ---
 
@@ -311,7 +312,7 @@ utils.eval_expression("current_locations('aed3080d-f682-4428-8824-6a7f49000540')
 utils.eval_expression("entity_generation('closestup:Illumina Library', ['ddbef7e5-389a-4e8e-a2b0-91b106776593', 'f902a4fe-8158-4f09-8c8d-c87eb8fb306b'])")
 ```
 
-ESP Expressions are evaluted when the *entire* workflow loads, *not* on each sheet / page load.
+ESP Expressions are evaluted server-side when the _entire_ workflow loads, _not_ on each sheet / page load.
 
 ---
 
@@ -552,98 +553,12 @@ b = 2
 - invokables.py - Test via postman/API utility
 - expressions.py - Use REST API `/api/extensions/eval_expression` or `esp.utils.eval_expression`
 
-
 ---
 
-## Debugging invokables.py in VS Code
+## Building & Debugging Custom Expressions
 
-To debug `invokables.py` you need two files put in to a folder labeled `.vscode` in `/opt/l7esp` inside of a VS Code instance that is attached to a running container.
-
-tasks.json
-
-```
-{
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "stop celery",
-            "type": "shell",
-            "command": "l7 stop l7-esp.celery"            
-        },
-        {
-            "label": "start celery",
-            "type": "shell",
-            "command": "l7 start l7-esp.celery"            
-        },
-        {
-            "label": "stop l7 webworkers",
-            "command": "l7 stop l7-esp.http:* || echo 0",
-            "type": "shell",
-        },
-        {
-            "label": "start l7 webworkers",
-            "command": "l7 start l7-esp.http:* || echo 0",
-            "type": "shell",
-        }
-    ]
-}
-```
-
-launch.json
-
-```
-{
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "celery",
-            "type": "python",
-            "request": "launch",
-            "stopOnEntry": false,
-            "python": "/usr/bin/python",
-            "program": "/usr/bin/celery",
-            "console": "integratedTerminal",
-            "args": [
-                "-A",
-                "L7Celery",
-                "worker",
-                "-l",
-                "info",               
-            ],
-            "cwd": "/opt/l7esp/server/services",
-            "env": {
-                "LAB7DATA": "/opt/l7esp/data",
-                "CELERY_TASK_ALWAYS_EAGER": "true",
-                "TASK_ALWAYS_EAGER": "true"
-              },
-            "preLaunchTask": "stop celery",
-            "postDebugTask": "start celery",
-        },
-        {
-            "name": "l7-esp.http",
-            "type": "python",
-            "request": "launch",
-            "program": "/opt/l7esp/server/services/l7-esp.http.py",
-            "console": "integratedTerminal",
-            "justMyCode": false,
-            "python": "/usr/bin/python",
-            "args": [
-                "-n",
-                "api"
-            ],
-            "preLaunchTask": "stop l7 webworkers",
-            "postDebugTask": "start l7 webworkers"
-        }
-    ]
-}
-```
-
-
-From there, place your breakpoint where appropriate in `invokables.py` and from the 'Run and Debug' dropdown in the Debug panel, choose `celery` and hit the green run button. 
-
-Now you can run whatever you need to from within the ESP UI. When the task you are running reaches the breakpoint, VS Code will surface over the browser and you can begin your debugging session.
-
-
+- Use the 'Insights' panel in ESP to build out and debug your custom expressions.
+- Expressions that rely on the sample UUID may not work in Sample Protocols
 
 ---
 

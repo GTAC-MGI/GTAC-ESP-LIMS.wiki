@@ -397,6 +397,11 @@ To update both server and client-side code, you can run:
 
 - `l7 console` to bring up ipython with the lab7 module enabled - the esp module is not available, however. you must pip install it from within the console!
 
+## Invokables.py import considerations
+
+- add `import` statements in functions, not at the top of the file!
+- `make install` will pull in dependencies for the file correctly, but `make ext` will not. putting them in at the function level fixes this.
+
 ---
 
 

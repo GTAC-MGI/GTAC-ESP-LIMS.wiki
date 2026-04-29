@@ -1,4 +1,4 @@
-# Part One
+# Part One: Overview
 
 A reference summary of when to iterate vs. vectorize Pandas/Polars dataframes in ESP scripts, and how Pydantic fits into row-level validation.
 

@@ -1,4 +1,4 @@
-# Dataframe Iteration, Vectorization, and Validation in ESP
+# Part One
 
 A reference summary of when to iterate vs. vectorize Pandas/Polars dataframes in ESP scripts, and how Pydantic fits into row-level validation.
 
@@ -231,7 +231,7 @@ SampleSchema = pa.DataFrameSchema.from_pydantic(ILP_Sample)
 
 ---
 
-# Cheat Sheet
+# Part Two: Cheat Sheet
 
 ## 🎯 Overview
 This guide covers various methods to iterate through Pandas DataFrames, access elements, and update or remove rows.

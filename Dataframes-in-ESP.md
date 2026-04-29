@@ -231,7 +231,7 @@ SampleSchema = pa.DataFrameSchema.from_pydantic(ILP_Sample)
 
 ---
 
-# Part Two: Cheat Sheet
+# Part Two: Pandas Cheat Sheet
 
 ## 🎯 Overview
 This guide covers various methods to iterate through Pandas DataFrames, access elements, and update or remove rows.

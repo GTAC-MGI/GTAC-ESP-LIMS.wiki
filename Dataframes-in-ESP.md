@@ -42,7 +42,7 @@ for row in df.itertuples(index=False):
 # GOOD for "apply a function per row"
 df.apply(my_fn, axis=1)
 
-# BEST for "get list of dicts to send to an API"
+# BEST for "get a list of dicts to send to an API"
 records = df.to_dict(orient="records")
 for record in records:
     api_call(record)

@@ -15,5 +15,3 @@
 [LIMS Team Kanban Board](https://github.com/orgs/GTAC-MGI/projects/2/views/1)
 
 [MGI Slack Channel](https://mgibio.slack.com)
-
-[MGI Slack Channel](https://mgibio.slack.com)
